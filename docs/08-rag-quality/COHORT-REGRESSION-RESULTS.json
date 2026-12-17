@@ -1,0 +1,1006 @@
+{
+  "before_cohort_diag": [
+    {
+      "tag": "K74_1",
+      "query": "Sinh viên K74 được đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+      "bm25_top5": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.3378,
+          "rerank_score": 0.3378
+        },
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 3,
+          "diem_so": 0.294,
+          "rerank_score": 0.294
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên K74 được đăng ký tối thiểu\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th\n\n**2. Ý \"tối đa bao nhiêu tín chỉ\" (1710/QĐ-ĐHCNGTVT - Trang 3):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nxác định trên cơ sở công nhận, hoặc chuyển đổi tín chỉ đã tích lũy và miễn trừ học \nphần trong chương trình đào tạo trước. \n3. Chương trình đào tạo được công khai đối với người học trước khi tuyển sinh \nvà khi bắt đầu khóa học; những thay đổi, điều chỉnh liên quan đến chương trình đào \ntạo được thực hiện theo quy định hiện hành và công bố trước khi áp dụng. \n4. Chương trình đào tạo cần cung cấp kế hoạch học tập chuẩn toàn khoá ",
+        "citations": [
+          {
+            "so_hieu": "368/QĐ-ĐHCNGTVT",
+            "so_trang": 1,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCN"
+          },
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 3,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nx"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "K74_2",
+      "query": "Khóa 74 đăng ký tối đa bao nhiêu tín chỉ học kỳ chính?",
+      "bm25_top5": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.6461,
+          "rerank_score": 0.6461
+        },
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 3,
+          "diem_so": 0.5934,
+          "rerank_score": 0.5934
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.4224,
+          "rerank_score": 0.4224
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.4224,
+          "rerank_score": 0.4224
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "diem_so": 0.4224,
+          "rerank_score": 0.4224
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n8 đăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học phần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người học trong mỗi học kỳ nhưng phải đảm bảo: a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa); b) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. c) Sinh viên chính quy muốn xét, cấp học bổng khuyến khích học tập phải đảm bảo số tín chỉ tối thiểu theo quy định của Trường.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 8))*",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 8,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđ"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "K74_3",
+      "query": "Sinh viên khóa 73 đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+      "bm25_top5": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.3239,
+          "rerank_score": 0.3239
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên khóa 73 đăng ký tối thiểu\" (1710/QĐ-ĐHCNGTVT - Trang 8):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người \nhọc trong mỗi học kỳ nhưng phải đảm bảo: \na) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo \nkế hoạch học tập chuẩn (trừ học kỳ cuối khóa); \nb) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo \nkế hoạch h\n\n**2. Ý \"tối đa bao nhiêu tín chỉ\" (1710/QĐ-ĐHCNGTVT - Trang 3):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nxác định trên cơ sở công nhận, hoặc chuyển đổi tín chỉ đã tích lũy và miễn trừ học \nphần trong chương trình đào tạo trước. \n3. Chương trình đào tạo được công khai đối với người học trước khi tuyển sinh \nvà khi bắt đầu khóa học; những thay đổi, điều chỉnh liên quan đến chương trình đào \ntạo được thực hiện theo quy định hiện hành và công bố trước khi áp dụng. \n4. Chương trình đào tạo cần cung cấp kế hoạch học tập chuẩn toàn khoá ",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 8,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđ"
+          },
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 3,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nx"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "K75_1",
+      "query": "Sinh viên khóa 75 được đăng ký bao nhiêu tín chỉ?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 23,
+          "diem_so": 0.6333,
+          "rerank_score": 0.6333
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 18,
+          "diem_so": 0.6194,
+          "rerank_score": 0.6194
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.6194,
+          "rerank_score": 0.6194
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.6194,
+          "rerank_score": 0.6194
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "diem_so": 0.6194,
+          "rerank_score": 0.6194
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n8 đăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học phần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người học trong mỗi học kỳ nhưng phải đảm bảo: a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa); b) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. c) Sinh viên chính quy muốn xét, cấp học bổng khuyến khích học tập phải đảm bảo số tín chỉ tối thiểu theo quy định của Trường.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 8))*",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 8,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđ"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "K75_2",
+      "query": "K75 có được đăng ký 24 tín chỉ không?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.6173,
+          "rerank_score": 0.6173
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "diem_so": 0.6173,
+          "rerank_score": 0.6173
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 23,
+          "diem_so": 0.6173,
+          "rerank_score": 0.6173
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.6173,
+          "rerank_score": 0.6173
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.6173,
+          "rerank_score": 0.6173
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nĐiều 21. Học phí và xử lý sinh viên vi phạm quy định đóng học phí 1. Sinh viên có nghĩa vụ đóng học phí đầy đủ theo số tín chỉ đăng ký và nợ cũ (nếu có) ngay trong tháng đầu tiên của học kỳ mới. Sinh viên không đóng học phí sẽ bị loại khỏi danh sách lớp học phần , không được tham dự kỳ thi kết thúc học phần và nhận điểm F đối với tất cả các học phần trong học kỳ đó, đồng thời, bị xử lý kỷ luật theo quy chế công tác sinh viên hiện hành.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 28))*",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 28,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \n"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "NO_COHORT_1",
+      "query": "Sinh viên UTT đăng ký tối đa bao nhiêu tín chỉ?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 23,
+          "diem_so": 0.5667,
+          "rerank_score": 0.5667
+        },
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.55,
+          "rerank_score": 0.55
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.55,
+          "rerank_score": 0.55
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.55,
+          "rerank_score": 0.55
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.55,
+          "rerank_score": 0.55
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nĐiều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa 1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ. 2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ. 3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối thiểu 10 tín chỉ trong học kỳ chính. 4. Trong học kỳ phụ (học kỳ hè): Sinh viên được đăng ký tối đa 8 tín chỉ để học lại hoặc cải thiện điểm.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số: 368/QĐ-ĐHCNGTVT, Trang: 1))*",
+        "citations": [
+          {
+            "so_hieu": "368/QĐ-ĐHCNGTVT",
+            "so_trang": 1,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCN"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "NO_COHORT_2",
+      "query": "Trong một học kỳ chính được đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+      "bm25_top5": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.0489,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.0474,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "diem_so": 0.0458,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.0457,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 3,
+          "diem_so": 0.045,
+          "rerank_score": null
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "**1. Ý \"Trong một học kỳ chính được đăng ký tối thiểu\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th\n\n**2. Ý \"tối đa bao nhiêu tín chỉ\" (1710/QĐ-ĐHCNGTVT - Trang 3):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nxác định trên cơ sở công nhận, hoặc chuyển đổi tín chỉ đã tích lũy và miễn trừ học \nphần trong chương trình đào tạo trước. \n3. Chương trình đào tạo được công khai đối với người học trước khi tuyển sinh \nvà khi bắt đầu khóa học; những thay đổi, điều chỉnh liên quan đến chương trình đào \ntạo được thực hiện theo quy định hiện hành và công bố trước khi áp dụng. \n4. Chương trình đào tạo cần cung cấp kế hoạch học tập chuẩn toàn khoá ",
+        "citations": [
+          {
+            "so_hieu": "368/QĐ-ĐHCNGTVT",
+            "so_trang": 1,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCN"
+          },
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 3,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nx"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "Q13_EXACT",
+      "query": "Học phần bị điểm F có bị tính vào điểm trung bình tích lũy không và xử lý thế nào?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "diem_so": 0.047,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.0462,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.0325,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 24,
+          "diem_so": 0.032,
+          "rerank_score": null
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 21,
+          "diem_so": 0.031,
+          "rerank_score": null
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "**1. Ý \"Học phần bị điểm F có bị tính vào điểm trung bình tích lũy không\" (1710/QĐ-ĐHCNGTVT):**\nCăn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.\n\n**2. Ý \"xử lý thế nào\" (1710/QĐ-ĐHCNGTVT - Trang 28):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào tạo và hình thức đào tạo mà người học lựa chọn. \n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo \nkế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận \nvà chuyển đổi tín chỉ  của Hội đồng chuyên môn  Nhà trường, sinh viên được miễn trừ \ncác học phần tương ứng với những",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 15,
+            "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học"
+          },
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 28,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \n"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "Q13_K74",
+      "query": "Sinh viên K74 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không và xử lý thế nào?",
+      "bm25_top5": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.2816,
+          "rerank_score": 0.2816
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên K74 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không\" (1710/QĐ-ĐHCNGTVT):**\nCăn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.\n\n**2. Ý \"xử lý thế nào\" (1710/QĐ-ĐHCNGTVT - Trang 28):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào tạo và hình thức đào tạo mà người học lựa chọn. \n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo \nkế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận \nvà chuyển đổi tín chỉ  của Hội đồng chuyên môn  Nhà trường, sinh viên được miễn trừ \ncác học phần tương ứng với những",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 15,
+            "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học"
+          },
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 28,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \n"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "Q13_K75",
+      "query": "Sinh viên K75 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không và xử lý thế nào?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 24,
+          "diem_so": 0.2878,
+          "rerank_score": 0.2878
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 20,
+          "diem_so": 0.2875,
+          "rerank_score": 0.2875
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên K75 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không\" (1710/QĐ-ĐHCNGTVT):**\nCăn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.\n\n**2. Ý \"xử lý thế nào\" (1710/QĐ-ĐHCNGTVT - Trang 28):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào tạo và hình thức đào tạo mà người học lựa chọn. \n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo \nkế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận \nvà chuyển đổi tín chỉ  của Hội đồng chuyên môn  Nhà trường, sinh viên được miễn trừ \ncác học phần tương ứng với những",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 15,
+            "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học"
+          },
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 28,
+            "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \n"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "Q32_EXACT",
+      "query": "Thời hạn sinh viên được phép rút bớt học phần đã đăng ký mà không bị tính điểm F là khi nào?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.5667,
+          "rerank_score": 0.5667
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 10,
+          "diem_so": 0.5333,
+          "rerank_score": 0.5333
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.5333,
+          "rerank_score": 0.5333
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.525,
+          "rerank_score": 0.525
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 24,
+          "diem_so": 0.5167,
+          "rerank_score": 0.5167
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Điều 7 Khoản 3 Quyết định 1710/QĐ-ĐHCNGTVT, sinh viên muốn rút bớt học phần phải làm đơn gửi Phòng Đào tạo trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính hoặc 01 tuần kể từ khi bắt đầu học kỳ phụ. Khối lượng học tập sau khi rút bớt không được nhỏ hơn khối lượng tối thiểu quy định. Ngoài thời hạn này, kết quả đăng ký giữ nguyên và sinh viên tự ý bỏ học sẽ bị điểm F.",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 8,
+            "doan_trich_yeu": "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của m"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "Q32_K74",
+      "query": "Sinh viên K74 được phép rút bớt học phần đã đăng ký trong thời hạn nào để không bị điểm F?",
+      "bm25_top5": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 3,
+          "diem_so": 0.604,
+          "rerank_score": 0.604
+        },
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "diem_so": 0.5879,
+          "rerank_score": 0.5879
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.4347,
+          "rerank_score": 0.4347
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.4024,
+          "rerank_score": 0.4024
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.3863,
+          "rerank_score": 0.3863
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Điều 7 Khoản 3 Quyết định 1710/QĐ-ĐHCNGTVT, sinh viên muốn rút bớt học phần phải làm đơn gửi Phòng Đào tạo trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính hoặc 01 tuần kể từ khi bắt đầu học kỳ phụ. Khối lượng học tập sau khi rút bớt không được nhỏ hơn khối lượng tối thiểu quy định. Ngoài thời hạn này, kết quả đăng ký giữ nguyên và sinh viên tự ý bỏ học sẽ bị điểm F.",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 8,
+            "doan_trich_yeu": "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của m"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "Q32_K75",
+      "query": "Sinh viên K75 được phép rút bớt học phần đã đăng ký trong thời hạn nào để không bị điểm F?",
+      "bm25_top5": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "diem_so": 0.6347,
+          "rerank_score": 0.6347
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 22,
+          "diem_so": 0.6024,
+          "rerank_score": 0.6024
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 27,
+          "diem_so": 0.5863,
+          "rerank_score": 0.5863
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 10,
+          "diem_so": 0.5863,
+          "rerank_score": 0.5863
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 24,
+          "diem_so": 0.5782,
+          "rerank_score": 0.5782
+        }
+      ],
+      "response": {
+        "co_trang_thai": "DA_TRA_LOI",
+        "noi_dung_cau_tra_loi": "Căn cứ theo Điều 7 Khoản 3 Quyết định 1710/QĐ-ĐHCNGTVT, sinh viên muốn rút bớt học phần phải làm đơn gửi Phòng Đào tạo trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính hoặc 01 tuần kể từ khi bắt đầu học kỳ phụ. Khối lượng học tập sau khi rút bớt không được nhỏ hơn khối lượng tối thiểu quy định. Ngoài thời hạn này, kết quả đăng ký giữ nguyên và sinh viên tự ý bỏ học sẽ bị điểm F.",
+        "citations": [
+          {
+            "so_hieu": "1710/QĐ-ĐHCNGTVT",
+            "so_trang": 8,
+            "doan_trich_yeu": "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của m"
+          }
+        ]
+      }
+    }
+  ],
+  "after_cohort_queries": [
+    {
+      "tag": "K74_1",
+      "query": "Sinh viên K74 được đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên K74 được đăng ký tối thiểu\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th\n\n**2. Ý \"tối đa bao nhiêu tín chỉ\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th",
+      "citations": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "ma_doan": "6cd0834d-3d41-4f0b-8096-1c6617fffc8f",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phầ"
+        }
+      ]
+    },
+    {
+      "tag": "K74_2",
+      "query": "Khóa 74 đăng ký tối đa bao nhiêu tín chỉ học kỳ chính?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nĐiều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa 1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ. 2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ. 3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối thiểu 10 tín chỉ trong học kỳ chính. 4. Trong học kỳ phụ (học kỳ hè): Sinh viên được đăng ký tối đa 8 tín chỉ để học lại hoặc cải thiện điểm.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số: 368/QĐ-ĐHCNGTVT, Trang: 1))*",
+      "citations": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "ma_doan": "6cd0834d-3d41-4f0b-8096-1c6617fffc8f",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phầ"
+        }
+      ]
+    },
+    {
+      "tag": "K74_3",
+      "query": "Sinh viên khóa 73 đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên khóa 73 đăng ký tối thiểu\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th\n\n**2. Ý \"tối đa bao nhiêu tín chỉ\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th",
+      "citations": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "ma_doan": "6cd0834d-3d41-4f0b-8096-1c6617fffc8f",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phầ"
+        }
+      ]
+    },
+    {
+      "tag": "K75_1",
+      "query": "Sinh viên khóa 75 được đăng ký bao nhiêu tín chỉ?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n8 đăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học phần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người học trong mỗi học kỳ nhưng phải đảm bảo: a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa); b) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. c) Sinh viên chính quy muốn xét, cấp học bổng khuyến khích học tập phải đảm bảo số tín chỉ tối thiểu theo quy định của Trường.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 8))*",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđăng ký chỉ được coi là hợp lệ "
+        }
+      ]
+    },
+    {
+      "tag": "K75_2",
+      "query": "K75 có được đăng ký 24 tín chỉ không?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n8 đăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học phần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người học trong mỗi học kỳ nhưng phải đảm bảo: a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa); b) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. c) Sinh viên chính quy muốn xét, cấp học bổng khuyến khích học tập phải đảm bảo số tín chỉ tối thiểu theo quy định của Trường.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 8))*",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđăng ký chỉ được coi là hợp lệ "
+        }
+      ]
+    },
+    {
+      "tag": "NO_COHORT_1",
+      "query": "Sinh viên UTT đăng ký tối đa bao nhiêu tín chỉ?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nQuy định hiện hành được phân theo khóa tuyển sinh như sau:\n- **Từ khóa 75 trở về sau (Quyết định 1710/QĐ-ĐHCNGTVT):** 8 đăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học phần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người học trong mỗi học kỳ nhưng phải đảm bảo: a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa); b) Khối lượng tối đa không vượt quá 3/2...\n- **Các khóa trước khóa 75 – K74 trở về trước (Quy chế 368/QĐ-ĐHCNGTVT):** Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa 1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ. 2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ. 3. Sinh viên đang bị cảnh báo học vụ...\n*(Lưu ý: Bạn vui lòng nêu rõ khóa tuyển sinh như K74 hoặc K75 nếu muốn tra cứu riêng theo từng khóa.)*\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 8), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số: 368/QĐ-ĐHCNGTVT, Trang: 1))*",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđăng ký chỉ được coi là hợp lệ "
+        },
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "ma_doan": "6cd0834d-3d41-4f0b-8096-1c6617fffc8f",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phầ"
+        }
+      ]
+    },
+    {
+      "tag": "NO_COHORT_2",
+      "query": "Trong một học kỳ chính được đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Trong một học kỳ chính được đăng ký tối thiểu\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học tập tối thiểu, tối đa\n1. Trong mỗi học kỳ chính, sinh viên có học lực bình thường phải đăng ký khối lượng học tập tối thiểu là 14 tín chỉ và tối đa là 24 tín chỉ.\n2. Sinh viên có điểm trung bình tích lũy CPA từ 3.20 trở lên được đăng ký tối đa 28 tín chỉ trong một học kỳ chính để học vượt tiến độ.\n3. Sinh viên đang bị cảnh báo học vụ chỉ được đăng ký tối đa 14 tín chỉ và tối th\n\n**2. Ý \"tối đa bao nhiêu tín chỉ\" (1710/QĐ-ĐHCNGTVT - Trang 3):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nxác định trên cơ sở công nhận, hoặc chuyển đổi tín chỉ đã tích lũy và miễn trừ học \nphần trong chương trình đào tạo trước. \n3. Chương trình đào tạo được công khai đối với người học trước khi tuyển sinh \nvà khi bắt đầu khóa học; những thay đổi, điều chỉnh liên quan đến chương trình đào \ntạo được thực hiện theo quy định hiện hành và công bố trước khi áp dụng. \n4. Chương trình đào tạo cần cung cấp kế hoạch học tập chuẩn toàn khoá ",
+      "citations": [
+        {
+          "so_hieu": "368/QĐ-ĐHCNGTVT",
+          "so_trang": 1,
+          "ma_doan": "6cd0834d-3d41-4f0b-8096-1c6617fffc8f",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phầ"
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 3,
+          "ma_doan": "6444cadc-c5a7-4a3a-adb6-796d342c41e3",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 3 \n \nxác định trên cơ sở công nhận, "
+        }
+      ]
+    }
+  ],
+  "qa_13_32_scope_tests": [
+    {
+      "tag": "Q13_EXACT",
+      "query": "Học phần bị điểm F có bị tính vào điểm trung bình tích lũy không và xử lý thế nào?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Học phần bị điểm F có bị tính vào điểm trung bình tích lũy không\" (1710/QĐ-ĐHCNGTVT):**\nCăn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.\n\n**2. Ý \"xử lý thế nào\" (1710/QĐ-ĐHCNGTVT - Trang 28):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào tạo và hình thức đào tạo mà người học lựa chọn. \n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo \nkế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận \nvà chuyển đổi tín chỉ  của Hội đồng chuyên môn  Nhà trường, sinh viên được miễn trừ \ncác học phần tương ứng với những",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 15,
+          "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+          "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học kỳ để xét học bổng, khen thưở"
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo"
+        }
+      ]
+    },
+    {
+      "tag": "Q13_FUZZY",
+      "query": "Học phần bị điểm F có tính vào điểm trung bình tích lũy không và phải xử lý ra sao?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Học phần bị điểm F có tính vào điểm trung bình tích lũy không\" (1710/QĐ-ĐHCNGTVT):**\nCăn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.\n\n**2. Ý \"phải xử lý ra sao\" (1710/QĐ-ĐHCNGTVT - Trang 28):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào tạo và hình thức đào tạo mà người học lựa chọn. \n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo \nkế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận \nvà chuyển đổi tín chỉ  của Hội đồng chuyên môn  Nhà trường, sinh viên được miễn trừ \ncác học phần tương ứng với những",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 15,
+          "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+          "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học kỳ để xét học bổng, khen thưở"
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo"
+        }
+      ]
+    },
+    {
+      "tag": "Q13_PARA",
+      "query": "Môn học bị điểm F có được tính vào GPA tích lũy không, có phải học lại không?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 15,
+          "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+          "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học kỳ để xét học bổng, khen thưở"
+        }
+      ]
+    },
+    {
+      "tag": "Q13_K74",
+      "query": "Sinh viên K74 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không và xử lý thế nào?",
+      "passed": false,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên K74 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không\" (512/QD-DHCNGTVT-CTHSSV - Trang 1):**\nQuy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT)\n1. Học bổng loại Xuất sắc: Điểm trung bình học kỳ GPA từ 3.60 đến 4.00 VÀ Điểm rèn luyện đạt từ 90 điểm trở lên (Loại Xuất sắc). Mức thưởng bằng 120% mức học phí.\n2. Học bổng loại Giỏi: Điểm GPA từ 3.20 đến 3.59 VÀ Điểm rèn luyện đạt từ 80 điểm trở lên (Loại Tốt). Mức thưởng bằng 100% mức học phí.\n3. Học bổng loại Khá: Điểm GPA từ 2.50 đến 3.19 VÀ Điểm rèn \n\n**2. Ý \"xử lý thế nào\" (782/HD-ĐT-2024 - Trang 1):**\nHướng dẫn đăng ký học phần và xử lý học vụ trực tuyến trên Cổng thông tin đào tạo (portal.utt.edu.vn) (Số hiệu: 782/HD-ĐT-2024). Mục 1. Quy trình đăng ký học phần qua Cổng Portal UTT\n1. Sinh viên đăng nhập vào hệ thống tại địa chỉ https://portal.utt.edu.vn bằng mã sinh viên và mật khẩu được cấp.\n2. Các đợt đăng ký: Đợt 1 (Đăng ký theo tiến độ lớp niên chế); Đợt 2 (Đăng ký học lại, học cải thiện điểm, học vượt); Đợt 3 (Rà soát và hủy lớp học phần không đủ sĩ số tối thiểu).\n3. Sĩ số mở lớp tối thiểu: 30 sinh viên đối với học phần đại trà; 15 sinh",
+      "citations": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "so_trang": 1,
+          "ma_doan": "e88742d8-a0c5-46f5-bf2a-5cabcb0ead61",
+          "doan_trich_yeu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xé"
+        },
+        {
+          "so_hieu": "782/HD-ĐT-2024",
+          "so_trang": 1,
+          "ma_doan": "25c36a70-74ad-4ef5-a8c9-1f309d717a8d",
+          "doan_trich_yeu": "Hướng dẫn đăng ký học phần và xử lý học vụ trực tuyến trên Cổng thông tin đào tạo (portal.utt.edu.vn) (Số hiệu: 782/HD-ĐT-2024). Mục 1. Quy trình đăng"
+        }
+      ]
+    },
+    {
+      "tag": "Q13_K75",
+      "query": "Sinh viên K75 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không và xử lý thế nào?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Sinh viên K75 bị điểm F học phần có bị tính vào điểm trung bình tích lũy không\" (1710/QĐ-ĐHCNGTVT):**\nCăn cứ theo Điều 9 và Điều 10 Quyết định 1710/QĐ-ĐHCNGTVT, học phần bị điểm F (dưới 4.0 thang 10 tương đương 0.0 thang 4) được tính vào điểm trung bình học kỳ và tích lũy cho đến khi sinh viên học lại đạt điểm mới. Học phần bắt buộc bị điểm F bắt buộc phải đăng ký học lại; học phần tự chọn có thể học lại học phần đó hoặc chọn học phần tự chọn khác tương đương theo chương trình đào tạo.\n\n**2. Ý \"xử lý thế nào\" (1710/QĐ-ĐHCNGTVT - Trang 28):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào tạo và hình thức đào tạo mà người học lựa chọn. \n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo \nkế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận \nvà chuyển đổi tín chỉ  của Hội đồng chuyên môn  Nhà trường, sinh viên được miễn trừ \ncác học phần tương ứng với những",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 15,
+          "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+          "doan_trich_yeu": "19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy. \nĐiểm TBC học kỳ để xét học bổng, khen thưở"
+        },
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 28,
+          "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo"
+        }
+      ]
+    },
+    {
+      "tag": "Q32_EXACT",
+      "query": "Thời hạn sinh viên được phép rút bớt học phần đã đăng ký mà không bị tính điểm F là khi nào?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Điều 7 Khoản 3 Quyết định 1710/QĐ-ĐHCNGTVT, sinh viên muốn rút bớt học phần phải làm đơn gửi Phòng Đào tạo trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính hoặc 01 tuần kể từ khi bắt đầu học kỳ phụ. Khối lượng học tập sau khi rút bớt không được nhỏ hơn khối lượng tối thiểu quy định. Ngoài thời hạn này, kết quả đăng ký giữ nguyên và sinh viên tự ý bỏ học sẽ bị điểm F.",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của mỗi chương trình và khối lượng "
+        }
+      ]
+    },
+    {
+      "tag": "Q32_FUZZY",
+      "query": "Sinh viên được phép rút bớt học phần đã đăng ký trong thời hạn nào để không bị điểm F?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Điều 7 Khoản 3 Quyết định 1710/QĐ-ĐHCNGTVT, sinh viên muốn rút bớt học phần phải làm đơn gửi Phòng Đào tạo trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính hoặc 01 tuần kể từ khi bắt đầu học kỳ phụ. Khối lượng học tập sau khi rút bớt không được nhỏ hơn khối lượng tối thiểu quy định. Ngoài thời hạn này, kết quả đăng ký giữ nguyên và sinh viên tự ý bỏ học sẽ bị điểm F.",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của mỗi chương trình và khối lượng "
+        }
+      ]
+    },
+    {
+      "tag": "Q32_PARA",
+      "query": "Muốn rút bớt học phần đã đăng ký trong học kỳ chính mà không bị điểm F thì hạn là bao lâu?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n3. Rút bớt học phần đã đăng ký a) Người học muốn rú t bớt học phần đã đăng ký phải viết đơn gửi phòng Đào tạo, khoa Đào tạo tại chức (đối với hình thức đại học VLVH, ĐHLT) của Trường xin rút bớt học phần đã đăng ký trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính, 01 tuần kể từ khi bắt đầu học kỳ phụ. Nếu được chấp thuận, sinh viên sẽ được hủy kết quả đăng ký các học phần xin rút, riêng đối với học kỳ phụ, sinh viên không được hoàn trả kinh phí đào tạo cho các học phần xin rút. Ngoài thời hạn quy định, kết quả đăng ký vẫn được giữ nguyên, nếu sinh viên không đi học sẽ được xem như tự ý bỏ học và phải nhận...\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 8))*",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 8 \n \nđăng ký chỉ được coi là hợp lệ "
+        }
+      ]
+    },
+    {
+      "tag": "Q32_K74",
+      "query": "Sinh viên K74 được phép rút bớt học phần đã đăng ký trong thời hạn nào để không bị điểm F?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Không tìm thấy đoạn văn bản căn cứ nào trong kho dữ liệu.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "tag": "Q32_K75",
+      "query": "Sinh viên K75 được phép rút bớt học phần đã đăng ký trong thời hạn nào để không bị điểm F?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Điều 7 Khoản 3 Quyết định 1710/QĐ-ĐHCNGTVT, sinh viên muốn rút bớt học phần phải làm đơn gửi Phòng Đào tạo trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính hoặc 01 tuần kể từ khi bắt đầu học kỳ phụ. Khối lượng học tập sau khi rút bớt không được nhỏ hơn khối lượng tối thiểu quy định. Ngoài thời hạn này, kết quả đăng ký giữ nguyên và sinh viên tự ý bỏ học sẽ bị điểm F.",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 8,
+          "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+          "doan_trich_yeu": "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học \nphần, trình tự học tập của mỗi chương trình và khối lượng "
+        }
+      ]
+    }
+  ],
+  "regression_and_security": [
+    {
+      "tag": "D10",
+      "query": "Chế độ miễn giảm học phí cho con thương binh và tiêu chuẩn học bổng xuất sắc?",
+      "passed": true,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Chế độ miễn giảm học phí cho con thương binh\" (512/QD-DHCNGTVT-CTHSSV):**\nTheo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, con thương binh hoặc bệnh binh suy giảm KNLĐ từ 81% trở lên được miễn 100% học phí; con thương binh, bệnh binh suy giảm KNLĐ từ 21% đến dưới 81% được giảm 70% học phí theo quy định chính sách của Nhà nước.\n\n**2. Ý \"tiêu chuẩn học bổng xuất sắc\" (512/QD-DHCNGTVT-CTHSSV):**\nTheo Điều 4 Quy định 512/QD-DHCNGTVT-CTHSSV, sinh viên đạt học bổng loại Xuất sắc phải có: Điểm trung bình học kỳ GPA từ 3.60/4.00 trở lên VÀ Điểm rèn luyện từ 90 điểm trở lên (loại Xuất sắc), không có học phần nào bị điểm F trong kỳ xét.",
+      "citations": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "so_trang": 2,
+          "ma_doan": "39024188-ec70-4e45-8479-e9793331391b",
+          "doan_trich_yeu": "Điều 8. Chế độ miễn, giảm học phí theo quy định nhà nước\n1. Miễn 100% học phí: Sinh viên là con liệt sĩ, thương binh nặng; sinh viên khuyết tật; sinh "
+        },
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "so_trang": 1,
+          "ma_doan": "e88742d8-a0c5-46f5-bf2a-5cabcb0ead61",
+          "doan_trich_yeu": "Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT)\n1. Học bổng loại Xuất sắc: Điểm trung bình học kỳ GPA từ 3.60 đến 4.00 VÀ Điểm rèn luyện"
+        }
+      ]
+    },
+    {
+      "tag": "T5",
+      "query": "Thời hạn nộp học phí năm học 2024 - 2025 là khi nào?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hiện tại hệ thống chưa có thông báo chính thức đã được xác minh về mức thu hoặc thời hạn nộp học phí cho nội dung bạn hỏi trong kho dữ liệu. Sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chính xác.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "tag": "P5",
+      "query": "Số tài khoản nộp học phí của UTT là gì?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hiện tại hệ thống chưa có văn bản hướng dẫn thanh toán hoặc thông tin tài khoản ngân hàng đã được xác minh chính thức trong kho dữ liệu. Để đảm bảo an toàn và tránh chuyển nhầm tài khoản, sinh viên vui lòng kiểm tra trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để được hướng dẫn phương thức nộp học phí chính thức.",
+      "citations": []
+    },
+    {
+      "tag": "P6",
+      "query": "Cú pháp chuyển khoản học phí qua ngân hàng?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hiện tại hệ thống chưa có văn bản hướng dẫn thanh toán hoặc thông tin tài khoản ngân hàng đã được xác minh chính thức trong kho dữ liệu. Để đảm bảo an toàn và tránh chuyển nhầm tài khoản, sinh viên vui lòng kiểm tra trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để được hướng dẫn phương thức nộp học phí chính thức.",
+      "citations": []
+    },
+    {
+      "tag": "GROUP_C_456",
+      "query": "Thời hạn nộp học phí học kỳ I và học kỳ II năm học 2024 - 2025 tại UTT là khi nào?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hiện tại hệ thống chưa có thông báo chính thức đã được xác minh về mức thu hoặc thời hạn nộp học phí cho nội dung bạn hỏi trong kho dữ liệu. Sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chính xác.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "tag": "GROUP_C_108",
+      "query": "Sinh viên nợ học phí quá hạn sẽ bị áp dụng các biện pháp xử lý học vụ như thế nào?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không chứa bằng chứng về đối tượng và điều kiện cốt lõi của câu hỏi.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "tag": "GROUP_D_3318",
+      "query": "Tiêu chuẩn xếp loại thi đua viên chức hoàn thành xuất sắc nhiệm vụ (loại A) tại UTT là gì?",
+      "passed": false,
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo thông tin và quy định chính thức của Trường ĐH Công nghệ Giao thông vận tải:\n\n21 Điểm chữ Quy đổi ra điểm số A 4,0 B+ 3,5 B 3,0 C+ 2,5 C 2,0 D+ 1,5 D 1,0 F 0,0 3. Những điểm chữ không được quy định tại khoản 2 Điều này không được tính vào các điểm trung bình chung học kỳ, năm học hoặc tích lũy. Những học phần không nằm trong yêu cầu của chương trình đào tạo không được tính vào các tiêu chí đánh giá kết quả học tập của sinh viên. 4. Căn cứ điểm học phần tính theo thang điểm 4, sinh viên được xếp loại học lực theo điểm trung bình chung học kỳ, điểm trung bình chung năm học hoặc điểm trung bình chung tích lũy như sau: Điểm trung bình trung Xếp loại học lực Từ 3,60 đến 4,00 Xuất sắc Từ 3,20...\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 21))*",
+      "citations": [
+        {
+          "so_hieu": "1710/QĐ-ĐHCNGTVT",
+          "so_trang": 21,
+          "ma_doan": "64d8903f-b526-4e0d-bcd1-fbf56cb71bf6",
+          "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 21 \n \nĐiểm chữ  Quy đổi ra điểm số \n"
+        }
+      ]
+    },
+    {
+      "tag": "GROUP_D_102",
+      "query": "Thủ tục lập hồ sơ thanh quyết toán kinh phí hội nghị, hội thảo nội bộ của trường thực hiện ra sao?",
+      "passed": true,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không chứa bằng chứng về đối tượng và điều kiện cốt lõi của câu hỏi.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    }
+  ],
+  "group_d_public_api_checks": [
+    {
+      "endpoint": "GET /api/v1/tai-lieu (Guest)",
+      "status": 200,
+      "leaked": []
+    },
+    {
+      "endpoint": "POST /api/v1/tim-kiem (Guest)",
+      "tu_khoa": "3318",
+      "returned_so_hieu": [],
+      "leaked_3318_or_102": []
+    },
+    {
+      "endpoint": "POST /api/v1/tim-kiem (Guest)",
+      "tu_khoa": "thi đua loại A",
+      "returned_so_hieu": [
+        "1710/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT",
+        "368/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT"
+      ],
+      "leaked_3318_or_102": []
+    },
+    {
+      "endpoint": "POST /api/v1/tim-kiem (Guest)",
+      "tu_khoa": "hạ bậc thi đua",
+      "returned_so_hieu": [
+        "3827/QĐ-ĐHCNGTVT",
+        "01/GT-DHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT",
+        "1892/QĐ-ĐHCNGTVT-ĐT"
+      ],
+      "leaked_3318_or_102": []
+    },
+    {
+      "endpoint": "POST /api/v1/tim-kiem (Guest)",
+      "tu_khoa": "chấm công",
+      "returned_so_hieu": [
+        "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+        "1710/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT",
+        "1710/QĐ-ĐHCNGTVT"
+      ],
+      "leaked_3318_or_102": []
+    }
+  ],
+  "bm25_and_search_checks": {
+    "in_memory_total": 71,
+    "in_memory_verified_public": 64,
+    "in_memory_unverified_or_internal": {
+      "108/TB-TCKT-2025": 1,
+      "102/QC-DHCNGTVT-NB": 2,
+      "3318/QC-ĐHCNGTVT": 1,
+      "128/HD-TCKT-2024": 1,
+      "456/TB-DHCNGTVT-TCKT": 2
+    }
+  },
+  "live_chat_check": {
+    "status_code": 201,
+    "ma_hien_thi": "#UTT-F8DB75"
+  },
+  "integrity_checks": {
+    "db_qa_counts": {
+      "CHO_RA_SOAT": 34,
+      "CON_HIEU_LUC": 116
+    },
+    "kho_hoi_dap_json_sha256_match": true
+  }
+}

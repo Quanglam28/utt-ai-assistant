@@ -1,0 +1,875 @@
+{
+  "thoi_gian_tao": "2026-11-19T16:00:24.952734",
+  "tong_so_tai_lieu": 28,
+  "danh_sach_tai_lieu": [
+    {
+      "ma_tai_lieu": "59bb76ad-bf02-42fd-8f54-db7ccead4182",
+      "ten_tai_lieu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "368_QD_DHCNGTVT_Quy_che_dao_tao_tin_chi.pdf",
+      "so_hieu": "368/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_CHE",
+      "ngay_ban_hanh": "2024-08-15",
+      "ngay_hieu_luc": "2024-09-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/utt/gioi-thieu/quy-che-dao-tao-n21.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/quy-che-dao-tao-dai-hoc-tin-chi-utt.pdf",
+      "ma_bam_sha256": "1edd346d348f7d061adf9f442d1155719176a9d9288fb3a54a84f8b471a2b98b",
+      "tong_so_trang": 3,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUY_CHE",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "GIANG_VIEN",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "HET_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false,
+      "ghi_chu_audit": "Đã được thay thế bởi Quyết định 1710/QĐ-ĐHCNGTVT ngày 12/03/2024"
+    },
+    {
+      "ma_tai_lieu": "2477cec1-e1b6-4d29-81d6-c102edd3a8e0",
+      "ten_tai_lieu": "Quyết định ban hành Quy chế đào tạo từ xa trình độ đại học của Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "1545_QD_DHCNGTVT_Quy_che_dao_tao_tu_xa.pdf",
+      "so_hieu": "1545/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_CHE",
+      "ngay_ban_hanh": "2023-06-20",
+      "ngay_hieu_luc": "2023-07-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/dao-tao/quy-che-dao-tao-tu-xa-n1545.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1545_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "92a7ef2c9ead2f6dc2e001d7f706b2e45407260d7e371c8300b96d294d785488",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUY_CHE",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "GIANG_VIEN",
+        "KHAC"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "daa90ba2-4c8f-4045-a136-3c406d321b67",
+      "ten_tai_lieu": "Quy định xây dựng, thẩm định, ban hành, rà soát, đánh giá, cập nhật chuẩn đầu ra và chương trình đào tạo",
+      "ten_tep": "3827_QD_DHCNGTVT_Chuan_dau_ra_CTDT.pdf",
+      "so_hieu": "3827/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-12-10",
+      "ngay_hieu_luc": "2024-01-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/dao-tao/chuan-dau-ra-chuong-trinh-dao-tao-n3827.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/3827_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "bd1011e98feb0d77faf82dca49a352577a32cb7700646e49581ab7ddb3733968",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "DAO_TAO",
+        "QUY_CHE"
+      ],
+      "danh_sach_doi_tuong": [
+        "GIANG_VIEN",
+        "CAN_BO",
+        "SINH_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "f2fbe029-b305-4d0b-a592-9422cb074431",
+      "ten_tai_lieu": "Quy định chuẩn đầu ra Ngoại ngữ và Công nghệ thông tin đối với sinh viên trình độ đại học chính quy",
+      "ten_tep": "1892_QD_DHCNGTVT_Chuan_dau_ra_Ngoai_ngu_Tin_hoc.pdf",
+      "so_hieu": "1892/QĐ-ĐHCNGTVT-ĐT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-09-05",
+      "ngay_hieu_luc": "2023-10-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2023.1",
+      "url_nguon": "https://utt.edu.vn/vn/dao-tao/chuan-dau-ra-ngoai-ngu-tin-hoc-n1892.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1892_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "8bccabcec9cc382f69fbc71c80d8d2d1c2acfb920412c185d944df50aeec0f92",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "DAO_TAO",
+        "QUY_CHE"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "d47ab024-d5b7-441b-b9dc-875cfc11fd7d",
+      "ten_tai_lieu": "Hướng dẫn đăng ký học phần và xử lý học vụ trực tuyến trên Cổng thông tin đào tạo (portal.utt.edu.vn)",
+      "ten_tep": "782_HD_DT_Dang_ky_hoc_phan_portal.pdf",
+      "so_hieu": "782/HD-ĐT-2024",
+      "don_vi_ban_hanh": "Phòng Đào tạo Trường Đại học Công nghệ GTVT",
+      "loai_tai_lieu": "HUONG_DAN",
+      "ngay_ban_hanh": "2024-07-25",
+      "ngay_hieu_luc": "2024-08-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/dao-tao/huong-dan-dang-ky-hoc-phan-portal-n782.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/782_HD_DT.pdf",
+      "ma_bam_sha256": "f4027f78d0202931c6b81a99d97ce05657c7b5b94b4f7bcb745b60c056988cb7",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "1cb02a8f-ed01-4e0e-a784-dec966ab9f3e",
+      "ten_tai_lieu": "Đề án tuyển sinh trình độ đại học chính quy Trường Đại học Công nghệ Giao thông vận tải năm 2025",
+      "ten_tep": "01_DA_DHCNGTVT_2025_Tuyen_sinh_Dai_hoc.pdf",
+      "so_hieu": "01/DA-DHCNGTVT-2025",
+      "don_vi_ban_hanh": "Hội đồng Tuyển sinh Trường ĐH Công nghệ GTVT",
+      "loai_tai_lieu": "DE_AN",
+      "ngay_ban_hanh": "2025-01-15",
+      "ngay_hieu_luc": "2025-02-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2025.1",
+      "url_nguon": "https://utt.edu.vn/tuyensinh",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/de-an-tuyen-sinh-utt-2025.pdf",
+      "ma_bam_sha256": "b639465039a884604c52e2ccc0e2ca449b2cd7e56f27540dbe0ad2b368181fa4",
+      "tong_so_trang": 3,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "TUYEN_SINH",
+        "GIOI_THIEU",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "HOC_SINH_THPT",
+        "THI_SINH",
+        "PHU_HUYNH",
+        "KHAC"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "9fca8816-5333-4d2a-8a22-f6a392e5b0ea",
+      "ten_tai_lieu": "Thông báo ngưỡng điểm nhận hồ sơ xét tuyển đại học chính quy đợt 1 năm 2025",
+      "ten_tep": "312_TB_HDTS_Diem_san_2025.pdf",
+      "so_hieu": "312/TB-HĐTS-2025",
+      "don_vi_ban_hanh": "Hội đồng Tuyển sinh Trường ĐH Công nghệ GTVT",
+      "loai_tai_lieu": "THONG_BAO",
+      "ngay_ban_hanh": "2025-06-28",
+      "ngay_hieu_luc": "2025-07-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2025.1",
+      "url_nguon": "https://utt.edu.vn/tuyensinh/thong-bao-diem-san-xet-tuyen-n312.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/312_TB_HDTS.pdf",
+      "ma_bam_sha256": "ee998a6c804287505dd749f92c1616bee5adc8765d6feebeb939fb5fd389ef36",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "TUYEN_SINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "HOC_SINH_THPT",
+        "THI_SINH",
+        "PHU_HUYNH"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "74864298-92e4-43aa-ae61-81eb2ca0cfe1",
+      "ten_tai_lieu": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025",
+      "ten_tep": "456_TB_DHCNGTVT_Muc_thu_hoc_phi_2024_2025.pdf",
+      "so_hieu": "456/TB-DHCNGTVT-TCKT",
+      "don_vi_ban_hanh": "Phòng Tài chính - Kế toán Trường Đại học Công nghệ GTVT",
+      "loai_tai_lieu": "THONG_BAO",
+      "ngay_ban_hanh": "2024-08-20",
+      "ngay_hieu_luc": "2024-09-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/utt/thong-bao-hoc-phi-n32.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/thong-bao-hoc-phi-utt-2024-2025.pdf",
+      "ma_bam_sha256": "1220f040432c2ae5784114a2db5cac59dcfbef597874a55bd248e16756124a05",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "HOC_PHI_HOC_BONG"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "PHU_HUYNH",
+        "THI_SINH",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "f05eac09-d0e7-4cea-91ab-5c8921e32bd6",
+      "ten_tai_lieu": "Hướng dẫn nộp học phí trực tuyến qua tài khoản định danh ngân hàng Agribank và BIDV UTT",
+      "ten_tep": "128_HD_TCKT_Nop_hoc_phi_online.pdf",
+      "so_hieu": "128/HD-TCKT-2024",
+      "don_vi_ban_hanh": "Phòng Tài chính - Kế toán Trường Đại học Công nghệ GTVT",
+      "loai_tai_lieu": "HUONG_DAN",
+      "ngay_ban_hanh": "2024-08-25",
+      "ngay_hieu_luc": "2024-09-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/sinh-vien/huong-dan-nop-hoc-phi-online-n128.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/128_HD_TCKT.pdf",
+      "ma_bam_sha256": "0ce4a2f04a206175afa778ffa3828bd3b7466e73a9ec6ed9daf1ab94bfd74c4c",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "HOC_PHI_HOC_BONG"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "PHU_HUYNH",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "c85f6f09-f333-40d2-82b8-ff73ef9532b6",
+      "ten_tai_lieu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT",
+      "ten_tep": "512_QD_DHCNGTVT_Hoc_bong_va_mien_giam.pdf",
+      "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-11-10",
+      "ngay_hieu_luc": "2023-12-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/utt/quy-dinh-hoc-bong-n45.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/quy-dinh-hoc-bong-utt.pdf",
+      "ma_bam_sha256": "427f639cde598c030a12364be0c4d6435bf1d99ea2eca47eb61e5c26e6f99b97",
+      "tong_so_trang": 2,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "HOC_PHI_HOC_BONG",
+        "CONG_TAC_SINH_VIEN"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "PHU_HUYNH",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "71d5deb4-057a-428c-a916-dfa6f3730ec5",
+      "ten_tai_lieu": "Thông báo quy định đánh giá điểm rèn luyện sinh viên Trường Đại học Công nghệ GTVT",
+      "ten_tep": "921_TB_CTHSSV_Danh_gia_diem_ren_luyen.pdf",
+      "so_hieu": "921/TB-CTHSSV-2024",
+      "don_vi_ban_hanh": "Phòng Công tác học sinh sinh viên UTT",
+      "loai_tai_lieu": "THONG_BAO",
+      "ngay_ban_hanh": "2024-09-12",
+      "ngay_hieu_luc": "2024-09-15",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/sinh-vien/quy-dinh-danh-gia-diem-ren-luyen-n921.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/921_TB_CTHSSV.pdf",
+      "ma_bam_sha256": "edf87c07357577617dc2c3e7bf3d8fef585182ecf732a7ada0dad79429b6af2c",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "CONG_TAC_SINH_VIEN"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "c08a2cc0-141c-4469-9832-f27eb7a140fc",
+      "ten_tai_lieu": "Quy định công tác khảo thí, coi thi, chấm thi và giải quyết khiếu nại, phúc khảo bài thi kết thúc học phần",
+      "ten_tep": "1672_QD_DHCNGTVT_Khao_thi_va_phuc_khao.pdf",
+      "so_hieu": "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-10-25",
+      "ngay_hieu_luc": "2023-11-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2023.1",
+      "url_nguon": "https://utt.edu.vn/vn/khao-thi/quy-dinh-khao-thi-phuc-khao-n1672.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1672_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "94a9f41d709113e7b9833895def4bcdf6dcc68ed6e5eadc11768284a37d3b130",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUY_CHE",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "GIANG_VIEN",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "35309bc5-33de-4498-983a-827b74bdf969",
+      "ten_tai_lieu": "Quy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT",
+      "ten_tep": "845_QD_DHCNGTVT_Hanh_chinh_mot_cua_dien_tu.pdf",
+      "so_hieu": "845/QĐ-ĐHCNGTVT-VP",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2025-03-10",
+      "ngay_hieu_luc": "2025-04-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2025.1",
+      "url_nguon": "https://utt.edu.vn/vn/sinh-vien/quy-dinh-mot-cua-dien-tu-n845.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/845_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "a0579921b16986a4d0efee014340e050be06c9dff812451e348ee687982ea873",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH",
+        "CONG_TAC_SINH_VIEN"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "CAN_BO",
+        "KHAC"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "86e80bd3-3f4d-4e71-82f4-72966629cb31",
+      "ten_tai_lieu": "Quy định quản lý, sử dụng Ký túc xá và an ninh trật tự sinh viên nội trú Trường Đại học Công nghệ GTVT",
+      "ten_tep": "215_QD_DHCNGTVT_Noi_quy_ky_tuc_xa.pdf",
+      "so_hieu": "215/QD-DHCNGTVT-KTX",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-08-30",
+      "ngay_hieu_luc": "2023-09-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/utt/ky-tuc-xa-sinh-vien-n50.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/quy-dinh-ktx-utt.pdf",
+      "ma_bam_sha256": "f255d17dbaa4d21b78b9515df45559fda0933b09e90d5b4557407e5bb1e51f23",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "CONG_TAC_SINH_VIEN"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "PHU_HUYNH",
+        "HOC_SINH_THPT",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "38ed5e02-742c-4dec-a289-b8f70b2467a1",
+      "ten_tai_lieu": "Thông báo việc chấp hành nội quy, quy chế học tập và văn hóa học đường của sinh viên UTT",
+      "ten_tep": "542_TB_CTHSSV_Van_hoa_hoc_duong.pdf",
+      "so_hieu": "542/TB-CTHSSV-2024",
+      "don_vi_ban_hanh": "Phòng Công tác học sinh sinh viên UTT",
+      "loai_tai_lieu": "THONG_BAO",
+      "ngay_ban_hanh": "2024-09-01",
+      "ngay_hieu_luc": "2024-09-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/sinh-vien/thong-bao-van-hoa-hoc-duong-n542.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/542_TB_CTHSSV.pdf",
+      "ma_bam_sha256": "ccb4cfa5d4d7f87a0b295204600f91767f42de11f284065381327df3bd34a928",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "CONG_TAC_SINH_VIEN"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "ef8c4dc8-fb31-40a7-a098-560c21acccf5",
+      "ten_tai_lieu": "Quy định chế độ làm việc, định mức giờ chuẩn giảng dạy và NCKH của giảng viên Trường ĐH Công nghệ GTVT",
+      "ten_tep": "689_QD_DHCNGTVT_Che_do_lam_viec_giang_vien.pdf",
+      "so_hieu": "689/QD-DHCNGTVT-KHCN",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-07-18",
+      "ngay_hieu_luc": "2023-08-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/utt/khoa-hoc-cong-nghe-n15.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/quy-dinh-dinh-muc-giang-vien-utt.pdf",
+      "ma_bam_sha256": "792294fdfc6044904f9348da9a14816295c02269c4c169a268783422825b42ee",
+      "tong_so_trang": 2,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "NGHIEN_CUU_KHOA_HOC",
+        "DAO_TAO",
+        "QUAN_LY_HANH_CHINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "GIANG_VIEN",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "47187829-2c78-4a8e-9bbf-9fffef55f038",
+      "ten_tai_lieu": "Quy định hoạt động Khoa học và Công nghệ của Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "3789_QD_DHCNGTVT_Hoat_dong_KHCN.pdf",
+      "so_hieu": "3789/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-12-05",
+      "ngay_hieu_luc": "2024-01-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/khoa-hoc-cong-nghe/quy-dinh-hoat-dong-khcn-n3789.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/3789_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "8760b7ab625f3056929764f40a2fac3788e6fb93974a392e439397ca05aaf608",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "NGHIEN_CUU_KHOA_HOC"
+      ],
+      "danh_sach_doi_tuong": [
+        "GIANG_VIEN",
+        "CAN_BO",
+        "SINH_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "a5cdbfc5-6bc0-4fbf-9cfb-88cfb5876aa0",
+      "ten_tai_lieu": "Giới thiệu tổng quan Trường Đại học Công nghệ Giao thông vận tải, cơ cấu tổ chức và các cơ sở đào tạo",
+      "ten_tep": "01_GT_DHCNGTVT_Tong_quan_co_so.pdf",
+      "so_hieu": "01/GT-DHCNGTVT",
+      "don_vi_ban_hanh": "Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "GIOI_THIEU",
+      "ngay_ban_hanh": "2024-01-01",
+      "ngay_hieu_luc": "2024-01-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.1",
+      "url_nguon": "https://utt.edu.vn/vn/utt/gioi-thieu-n18.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/gioi-thieu-tong-quan-utt.pdf",
+      "ma_bam_sha256": "8696dc329311225296becb0049394cb3da26db27a4f56ea5e0dd61716c330b79",
+      "tong_so_trang": 2,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "GIOI_THIEU"
+      ],
+      "danh_sach_doi_tuong": [
+        "HOC_SINH_THPT",
+        "THI_SINH",
+        "PHU_HUYNH",
+        "KHAC"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "6e27c6ff-a8c3-474f-9ff7-c9e21924e2b4",
+      "ten_tai_lieu": "Nội quy ra, vào cơ quan của Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "4027_QD_DHCNGTVT_Noi_quy_ra_vao_co_quan.pdf",
+      "so_hieu": "4027/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_DINH",
+      "ngay_ban_hanh": "2023-12-28",
+      "ngay_hieu_luc": "2024-01-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/hanh-chinh/noi-quy-ra-vao-co-quan-n4027.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/4027_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "f7e92652b4bc183eb9b069bc8d181b9bfec99a718d727b85a7d298e5bf1750b4",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN",
+        "SINH_VIEN",
+        "KHAC"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "59869edc-e768-4b72-aaf9-b67630a65f28",
+      "ten_tai_lieu": "Quy chế tổ chức và hoạt động của Hội đồng trường Trường Đại học Công nghệ Giao thông Vận tải",
+      "ten_tep": "12_QC_HDT_To_chuc_hoat_dong_Hoi_dong_truong.pdf",
+      "so_hieu": "12/QC-HĐT-2023",
+      "don_vi_ban_hanh": "Hội đồng trường Trường ĐH Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_CHE",
+      "ngay_ban_hanh": "2023-05-18",
+      "ngay_hieu_luc": "2023-06-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/hoi-dong-truong/quy-che-hoat-dong-n12.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/12_QC_HDT.pdf",
+      "ma_bam_sha256": "b4162fed24df11fff8a17ff61ef3d1efd34ba2a6c046373ceeb94df5597d3598",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "7403aef5-586a-4f79-b188-09cffff15db0",
+      "ten_tai_lieu": "Quyết định thành lập Phòng Đào tạo Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "1441_QD_DHCNGTVT_Thanh_lap_Phong_Dao_tao.pdf",
+      "so_hieu": "1441/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUYET_DINH",
+      "ngay_ban_hanh": "2011-08-23",
+      "ngay_hieu_luc": "2011-08-23",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/utt/co-cau-to-chuc/phong-dao-tao-n1441.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1441_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "8aca65d4d11895db16adb67fd40d9d159c2250c2c6c9ad75ebc7454ea2c79d1d",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN",
+        "SINH_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "4f5bb715-eb6a-48f0-873c-1d1fb57aab2c",
+      "ten_tai_lieu": "Quyết định thành lập Khoa Công nghệ thông tin Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "1457_QD_DHCNGTVT_Thanh_lap_Khoa_CNTT.pdf",
+      "so_hieu": "1457/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUYET_DINH",
+      "ngay_ban_hanh": "2011-08-23",
+      "ngay_hieu_luc": "2011-08-23",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/utt/co-cau-to-chuc/khoa-cong-nghe-thong-tin-n1457.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1457_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "b27740ad53355802220e7d05fb30bf290808b443a61f16138922a1d622b2ee4d",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "GIANG_VIEN",
+        "HOC_SINH_THPT"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "6b40c37d-a250-4700-a84c-b465bfb601cd",
+      "ten_tai_lieu": "Quyết định thành lập Khoa Kinh tế vận tải Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "1453_QD_DHCNGTVT_Thanh_lap_Khoa_Kinh_te_van_tai.pdf",
+      "so_hieu": "1453/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUYET_DINH",
+      "ngay_ban_hanh": "2011-08-23",
+      "ngay_hieu_luc": "2011-08-23",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/utt/co-cau-to-chuc/khoa-kinh-te-van-tai-n1453.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1453_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "8c184de4e17163e4c1e469757ff27011a219b9bdb975ef72c4c7721996270410",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH",
+        "DAO_TAO"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "GIANG_VIEN",
+        "THI_SINH"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "aedf65b5-0382-4d05-bca9-435e213f6c54",
+      "ten_tai_lieu": "Quyết định thành lập Cơ sở Đào tạo Thái Nguyên thuộc Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "1439_QD_DHCNGTVT_Thanh_lap_Co_so_Thai_Nguyen.pdf",
+      "so_hieu": "1439/QĐ-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUYET_DINH",
+      "ngay_ban_hanh": "2011-08-23",
+      "ngay_hieu_luc": "2011-08-23",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/utt/co-cau-to-chuc/co-so-thai-nguyen-n1439.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/1439_QD_DHCNGTVT.pdf",
+      "ma_bam_sha256": "b498b3a77a4cbf4c436f96cdc68cab97c2932997df8580bf911e9f8e29db0142",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH",
+        "GIOI_THIEU"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN",
+        "SINH_VIEN",
+        "KHAC"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "7e4dc515-8a2c-4c8c-946c-8cc4f7cef744",
+      "ten_tai_lieu": "Quy chế đào tạo, bồi dưỡng viên chức và người lao động Trường Đại học Công nghệ GTVT",
+      "ten_tep": "2104_QC_DHCNGTVT_Dao_tao_boi_duong_vien_chuc.pdf",
+      "so_hieu": "2104/QC-ĐHCNGTVT-TCCB",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_CHE",
+      "ngay_ban_hanh": "2022-11-15",
+      "ngay_hieu_luc": "2022-12-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/to-chuc-can-bo/quy-che-boi-duong-vien-chuc-n2104.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/2104_QC_DHCNGTVT.pdf",
+      "ma_bam_sha256": "e1bfd75668234b023e3d02a25397149e895ae4c2a235d1b32c95691eefdb8dc4",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "80897112-d46f-42f8-907f-b9b35e894cee",
+      "ten_tai_lieu": "Quy chế chi tiêu nội bộ và định mức tài chính cơ quan Trường Đại học Công nghệ Giao thông vận tải",
+      "ten_tep": "102_QC_DHCNGTVT_Chi_tieu_noi_bo.pdf",
+      "so_hieu": "102/QC-DHCNGTVT-NB",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_CHE",
+      "ngay_ban_hanh": "2024-01-10",
+      "ngay_hieu_luc": "2024-01-15",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2024.NB",
+      "url_nguon": "https://utt.edu.vn/vn/e-office/tai-lieu-noi-bo/",
+      "url_tep_goc": null,
+      "ma_bam_sha256": "08acdfb529ebc4386d31a6581ace81be391f73c36450e75bdfd6de16b61a34ca",
+      "tong_so_trang": 2,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHUA_XAC_MINH",
+      "pham_vi_truy_cap": "NOI_BO_CAN_BO",
+      "la_du_lieu_thu_nghiem": true
+    },
+    {
+      "ma_tai_lieu": "e0b50635-87ed-4395-8d96-0ff42a10c6fb",
+      "ten_tai_lieu": "Quy chế đánh giá, xếp loại kết quả lao động hàng tháng để làm căn cứ trả thu nhập tăng thêm cho viên chức, người lao động",
+      "ten_tep": "3318_QC_DHCNGTVT_Danh_gia_lao_dong_hang_thang.pdf",
+      "so_hieu": "3318/QC-ĐHCNGTVT",
+      "don_vi_ban_hanh": "Hiệu trưởng Trường Đại học Công nghệ Giao thông vận tải",
+      "loai_tai_lieu": "QUY_CHE",
+      "ngay_ban_hanh": "2023-11-20",
+      "ngay_hieu_luc": "2023-12-01",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "1.0",
+      "url_nguon": "https://utt.edu.vn/vn/to-chuc-can-bo/quy-che-danh-gia-lao-dong-n3318.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/3318_QC_DHCNGTVT.pdf",
+      "ma_bam_sha256": "7ae02f3165f47dc67319dc0c12501b2cb24f60a4ed57d2cb09aeba4ca1c28c10",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "QUAN_LY_HANH_CHINH"
+      ],
+      "danh_sach_doi_tuong": [
+        "CAN_BO",
+        "GIANG_VIEN"
+      ],
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHUA_RO_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "ma_tai_lieu": "05698d25-0ac8-4dfd-93a7-deb80c1fc2a9",
+      "ten_tai_lieu": "Thông báo thời hạn nộp học phí học kỳ 2 và cảnh báo xử lý học vụ đối với sinh viên nợ đọng học phí",
+      "ten_tep": "108_TB_TCKT_Canh_bao_no_hoc_phi.pdf",
+      "so_hieu": "108/TB-TCKT-2025",
+      "don_vi_ban_hanh": "Phòng Tài chính - Kế toán Trường Đại học Công nghệ GTVT",
+      "loai_tai_lieu": "THONG_BAO",
+      "ngay_ban_hanh": "2025-02-10",
+      "ngay_hieu_luc": "2025-02-15",
+      "ngay_het_hieu_luc": null,
+      "ngay_thu_thap": "2026-11-19",
+      "phien_ban": "2025.1",
+      "url_nguon": "https://utt.edu.vn/vn/sinh-vien/thong-bao-han-nop-hoc-phi-hk2-n108.html",
+      "url_tep_goc": "https://utt.edu.vn/uploads/files/108_TB_TCKT.pdf",
+      "ma_bam_sha256": "87677eea7fb9eb671e9e3b935fde871bf96214dd33b3bdae5328747baf7bf442",
+      "tong_so_trang": 1,
+      "ngon_ngu": "vi",
+      "danh_sach_chu_de": [
+        "HOC_PHI_HOC_BONG"
+      ],
+      "danh_sach_doi_tuong": [
+        "SINH_VIEN",
+        "PHU_HUYNH",
+        "CAN_BO"
+      ],
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHUA_RO_HIEU_LUC",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_du_lieu_thu_nghiem": false
+    },
+    {
+      "so_hieu": "1710/QĐ-ĐHCNGTVT",
+      "tieu_de": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ",
+      "co_quan_ban_hanh": "Trường Đại học Công nghệ Giao thông vận tải",
+      "ngay_ban_hanh": "2024-03-12",
+      "ngay_hieu_luc": "2024-03-12",
+      "pham_vi_ap_dung": "Áp dụng cho các khóa đào tạo đại học chính quy của UTT từ năm 2024",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "la_du_lieu_thu_nghiem": false,
+      "url_nguon": "https://utt.edu.vn/vn/daotao/quy-dinh-quy-che/quy-che-dao-tao-trinh-do-dai-hoc-a15936.html",
+      "file_goc": "du_lieu/QUYET_DINH_1710_QD_DHCNGTVT.pdf"
+    }
+  ]
+}

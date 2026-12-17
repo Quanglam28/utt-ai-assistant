@@ -1,0 +1,241 @@
+{
+  "phien_ban_456": [
+    {
+      "ma_phien_ban": "f90dc338-6bf0-4b6d-be2b-95ba02f4c5c8",
+      "ma_tai_lieu": "50d38b18-3627-413d-8a5f-76801f957ed7",
+      "so_hieu": "456/TB-DHCNGTVT-TCKT",
+      "tieu_de": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025",
+      "nhan_phien_ban": "2024.1",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC"
+    }
+  ],
+  "doan_456": [
+    {
+      "ma_doan": "a236adab-5cb2-48fa-98b3-59da87c24132",
+      "so_trang": 1,
+      "dieu_khoan": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 > Trang 1",
+      "noi_dung": "Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ.\n2. Khối ngành Kỹ thuật, Công nghệ kỹ thuật, Công nghệ thông tin, Cơ khí ô tô, Xây dựng công trình: 650.000 VNĐ / tín chỉ.\n3. Chương trình đào tạo chất lượng cao, định hướng ứng dụng tiên tiến: Mức thu theo phê duyệt đề án (tương đương 1.2 đến 1.5 lần mức học phí đại trà)."
+    },
+    {
+      "ma_doan": "4564cda2-a801-400e-9220-1d56c20ab3f8",
+      "so_trang": 1,
+      "dieu_khoan": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 > Trang 1",
+      "noi_dung": "Mục 2. Thời hạn nộp học phí\n- Học kỳ I: Hạn chót nộp học phí trước ngày 30/10 hàng năm.\n- Học kỳ II: Hạn chót nộp học phí trước ngày 31/03 hàng năm.\n- Học kỳ phụ hè: Nộp học phí ngay khi đăng ký học phần thành công."
+    }
+  ],
+  "qa_lien_quan_456": [
+    {
+      "ma_qa": "111ce59e-adce-413b-8954-490e5cfb810e",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CON_HIEU_LUC",
+      "cau_hoi": "Lộ trình điều chỉnh tăng học phí hàng năm của UTT tuân theo quy định nào của Chính phủ?",
+      "cau_tra_loi": "Mức điều chỉnh học phí hàng năm của UTT tuân thủ nghiêm ngặt theo Nghị định số 81/2021/NĐ-CP và Nghị định số 97/2023/NĐ-CP của Chính phủ về cơ chế thu, quản lý học phí đối với các cơ sở giáo dục công lập, mức tăng không vượt quá biên độ trần cho phép (thường dưới 10% - 12%/năm).",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": null
+        }
+      ],
+      "has_456_src": true,
+      "has_456_text": false
+    },
+    {
+      "ma_qa": "0050c98c-0337-45d4-a838-f0bfc090ad26",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Thời hạn nộp học phí học kỳ I và học kỳ II năm học 2024 - 2025 tại UTT là khi nào?",
+      "cau_tra_loi": "Theo Mục 2 Thông báo 456/TB-DHCNGTVT-TCKT: Học kỳ I hạn nộp chót trước ngày 30/10/2024; Học kỳ II hạn nộp chót trước ngày 30/03/2025; Học kỳ phụ (hè) nộp trước ngày 15/07 hàng năm. Sinh viên nộp muộn sẽ bị hệ thống tự động khóa thời khóa biểu thi.",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": "4564cda2-a801-400e-9220-1d56c20ab3f8"
+        }
+      ],
+      "has_456_src": true,
+      "has_456_text": true
+    },
+    {
+      "ma_qa": "52e88eae-cb07-44dd-ab6b-c6aa5923b504",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Khối ngành Kỹ thuật - Công nghệ của UTT có mức thu học phí theo tín chỉ là bao nhiêu?",
+      "cau_tra_loi": "Theo Thông báo 456/TB-DHCNGTVT-TCKT, khối ngành Công nghệ thông tin, Kỹ thuật ô tô, Kỹ thuật xây dựng công trình giao thông có mức thu học phí là 425.000 VNĐ/tín chỉ lý thuyết và thực hành.",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": null
+        }
+      ],
+      "has_456_src": true,
+      "has_456_text": true
+    },
+    {
+      "ma_qa": "8dd52f0f-0d10-46e7-b19d-c36c986192b6",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Khối ngành Kinh tế, Quản trị và Khoa học xã hội UTT có mức thu học phí bao nhiêu một tín chỉ?",
+      "cau_tra_loi": "Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh và Tài chính ngân hàng tại UTT có mức học phí là 385.000 VNĐ/tín chỉ theo quy định năm học 2024 - 2025.",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": "a236adab-5cb2-48fa-98b3-59da87c24132"
+        }
+      ],
+      "has_456_src": true,
+      "has_456_text": false
+    },
+    {
+      "ma_qa": "910bff3c-34c9-4dda-8a29-cbe5eabd788c",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Mức học phí năm học 2024 - 2025 đối với tân sinh viên UTT bình quân là bao nhiêu?",
+      "cau_tra_loi": "Theo Thông báo 456/TB-DHCNGTVT-TCKT, mức học phí bình quân năm học 2024 - 2025 dao động từ 13.500.000 đến 17.000.000 VNĐ/năm học tùy theo ngành đào tạo và số lượng tín chỉ sinh viên đăng ký trong từng học kỳ.",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": "a236adab-5cb2-48fa-98b3-59da87c24132"
+        }
+      ],
+      "has_456_src": true,
+      "has_456_text": true
+    },
+    {
+      "ma_qa": "c95c5f71-0390-480a-968e-5a93d926f7ff",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Học phí toàn khóa học đại học tại trường UTT dao động khoảng bao nhiêu tiền?",
+      "cau_tra_loi": "Theo Thông báo 456/TB-DHCNGTVT-TCKT, tổng học phí toàn khóa học (4 năm chuẩn gồm khoảng 130 - 145 tín chỉ) dao động từ 55.000.000 đến 65.000.000 VNĐ tùy theo khối ngành đào tạo (khối Kinh tế khoảng 55 - 58 triệu, khối Kỹ thuật - Công nghệ khoảng 60 - 65 triệu đồng toàn khóa).",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": "a236adab-5cb2-48fa-98b3-59da87c24132"
+        }
+      ],
+      "has_456_src": true,
+      "has_456_text": true
+    }
+  ],
+  "qa_con_hieu_luc_hoc_phi_thanh_toan": [
+    {
+      "ma_qa": "26e69174-7440-4582-91c8-8ea42212f8a7",
+      "cau_hoi": "Chế độ bồi dưỡng tiêu chuẩn chức danh nghề nghiệp và lý luận chính trị đối với cán bộ, chuyên viên?",
+      "cau_tra_loi": "Theo Điều 6 Quy chế 2104/QC-ĐHCNGTVT-TCCB, cán bộ chuyên viên nằm trong quy hoạch vị trí việc làm được Nhà trường cử tham gia các lớp bồi dưỡng Quản lý nhà nước ngạch chuyên viên/chuyên viên chính, chứng chỉ chức danh nghề nghiệp và Trung cấp LLCT được thanh toán 100% học phí bồi dưỡng.",
+      "nguon": [
+        {
+          "so_hieu": "2104/QC-ĐHCNGTVT-TCCB",
+          "doan_id": "9191020e-5d26-493c-9f6f-058bf4de5089"
+        }
+      ]
+    },
+    {
+      "ma_qa": "1d0f9096-5811-4cf0-8512-84677b17b405",
+      "cau_hoi": "Con em thương binh, bệnh binh học tại UTT được hưởng chính sách miễn giảm học phí thế nào?",
+      "cau_tra_loi": "Theo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, con thương binh hoặc bệnh binh suy giảm KNLĐ từ 81% trở lên được miễn 100% học phí; con thương binh, bệnh binh suy giảm KNLĐ từ 21% đến dưới 81% được giảm 70% học phí theo quy định chính sách của Nhà nước.",
+      "nguon": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "doan_id": "39024188-ec70-4e45-8479-e9793331391b"
+        }
+      ]
+    },
+    {
+      "ma_qa": "46b3653c-d84e-4dbd-b6a5-2a5f05915b88",
+      "cau_hoi": "Giảng viên được cử đi học Nghiên cứu sinh (tiến sĩ) được hưởng những chế độ hỗ trợ tài chính nào?",
+      "cau_tra_loi": "Theo Điều 6 Quy chế 2104/QC-ĐHCNGTVT-TCCB, giảng viên được cử đi học nghiên cứu sinh được hỗ trợ 100% học phí đào tạo theo hợp đồng, hưởng nguyên lương và các khoản phụ cấp hiện hưởng, được hỗ trợ kinh phí bảo vệ luận án tiến sĩ từ 30 đến 50 triệu đồng sau khi nhận bằng đúng hạn.",
+      "nguon": [
+        {
+          "so_hieu": "2104/QC-ĐHCNGTVT-TCCB",
+          "doan_id": "9191020e-5d26-493c-9f6f-058bf4de5089"
+        }
+      ]
+    },
+    {
+      "ma_qa": "3a260751-0691-4ad7-ac56-071326596a3c",
+      "cau_hoi": "Hồ sơ và thời gian nộp hồ sơ xin miễn giảm học phí cho sinh viên UTT như thế nào?",
+      "cau_tra_loi": "Hồ sơ gồm: Đơn xin miễn giảm học phí (theo mẫu) và Bản sao công chứng giấy tờ minh chứng diện chính sách (thẻ thương binh, giấy chứng nhận hộ nghèo...). Sinh viên nộp về Phòng Công tác HSSV trong vòng 30 ngày kể từ ngày bắt đầu học kỳ mới.",
+      "nguon": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "doan_id": null
+        }
+      ]
+    },
+    {
+      "ma_qa": "111ce59e-adce-413b-8954-490e5cfb810e",
+      "cau_hoi": "Lộ trình điều chỉnh tăng học phí hàng năm của UTT tuân theo quy định nào của Chính phủ?",
+      "cau_tra_loi": "Mức điều chỉnh học phí hàng năm của UTT tuân thủ nghiêm ngặt theo Nghị định số 81/2021/NĐ-CP và Nghị định số 97/2023/NĐ-CP của Chính phủ về cơ chế thu, quản lý học phí đối với các cơ sở giáo dục công lập, mức tăng không vượt quá biên độ trần cho phép (thường dưới 10% - 12%/năm).",
+      "nguon": [
+        {
+          "so_hieu": "456/TB-DHCNGTVT-TCKT",
+          "doan_id": null
+        }
+      ]
+    },
+    {
+      "ma_qa": "0075b5f1-8805-4135-bf91-a815185d060f",
+      "cau_hoi": "Những đối tượng sinh viên nào được miễn 100% học phí theo quy định chế độ chính sách?",
+      "cau_tra_loi": "Theo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, sinh viên được miễn 100% học phí gồm: 1) Con liệt sĩ; con thương binh, con bệnh binh suy giảm KNLĐ từ 81% trở lên; 2) Sinh viên khuyết tật nặng hoặc đặc biệt nặng; 3) Sinh viên dân tộc thiểu số thuộc hộ nghèo/cận nghèo tại vùng có điều kiện KTXH đặc biệt khó khăn.",
+      "nguon": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "doan_id": "39024188-ec70-4e45-8479-e9793331391b"
+        }
+      ]
+    },
+    {
+      "ma_qa": "a57bee39-7044-4859-9dae-ba9e5ab8d36b",
+      "cau_hoi": "Phụ huynh có thể nộp học phí thay cho con qua chuyển khoản ngân hàng không?",
+      "cau_tra_loi": "Có. Phụ huynh hoàn toàn có thể chuyển khoản học phí trực tiếp từ bất kỳ ứng dụng ngân hàng nào vào số tài khoản Agribank hoặc BIDV chính thức của trường. Phụ huynh lưu ý ghi đúng cú pháp nội dung: [Mã sinh viên của con] - [Họ và tên con] - [Nộp học phí HK...].",
+      "nguon": [
+        {
+          "so_hieu": "128/HD-TCKT-2024",
+          "doan_id": "eb483e58-a5e2-4d79-b79f-62183e95202f"
+        }
+      ]
+    },
+    {
+      "ma_qa": "b361d485-a7ed-470f-bc42-96b326d14e29",
+      "cau_hoi": "Phụ huynh có thể theo dõi kết quả học tập và rèn luyện của con bằng cách nào?",
+      "cau_tra_loi": "Phụ huynh có thể sử dụng tài khoản Portal hoặc ứng dụng UTT Smart (đăng nhập bằng mã sinh viên của con) để xem bảng điểm chi tiết từng học kỳ, tình hình điểm danh chuyên cần, điểm rèn luyện và trạng thái hoàn thành nghĩa vụ học phí cập nhật theo thời gian thực.",
+      "nguon": [
+        {
+          "so_hieu": "845/QĐ-ĐHCNGTVT-VP",
+          "doan_id": null
+        }
+      ]
+    },
+    {
+      "ma_qa": "cc86bb2f-d66d-48c5-b533-c6d4b9dd1a7a",
+      "cau_hoi": "Sinh viên thuộc hộ nghèo, cận nghèo được hỗ trợ chi phí học tập và học bổng ra sao?",
+      "cau_tra_loi": "Sinh viên thuộc hộ nghèo, cận nghèo theo chuẩn nghèo quốc gia được giảm 50% đến 70% học phí, được cấp tiền hỗ trợ chi phí học tập theo Quyết định 66/2013/QĐ-TTg của Thủ tướng Chính phủ và được ưu tiên xét cấp các gói học bổng tài trợ của doanh nghiệp hợp tác với UTT.",
+      "nguon": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "doan_id": "39024188-ec70-4e45-8479-e9793331391b"
+        }
+      ]
+    },
+    {
+      "ma_qa": "a4b694c8-56a9-40b8-a026-7187eaa4d08f",
+      "cau_hoi": "Thủ khoa và Á khoa kỳ tuyển sinh đại học vào UTT nhận được mức học bổng đầu vào như thế nào?",
+      "cau_tra_loi": "Theo Quy định 512/QD-DHCNGTVT-CTHSSV, Thủ khoa đầu vào toàn trường được trao học bổng tương đương 100% học phí toàn khóa học (4 năm) nếu duy trì học lực giỏi; Á khoa và Thủ khoa các ngành được miễn 100% học phí năm thứ nhất.",
+      "nguon": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "doan_id": null
+        }
+      ]
+    },
+    {
+      "ma_qa": "6e15d902-a949-4541-bfd8-6ed22c1e522d",
+      "cau_hoi": "Trường UTT có chính sách học bổng đầu vào nào dành cho học sinh giỏi quốc gia, quốc tế?",
+      "cau_tra_loi": "Theo Quy định 512/QD-DHCNGTVT-CTHSSV, thí sinh đạt giải Nhất, Nhì, Ba trong kỳ thi chọn học sinh giỏi quốc gia hoặc cuộc thi KHKT quốc tế khi nhập học UTT sẽ được cấp học bổng toàn phần 100% học phí năm học đầu tiên và ưu tiên xét chọn các chương trình học bổng doanh nghiệp.",
+      "nguon": [
+        {
+          "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+          "doan_id": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "qa": [
+    {
+      "ma_qa": "8dd52f0f-0d10-46e7-b19d-c36c986192b6",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Khối ngành Kinh tế, Quản trị và Khoa học xã hội UTT có mức thu học phí bao nhiêu một tín chỉ?"
+    },
+    {
+      "ma_qa": "52e88eae-cb07-44dd-ab6b-c6aa5923b504",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Khối ngành Kỹ thuật - Công nghệ của UTT có mức thu học phí theo tín chỉ là bao nhiêu?"
+    },
+    {
+      "ma_qa": "c95c5f71-0390-480a-968e-5a93d926f7ff",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Học phí toàn khóa học đại học tại trường UTT dao động khoảng bao nhiêu tiền?"
+    },
+    {
+      "ma_qa": "910bff3c-34c9-4dda-8a29-cbe5eabd788c",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Mức học phí năm học 2024 - 2025 đối với tân sinh viên UTT bình quân là bao nhiêu?"
+    },
+    {
+      "ma_qa": "0050c98c-0337-45d4-a838-f0bfc090ad26",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Thời hạn nộp học phí học kỳ I và học kỳ II năm học 2024 - 2025 tại UTT là khi nào?"
+    },
+    {
+      "ma_qa": "a0586f87-e0c2-4f51-9230-a6e6a64784e3",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Số tài khoản ngân hàng chính thức để sinh viên nộp học phí UTT là số nào?"
+    },
+    {
+      "ma_qa": "2f6e796f-918e-411b-ba71-4583171146e4",
+      "trang_thai_xac_minh": "DA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "cau_hoi": "Cú pháp chuẩn ghi nội dung chuyển khoản khi sinh viên nộp học phí qua Internet Banking là gì?"
+    }
+  ],
+  "phien_ban_128": [
+    {
+      "ma_phien_ban": "cf254480-6e09-4ca3-aa3f-f53b7de20bbe",
+      "so_hieu": "128/HD-TCKT-2024",
+      "trang_thai_hieu_luc": "CHUA_XAC_MINH"
+    }
+  ],
+  "phien_ban_456": [
+    {
+      "ma_phien_ban": "f90dc338-6bf0-4b6d-be2b-95ba02f4c5c8",
+      "so_hieu": "456/TB-DHCNGTVT-TCKT",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC"
+    }
+  ]
+}

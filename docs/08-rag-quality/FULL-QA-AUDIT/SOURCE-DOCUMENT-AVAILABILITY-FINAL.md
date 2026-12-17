@@ -1,0 +1,25 @@
+# KIỂM TRA TÌNH TRẠNG TÀI LIỆU GỐC (SOURCE DOCUMENT AVAILABILITY)
+
+> **Nguyên tắc (Nhiệm vụ 2):** Kiểm tra trên đĩa (`d:\UTT  CHATBOX\du_lieu\`) và bảng `tep_tai_lieu` trong PostgreSQL staging `5435`. Ghi **`NOT_AVAILABLE`** nếu không có PDF gốc thật; **không** tự tạo văn bản giả và **không** coi metadata `DA_XAC_MINH_HIEU_LUC` là đã có PDF gốc.
+
+- **Tổng số tệp trong `tep_tai_lieu` (`5435`):** `0`.
+- **PDF chính thức duy nhất trên đĩa (`du_lieu/`):** `QUYET_DINH_1710_QD_DHCNGTVT.pdf` (10 tệp còn lại trong `du_lieu/thu_nghiem` & `tai_lieu_goc` là tệp thử nghiệm `TEST_DOC` / `ASTU`).
+
+| Số hiệu | Tên tài liệu | Phiên bản | Ngày thu thập | Trạng thái DB | Phạm vi | URL nguồn (metadata) | PDF gốc trên đĩa |
+|---|---|---|---|---|---|---|---|
+| `01/DA-DHCNGTVT-2025` | Đề án tuyển sinh trình độ đại học chính quy Trường | `2025.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/tuyensinh | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `01/GT-DHCNGTVT` | Giới thiệu tổng quan Trường Đại học Công nghệ Giao | `2024.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/gioi-thieu-n18.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `1439/QĐ-ĐHCNGTVT` | Quyết định thành lập Cơ sở Đào tạo Thái Nguyên thu | `1.0` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/co-cau-to-chuc/co-so-thai-nguyen-n1439.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `1441/QĐ-ĐHCNGTVT` | Quyết định thành lập Phòng Đào tạo Trường Đại học  | `1.0` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/co-cau-to-chuc/phong-dao-tao-n1441.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `1453/QĐ-ĐHCNGTVT` | Quyết định thành lập Khoa Kinh tế vận tải Trường Đ | `1.0` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/co-cau-to-chuc/khoa-kinh-te-van-tai-n1453.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `1457/QĐ-ĐHCNGTVT` | Quyết định thành lập Khoa Công nghệ thông tin Trườ | `1.0` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/co-cau-to-chuc/khoa-cong-nghe-thong-tin-n1457.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `1672/QĐ-ĐHCNGTVT-KTĐBCL` | Quy định công tác khảo thí, coi thi, chấm thi và g | `2023.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/khao-thi/quy-dinh-khao-thi-phuc-khao-n1672.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `1892/QĐ-ĐHCNGTVT-ĐT` | Quy định chuẩn đầu ra Ngoại ngữ và Công nghệ thông | `2023.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/dao-tao/chuan-dau-ra-ngoai-ngu-tin-hoc-n1892.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `215/QD-DHCNGTVT-KTX` | Quy định quản lý, sử dụng Ký túc xá và an ninh trậ | `2024.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/ky-tuc-xa-sinh-vien-n50.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `312/TB-HĐTS-2025` | Thông báo ngưỡng điểm nhận hồ sơ xét tuyển đại học | `2025.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/tuyensinh/thong-bao-diem-san-xet-tuyen-n312.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `3827/QĐ-ĐHCNGTVT` | Quy định xây dựng, thẩm định, ban hành, rà soát, đ | `1.0` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/dao-tao/chuan-dau-ra-chuong-trinh-dao-tao-n3827.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `512/QD-DHCNGTVT-CTHSSV` | Quy định xét, cấp học bổng khuyến khích học tập và | `2024.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/quy-dinh-hoc-bong-n45.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `542/TB-CTHSSV-2024` | Thông báo việc chấp hành nội quy, quy chế học tập  | `2024.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/sinh-vien/thong-bao-van-hoa-hoc-duong-n542.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `689/QD-DHCNGTVT-KHCN` | Quy định chế độ làm việc, định mức giờ chuẩn giảng | `2024.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/utt/khoa-hoc-cong-nghe-n15.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `782/HD-ĐT-2024` | Hướng dẫn đăng ký học phần và xử lý học vụ trực tu | `2024.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/dao-tao/huong-dan-dang-ky-hoc-phan-portal-n782.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |
+| `845/QĐ-ĐHCNGTVT-VP` | Quy định giải quyết thủ tục hành chính điện tử cho | `2025.1` | `2026-11-19` | `DA_XAC_MINH_HIEU_LUC` | `CONG_KHAI` | https://utt.edu.vn/vn/sinh-vien/quy-dinh-mot-cua-dien-tu-n845.html | **NOT_AVAILABLE** *(chỉ có metadata & tóm tắt)* |

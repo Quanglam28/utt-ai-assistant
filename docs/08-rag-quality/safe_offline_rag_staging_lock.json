@@ -1,0 +1,21 @@
+{
+  "label": "SAFE OFFLINE RAG STAGING (NOT PRODUCTION-READY)",
+  "env": {
+    "BAT_LLM": false,
+    "GEMINI_API_KEY": "",
+    "FAISS_ACTIVE": false,
+    "BAT_SUBCHUNK_DIEU": false,
+    "PG_PORT": 5435
+  },
+  "checksums_sha256": {
+    "backend/ung_dung/api/v1/dieu_tuyen.py": "3507b277b1dea9d0c60e9a9ec51427f88a52689f2c0227e7dce1bf6632c31997",
+    "backend/ung_dung/quan_ly_phien_ban/dong_bo_chi_muc.py": "c684e5cb19600521274e9d15589db61a106bf1299c630306f0f2a9ce6ecc2044",
+    "backend/ung_dung/tao_cau_tra_loi/bo_danh_gia_can_cu.py": "50aea8f81deb0b1f93e6f5ab2c45f22b1d0ae339fa320422c90a482d0d339750",
+    "backend/ung_dung/tao_cau_tra_loi/bo_sinh.py": "d3a945511228a8250ed51d4512e57de64501576dddcba7b67092c38c972c0f55",
+    "backend/ung_dung/tao_cau_tra_loi/ung_vien_rag.py": "92f45a225de848ac17677b6a2be06fd1d135984e0c6d0bcbbae9aae85e9518f4",
+    "du_lieu/kho_hoi_dap.json": "960a55fd8b70d36da97ce5dc63800720b67964512c5b77a5d598aa167b63b8f7",
+    "docs/08-rag-quality/pre_lock_staging_snapshot.json": "a65551cec219c4dca8cdb0cb12a3bff97f0d8665ab1d261eaabe1b39ce44e4dc",
+    "docs/08-rag-quality/pre_restart_results.json": "eb67052a613e7ecd55c73a67223c9e698f5cfb18ca1ffd667a99363998d04ec5",
+    "docs/08-rag-quality/post_restart_results.json": "719b2e13fb521e6a8f6e9c0d8202f2b32b79a45d9c35ba4e4bdd4940b065c958"
+  }
+}

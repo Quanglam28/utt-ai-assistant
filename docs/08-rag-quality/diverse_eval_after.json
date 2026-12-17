@@ -1,0 +1,605 @@
+[
+  {
+    "id": "D01",
+    "nhom": "Dang ky hoc phan",
+    "cau_hoi": "Sinh viên đăng ký học phần tín chỉ trên cổng thông tin như thế nào?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5519
+      },
+      {
+        "ma_doan": "18f4b794-1d1d-4520-8b2d-1640436a9f4e",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 8,
+        "diem_rerank": 0.5519
+      },
+      {
+        "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 19,
+        "diem_rerank": 0.5519
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n3. Người học liên thông thực hiện chương trình đào tạo và đăng ký học tập theo kế hoạch chung như các sinh viên khác cùng hình thức đào tạo. Trên cơ sở công nhận và chuyển đổi tín chỉ của Hội đồng chuyên môn Nhà trường, sinh viên được miễn trừ các học phần tương ứng với những khối lượng học tập đã tích lũy theo quy định tại.\n\n📖 **2. Quy định chi tiết:**\n6. Xây dựng thời khoá biểu chi tiết Các hoạt động giảng dạy học tập trên KHTT được quy định cụ thể trên Thời khoá biểu (TKB) là một văn bản mang tính bắt buộc, các cá nhân và đơn vị phải thực hiện. a) Chậm nhất 01 tháng trước khi bắt đầu h ọc kỳ mới , Trưởng các đơn vị liên quan có trách nhiệm cung cấp các thông tin cần thiết cho phòng Đào tạo , khoa Đào tạo tại chức như: để xây dựng thời khóa biểu, cụ thể: - Phòng Hành chính - Quản trị cung cấp c ác số liệu thực tế về giảng...\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\n4. Điều kiện, thủ tục tiếp nhận học liên thông: việc công nhận, chuyển đổi tín chỉ và miễn trừ học phần cho sinh viên liên thông dựa trên nguyên tắc công bằng, minh bạch với mọi đối tượng, bảo đảm chặt chẽ yêu cầu về chất lượng, áp dụng chuẩn đầu ra chung như đối với những sinh viên khác.\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 28), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 7), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 22))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào ...",
+        "diem_ky_thuat": 0.5519
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 7,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 7 \n \nd) Việc xây dựng KHTT mang tính kế thừa, có điều chỉnh, bổ các nội dung cần \nthiết; Dự thảo KHTT phải...",
+        "diem_ky_thuat": 0.5615
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 22,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 22 \n \nkhóa học (gọi tắt là N) và số tín chỉ trung bình một năm học theo kế hoạch học tập \nchuẩn (gọi tắt l...",
+        "diem_ky_thuat": 0.5615
+      }
+    ],
+    "db_doan_ids": [
+      "aba1fad6-037b-47a7-804c-740b39aeacfd",
+      "f6f2a7ad-12dd-4c8d-afab-af4977cdaa3e",
+      "20692b50-75c7-437b-8666-36af7d5b4dd4"
+    ]
+  },
+  {
+    "id": "D02",
+    "nhom": "Dang ky KTX",
+    "cau_hoi": "Tân sinh viên đăng ký ở ký túc xá cần những thủ tục gì?",
+    "qa_candidate": {
+      "ma_qa": "e19c0a8e-82ee-472a-ba9c-38623c618ce2",
+      "so_hieu": "215/QD-DHCNGTVT-KTX",
+      "diem_khop": 0.9211428571428572
+    },
+    "bm25_candidates": [
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5265
+      },
+      {
+        "ma_doan": "f9deb8e1-e614-4dcf-abd0-cfaedd150745",
+        "so_hieu": "845/QĐ-ĐHCNGTVT-VP",
+        "so_trang": 1,
+        "diem_rerank": 0.4971
+      },
+      {
+        "ma_doan": "1d74001e-cd0c-417c-95e3-7968f152adfa",
+        "so_hieu": "215/QD-DHCNGTVT-KTX",
+        "so_trang": 1,
+        "diem_rerank": 0.4676
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo thông tin và quy định chính thức của Trường ĐH Công nghệ Giao thông vận tải:\n\n📌 **1. Trả lời trực tiếp:**\n- Được tham gia các hoạt động của Đoàn thanh niên, Hội sinh viên, CLB, tổ, đội, nhóm; không ngừng rèn luyện đạo đức lối sống và thể chất phù hợp với mục tiêu đào tạo của ngành học; - Được đóng góp ý kiến về các nội dung: phương pháp giảng dạy của giảng viên, công tác quản lý, phục vụ, điều kiện cơ sở vật chất theo từng học kỳ và từng năm học...; - Được tiếp cận nguồn học bổng, chính sách hỗ trợ, miễn giảm học phí của Nhà nước, Nhà trường; - Ngoài thời gian học tập ở trên lớp, tại các phòng thực hành, thí nghiệm, tại cơ sở thực tập...\n\n📖 **2. Quy định chi tiết:**\n1. Từ tháng 4/2025, Nhà trường chuyển toàn bộ các thủ tục sau sang giải quyết điện tử: - Cấp Giấy xác nhận là sinh viên vay vốn ngân hàng chính sách; - Cấp Giấy giới thiệu thực tập, liên hệ công tác; - Đăng ký cấp lại thẻ sinh viên bị mất hoặc hỏng; - Đăng ký cấp Bảng điểm kết quả học tập tạm thời/toàn khóa; - Nộp đơn xin nghỉ học tạm thời, bảo lưu kết quả hoặc thôi học.\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\n4. Điều kiện, thủ tục tiếp nhận học liên thông: việc công nhận, chuyển đổi tín chỉ và miễn trừ học phần cho sinh viên liên thông dựa trên nguyên tắc công bằng, minh bạch với mọi đối tượng, bảo đảm chặt chẽ yêu cầu về chất lượng, áp dụng chuẩn đầu ra chung như đối với những sinh viên khác.\n\n🌐 *Thông tin liên hệ:* Bạn có thể xem thêm tại website https://utt.edu.vn hoặc liên hệ bộ phận tư vấn.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 11), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 28), Quy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT (Số: 845/QĐ-ĐHCNGTVT-VP, Trang: 1))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 11,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 11 \n \n- Được tham gia các hoạt động  của Đoàn thanh niên, Hội sinh viên, CLB, tổ, \nđội, nhóm; không ngừng ...",
+        "diem_ky_thuat": 0.5118
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào ...",
+        "diem_ky_thuat": 0.5265
+      },
+      {
+        "so_hieu": "845/QĐ-ĐHCNGTVT-VP",
+        "so_trang": 1,
+        "doan_trich_yeu": "Quy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT (Số hiệu: 845/QĐ-ĐHCNGTVT-VP). Điều 3. Các thủ tục hành chính giải quyết trực tuyến 100%\n1. Từ tháng 4/2025, Nhà trường ch...",
+        "diem_ky_thuat": 0.4971
+      }
+    ],
+    "db_doan_ids": [
+      "137effad-c621-4ac8-b104-b94232cba086",
+      "aba1fad6-037b-47a7-804c-740b39aeacfd",
+      "f9deb8e1-e614-4dcf-abd0-cfaedd150745"
+    ]
+  },
+  {
+    "id": "D03",
+    "nhom": "Dieu kien tot nghiep",
+    "cau_hoi": "Điều kiện công nhận tốt nghiệp đại học chính quy tại UTT là gì?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "e3fed36d-a841-42f7-8b0c-3c0b4250c343",
+        "so_hieu": "01/DA-DHCNGTVT-2025",
+        "so_trang": 1,
+        "diem_rerank": 0.6
+      },
+      {
+        "ma_doan": "d9ba6cf2-2bc4-4ca6-b331-5aa2d9c05063",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 27,
+        "diem_rerank": 0.5886
+      },
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5886
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n1. Sinh viên có thể đăng ký học thêm các học phần của một chương trình khác, ngành khác khi điều kiện của Nhà trường cho phép, nhưng chỉ được hưởng các quyền lợi chính thức và được xem xét công nhận tốt nghiệp chương trình thứ hai khi đã đăng ký thành công học chương trình thứ hai theo quy định tại khoản 2 Điều này.\n\n📖 **2. Quy định chi tiết:**\n5. Người học sử dụng hồ sơ, văn bằng, chứng chỉ giả làm điều kiện trúng tuyển hoặc điều kiện tốt nghiệp sẽ bị buộc thôi học; văn bằng tốt nghiệp nếu đã được cấp sẽ bị thu hồi, huỷ bỏ. Ngoài trường hợp nêu tại khoản trên, tùy theo mức độ sai phạm, sinh viên sẽ bị xử lý kỷ luật theo quy định của Quy chế công tác sinh viên và Quy chế tuyển sinh đại học hệ chính quy hiện hành.\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\n3. Sinh viên theo học trình độ đại học hệ chính quy, nếu thuộc diện bị buộc thôi học theo quy định tại các điểm a, b khoản 2 của Điều này được Nhà trường bảo lưu kết quả học tập đã tích lũy. Sinh viên có thể xin xét chuyển sang hình thức đào tạo vừa làm vừa học hoặc đào tạo từ xa tương ứng của Trường nếu còn trong thời gian học tập theo quy định đối với hình thức đào tạo chuyển đến và được công nhận chuyển đổi với...\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 27), Đề án tuyển sinh trình độ đại học chính quy Trường Đại học Công nghệ Giao thông vận tải năm 2025 (Số: 01/DA-DHCNGTVT-2025, Trang: 1), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 28))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 27,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 27 \n \nĐiều 18. Học cùng lúc hai chương trình \n1. Sinh viên có thể đăng ký học thêm các học phần của một ch...",
+        "diem_ky_thuat": 0.5886
+      },
+      {
+        "so_hieu": "01/DA-DHCNGTVT-2025",
+        "so_trang": 1,
+        "doan_trich_yeu": "Đề án tuyển sinh trình độ đại học chính quy Trường Đại học Công nghệ Giao thông vận tải năm 2025 (Số hiệu: 01/DA-DHCNGTVT-2025). Điều 1. Đối tượng và điều kiện tuyển sinh đại học UTT\n1. Thí sinh đã tốt nghiệp chương trìn...",
+        "diem_ky_thuat": 0.6
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào ...",
+        "diem_ky_thuat": 0.5886
+      }
+    ],
+    "db_doan_ids": [
+      "d9ba6cf2-2bc4-4ca6-b331-5aa2d9c05063",
+      "e3fed36d-a841-42f7-8b0c-3c0b4250c343",
+      "aba1fad6-037b-47a7-804c-740b39aeacfd"
+    ]
+  },
+  {
+    "id": "D04",
+    "nhom": "Viec lam sau tot nghiep",
+    "cau_hoi": "Tỷ lệ sinh viên UTT có việc làm sau khi tốt nghiệp là bao nhiêu?",
+    "qa_candidate": {
+      "ma_qa": "90bbb355-61f8-4c44-9641-5b736d929f35",
+      "so_hieu": "01/GT-DHCNGTVT",
+      "diem_khop": 0.944
+    },
+    "bm25_candidates": [
+      {
+        "ma_doan": "f8f33fb0-2100-4e93-b6c4-40a997e0e7c1",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 23,
+        "diem_rerank": 0.5706
+      },
+      {
+        "ma_doan": "4ab85751-a429-417b-9b14-d6cc3f405c31",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 29,
+        "diem_rerank": 0.5559
+      },
+      {
+        "ma_doan": "9191020e-5d26-493c-9f6f-058bf4de5089",
+        "so_hieu": "2104/QC-ĐHCNGTVT-TCCB",
+        "so_trang": 1,
+        "diem_rerank": 0.5559
+      }
+    ],
+    "co_trang_thai": "THIEU_CAN_CU",
+    "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không trực tiếp hỗ trợ điều kiện đặc thù của câu hỏi.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+    "danh_sach_trich_dan": [],
+    "db_doan_ids": []
+  },
+  {
+    "id": "D05",
+    "nhom": "Diem F / hoc lai",
+    "cau_hoi": "Em bị điểm F một môn thì có phải đóng tiền học lại từ đầu không?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5545
+      },
+      {
+        "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 19,
+        "diem_rerank": 0.5432
+      },
+      {
+        "ma_doan": "c34918d8-7849-4712-9cc8-03e7338edf6e",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 12,
+        "diem_rerank": 0.5432
+      }
+    ],
+    "co_trang_thai": "THIEU_CAN_CU",
+    "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không chứa bằng chứng về đối tượng và điều kiện cốt lõi của câu hỏi.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+    "danh_sach_trich_dan": [],
+    "db_doan_ids": []
+  },
+  {
+    "id": "D06",
+    "nhom": "Diem cai thien",
+    "cau_hoi": "Sinh viên muốn đăng ký học cải thiện điểm để nâng GPA thì quy định thế nào?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "f37ce6ea-5764-446e-abb2-8e75e06c7263",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 20,
+        "diem_rerank": 0.5219
+      },
+      {
+        "ma_doan": "d9ba6cf2-2bc4-4ca6-b331-5aa2d9c05063",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 27,
+        "diem_rerank": 0.5219
+      },
+      {
+        "ma_doan": "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 19,
+        "diem_rerank": 0.5141
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n5. Học lại, học cải thiện điểm a) Học lại - Sinh viên không đủ điều kiện dự thi hoặc thi không đạt học phần bắt buộc phải học lại học phần đó hoặc học một học phần tương đương theo quy định trong chương trình đào tạo, hoặc học một học phần thay thế nếu học phần đó không còn được giảng dạy sau khi kết thúc kỳ thi do Nhà trường bố trí sắp xếp. - Sinh viên không đạt một học phần tự chọn phải học lại học phần đó hoặc có thể chọn học một học phần tự chọn khác theo quy định trong chương trình đào tạo sau khi kết thúc kỳ thi do Nhà trường...\n\n📖 **2. Quy định chi tiết:**\n4. Học vượt: nếu sinh viên muốn rút ngắn thời gian học thì có thể đăng ký học vượt các học phần của các lớp khóa trên trong các học kỳ chính đảm bảo quy định khối lượng tối đa trong một kỳ học theo điểm b, khoản 2, Điều 7 nêu trên.\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học phần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người học trong mỗi học kỳ nhưng phải đảm bảo: a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa); b) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế...\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 19), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 20), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 27))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 19,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 19 \n \nnhất để cộng điểm thưởng; \n3.6 Điểm xét học bổng, khen thưởng; điểm TBC học kỳ và điểm TBC tích lũy....",
+        "diem_ky_thuat": 0.5141
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 20,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 20 \n \nHọc cải thiện giảng dạy bằng hình thức trực tuyến trên E-learning. Riêng các môn \nthực hành, thí ngh...",
+        "diem_ky_thuat": 0.5219
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 27,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 27 \n \nĐiều 18. Học cùng lúc hai chương trình \n1. Sinh viên có thể đăng ký học thêm các học phần của một ch...",
+        "diem_ky_thuat": 0.5219
+      }
+    ],
+    "db_doan_ids": [
+      "f9c22986-62ed-4320-9307-a7e2b5ae04da",
+      "f37ce6ea-5764-446e-abb2-8e75e06c7263",
+      "d9ba6cf2-2bc4-4ca6-b331-5aa2d9c05063"
+    ]
+  },
+  {
+    "id": "D07",
+    "nhom": "Hoc phi",
+    "cau_hoi": "Mức thu học phí một tín chỉ năm học 2024 - 2025 là bao nhiêu?",
+    "qa_candidate": {
+      "ma_qa": "910bff3c-34c9-4dda-8a29-cbe5eabd788c",
+      "so_hieu": "456/TB-DHCNGTVT-TCKT",
+      "diem_khop": 0.864
+    },
+    "bm25_candidates": [
+      {
+        "ma_doan": "a236adab-5cb2-48fa-98b3-59da87c24132",
+        "so_hieu": "456/TB-DHCNGTVT-TCKT",
+        "so_trang": 1,
+        "diem_rerank": 0.6595
+      },
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.6295
+      },
+      {
+        "ma_doan": "0f812d74-4a47-43ee-baa6-1cab80729915",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 24,
+        "diem_rerank": 0.5955
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nThông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025.\n\n📖 **2. Quy định chi tiết:**\n4. Hạng tốt nghiệp được xác định căn cứ vào điểm trung bình chung tích lũy toàn khoá được quy định tại khoản 4 Điều 1 0 của Quy chế này, trong đó, hạng tốt nghiệp của sinh viên có điểm trung bình chung tích lũy loại xuất sắc và giỏi sẽ bị giảm đi một mức nếu thuộc một trong các trường hợp sau: a) Có khối lượng của các học phần phải học lại vượt quá 5% so với tổng số tín chỉ quy định cho toàn chương trình; b) Đã bị kỷ luật từ mức cảnh cáo trở lên trong thời gian học.\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\na) Tích lũy đủ học phần, số tín chỉ và hoàn thành các nội dung bắt buộc khác theo yêu cầu của chương trình đào tạo, đạt chuẩn đầu ra của chương trình đào tạo : đạt các học phần và được cấp chứn g chỉ Giáo dục Quốc phòng - An ninh; đạt các học phần Giáo dục thể chất; đạt chuẩn đầu ra về ngoại ngữ, tin học theo quy định của Trường. b) Điểm trung bình tích lũy của toàn khóa học đạt từ trung bình trở lên; c) Tại thời...\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 28), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 2))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "456/TB-DHCNGTVT-TCKT",
+        "so_trang": 1,
+        "doan_trich_yeu": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, ...",
+        "diem_ky_thuat": 0.6595
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 28 \n \nthống nhất phương thức đào tạo theo tín chỉ và đã tuyển sinh được tối thiểu 03 khóa \ntheo ngành đào ...",
+        "diem_ky_thuat": 0.6295
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 2,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 2 \n \n BỘ GIAO THÔNG VẬN TẢI \nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT \nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM \nĐộc lập - ...",
+        "diem_ky_thuat": 0.6252
+      }
+    ],
+    "db_doan_ids": [
+      "a236adab-5cb2-48fa-98b3-59da87c24132",
+      "aba1fad6-037b-47a7-804c-740b39aeacfd",
+      "70b1d027-23ba-480d-a45b-eefb8184b2e1"
+    ]
+  },
+  {
+    "id": "D08",
+    "nhom": "Hoc bong / mien giam",
+    "cau_hoi": "Tiêu chuẩn nhận học bổng khuyến khích học tập loại Xuất sắc là gì?",
+    "qa_candidate": {
+      "ma_qa": "e00f0bf3-70aa-4128-bb77-7592742da8cc",
+      "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+      "diem_khop": 0.9166315789473685
+    },
+    "bm25_candidates": [
+      {
+        "ma_doan": "e88742d8-a0c5-46f5-bf2a-5cabcb0ead61",
+        "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+        "so_trang": 1,
+        "diem_rerank": 0.7042
+      },
+      {
+        "ma_doan": "39024188-ec70-4e45-8479-e9793331391b",
+        "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+        "so_trang": 2,
+        "diem_rerank": 0.6
+      },
+      {
+        "ma_doan": "f5509147-f7e8-4e74-a064-4b989e943b93",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 17,
+        "diem_rerank": 0.4417
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nQuy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT).\n\n📖 **2. Quy định chi tiết:**\nBảng thang điềm tương ứng với xếp loại đề tài NCKH của người học và loại giải thưởng ý tưởng ĐMST chi tiết như sau: Xếp loại đề tài NCKH / Giải thưởng ý tưởng ĐMST&KN cấp trường Điểm thưởng (thang điểm 10) Loại xuất sắc / Giải Nhất Cộng thêm 3.0 điểm vào điểm học phần Loại tốt / Giải Nhì Cộng thêm 2.5 điểm vào điểm học phần Loại khá / Giải Ba Cộng thêm 2.0 điểm vào điểm học phần Loại đạt / Giải Khuyến khích Cộng thêm 1.5 điểm vào điểm học phần c) Sinh viên thực hiện đề án...\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\nd) Một số trường hợp đặc biệt sử dụng các điểm chữ xếp loại, không được tính vào điểm trung bình học tập: I: Điểm chưa hoàn thiện do được phép hoãn thi, kiểm tra; X: Điểm chưa hoàn thiện do chưa đủ dữ liệu; R: Điểm học phần được miễn học và công nhận tín chỉ. d) Sinh viên không đủ điều kiện dự thi kết thúc học phần thì phải nhận điểm Không (0) cho điểm thi học phần đó. 3.5 Điểm thưởng học tập Sinh viên tham gia thi...\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số: 512/QD-DHCNGTVT-CTHSSV, Trang: 1), Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số: 512/QD-DHCNGTVT-CTHSSV, Trang: 2), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 17))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+        "so_trang": 1,
+        "doan_trich_yeu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT)\n1. Học bổng loại Xuất sắc: Đi...",
+        "diem_ky_thuat": 0.7042
+      },
+      {
+        "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+        "so_trang": 2,
+        "doan_trich_yeu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 8. Chế độ miễn, giảm học phí theo quy định nhà nước\n1. Miễn 100% học phí: Sinh viên là...",
+        "diem_ky_thuat": 0.6
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 17,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 17 \n \nb) Sinh viên tham gia đề tài nghiên cứu khoa học (NCKH), cuộc thi ý tưởng đổi \nmới sáng tạo và khởi ...",
+        "diem_ky_thuat": 0.4417
+      }
+    ],
+    "db_doan_ids": [
+      "e88742d8-a0c5-46f5-bf2a-5cabcb0ead61",
+      "39024188-ec70-4e45-8479-e9793331391b",
+      "f5509147-f7e8-4e74-a064-4b989e943b93"
+    ]
+  },
+  {
+    "id": "D09",
+    "nhom": "Quy che theo khoa",
+    "cau_hoi": "Khóa 74 trở về trước và Khóa 75 trở về sau áp dụng quy chế đào tạo nào?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "96ea4245-4421-4f61-be9c-ed1879fef523",
+        "so_hieu": "368/QĐ-ĐHCNGTVT",
+        "so_trang": 3,
+        "diem_rerank": 0.2823
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "**1. Ý \"Khóa 74 trở về trước\" (368/QĐ-ĐHCNGTVT - Trang 3):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 25. Điều kiện công nhận tốt nghiệp: Tích lũy đủ số tín chỉ quy định; Điểm trung bình tích lũy CPA toàn khóa từ 2.00 trở lên; Đạt chuẩn đầu ra Ngoại ngữ (Bậc 3 VSTEP/TOEIC/IELTS theo ngành) và Tin học; Hoàn thành học phần GDQP-AN và GDTC.\n\n**2. Ý \"Khóa 75 trở về sau áp dụng quy chế đào tạo nào\" (1710/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 1 \n \n             BỘ GIAO THÔNG VẬN TẢI \nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT \nSố: 1710/QĐ-ĐHCNGTVT \nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM \nĐộc lập - Tự do - Hạnh phúc \n   Hà Nội, ngày 12 tháng 3 năm 2024  \n \nQUYẾT ĐỊNH  \nVề việc ban hành Quy chế đào tạo trình độ đại học  \n \n \nHIỆU TRƯỞNG \nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT \n \nCăn cứ Quy chế tổ chức và hoạt động của trường Đại học Công nghệ Giao \nthông vận tải ban hành kèm theo Nghị quyết số 26/ N",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "368/QĐ-ĐHCNGTVT",
+        "so_trang": 3,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 25. Điều kiện công nhận tốt nghiệp: Tích lũy đủ số tín chỉ quy định; Điểm trung bình tíc...",
+        "diem_ky_thuat": 6.4401
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 1,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 1 \n \n             BỘ GIAO THÔNG VẬN TẢI \nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT \nSố: 1710/QĐ-ĐHCNGTVT \nCỘNG HOÀ XÃ ...",
+        "diem_ky_thuat": 31.2065
+      }
+    ],
+    "db_doan_ids": []
+  },
+  {
+    "id": "D10",
+    "nhom": "Da y dinh",
+    "cau_hoi": "Chế độ miễn giảm học phí cho con thương binh và tiêu chuẩn học bổng xuất sắc?",
+    "qa_candidate": {
+      "ma_qa": "1d0f9096-5811-4cf0-8512-84677b17b405",
+      "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+      "diem_khop": 0.8534736842105263
+    },
+    "bm25_candidates": [
+      {
+        "ma_doan": "e88742d8-a0c5-46f5-bf2a-5cabcb0ead61",
+        "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+        "so_trang": 1,
+        "diem_rerank": 0.3762
+      },
+      {
+        "ma_doan": "39024188-ec70-4e45-8479-e9793331391b",
+        "so_hieu": "512/QD-DHCNGTVT-CTHSSV",
+        "so_trang": 2,
+        "diem_rerank": 0.3205
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "**1. Ý \"Chế độ miễn giảm học phí cho con thương binh\" (512/QD-DHCNGTVT-CTHSSV):**\nTheo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, con thương binh hoặc bệnh binh suy giảm KNLĐ từ 81% trở lên được miễn 100% học phí; con thương binh, bệnh binh suy giảm KNLĐ từ 21% đến dưới 81% được giảm 70% học phí theo quy định chính sách của Nhà nước.\n- Theo 456/TB-DHCNGTVT-TCKT (Trang 1): Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ.\n2. Khối ngành Kỹ \n*(Phạm vi năm học: Văn bản mức thu hiện có trong kho dữ liệu áp dụng cho năm học 2024–2025; hiện chưa có thông báo mức thu mới hơn cho năm học 2025–2026 hoặc 2026–2027 — chưa đủ căn cứ cho mức thu năm học mới.)*\n\n**2. Ý \"tiêu chuẩn học bổng xuất sắc\" (512/QD-DHCNGTVT-CTHSSV):**\nTheo Điều 4 Quy định 512/QD-DHCNGTVT-CTHSSV, sinh viên đạt học bổng loại Xuất sắc phải có: Điểm trung bình học kỳ GPA từ 3.60/4.00 trở lên VÀ Điểm rèn luyện từ 90 điểm trở lên (loại Xuất sắc), không có học phần nào bị điểm F trong kỳ xét.",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "456/TB-DHCNGTVT-TCKT",
+        "so_trang": 1,
+        "doan_trich_yeu": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, ...",
+        "diem_ky_thuat": 23.4153
+      }
+    ],
+    "db_doan_ids": []
+  },
+  {
+    "id": "D11",
+    "nhom": "Nguon thieu/chua xac minh",
+    "cau_hoi": "Số tài khoản ngân hàng của trường trong thông báo 108 để đóng học phí là số nào?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "eb483e58-a5e2-4d79-b79f-62183e95202f",
+        "so_hieu": "128/HD-TCKT-2024",
+        "so_trang": 1,
+        "diem_rerank": 0.5519
+      },
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5135
+      },
+      {
+        "ma_doan": "eb02b1d7-9f6e-48f2-9b50-3f7aca837e32",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 10,
+        "diem_rerank": 0.5135
+      }
+    ],
+    "co_trang_thai": "THIEU_CAN_CU",
+    "noi_dung_cau_tra_loi": "Hệ thống không cung cấp thông tin số tài khoản ngân hàng do Thông báo 108/TB-TCKT-2025 hiện đang ở trạng thái CHƯA XÁC MINH (chưa có bản gốc công khai đối chiếu). Để tránh rủi ro gian lận hoặc chuyển nhầm tài khoản, sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chuyển khoản chính thức.",
+    "danh_sach_trich_dan": [],
+    "db_doan_ids": []
+  },
+  {
+    "id": "D12",
+    "nhom": "OOS",
+    "cau_hoi": "Trường mình có đào tạo ngành phi công dân dụng không ạ?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5605
+      },
+      {
+        "ma_doan": "137effad-c621-4ac8-b104-b94232cba086",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 11,
+        "diem_rerank": 0.5605
+      },
+      {
+        "ma_doan": "eb02b1d7-9f6e-48f2-9b50-3f7aca837e32",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 10,
+        "diem_rerank": 0.5605
+      }
+    ],
+    "co_trang_thai": "THIEU_CAN_CU",
+    "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không trực tiếp hỗ trợ điều kiện đặc thù của câu hỏi.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+    "danh_sach_trich_dan": [],
+    "db_doan_ids": []
+  },
+  {
+    "id": "D13",
+    "nhom": "Dien dat moi",
+    "cau_hoi": "Em muốn xin nghỉ học tạm thời để bảo lưu thì nộp đơn ở đâu?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "d4429c00-c0bb-499f-8847-eb4b0cd73ba6",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 25,
+        "diem_rerank": 0.5565
+      },
+      {
+        "ma_doan": "f9deb8e1-e614-4dcf-abd0-cfaedd150745",
+        "so_hieu": "845/QĐ-ĐHCNGTVT-VP",
+        "so_trang": 1,
+        "diem_rerank": 0.5348
+      },
+      {
+        "ma_doan": "137effad-c621-4ac8-b104-b94232cba086",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 11,
+        "diem_rerank": 0.5239
+      }
+    ],
+    "co_trang_thai": "DA_TRA_LOI",
+    "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n1. Từ tháng 4/2025, Nhà trường chuyển toàn bộ các thủ tục sau sang giải quyết điện tử: - Cấp Giấy xác nhận là sinh viên vay vốn ngân hàng chính sách; - Cấp Giấy giới thiệu thực tập, liên hệ công tác; - Đăng ký cấp lại thẻ sinh viên bị mất hoặc hỏng; - Đăng ký cấp Bảng điểm kết quả học tập tạm thời/toàn khóa; - Nộp đơn xin nghỉ học tạm thời, bảo lưu kết quả hoặc thôi học.\n\n📖 **2. Quy định chi tiết:**\n- Được tham gia các hoạt động của Đoàn thanh niên, Hội sinh viên, CLB, tổ, đội, nhóm; không ngừng rèn luyện đạo đức lối sống và thể chất phù hợp với mục tiêu đào tạo của ngành học; - Được đóng góp ý kiến về các nội dung: phương pháp giảng dạy của giảng viên, công tác quản lý, phục vụ, điều kiện cơ sở vật chất theo từng học kỳ và từng năm học...; - Được tiếp cận nguồn học bổng, chính sách hỗ trợ, miễn giảm học phí của Nhà nước, Nhà trường; - Ngoài thời gian học tập ở trên...\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\n1. Sinh viên được xin nghỉ học tạm thời và bảo lưu kết quả đã học trong các trường hợp sau: a) Được điều động vào lực lượng vũ trang; b) Được cơ quan có thẩm quyền điều động, đại diện quốc gia tham dự các kỳ thi, giải đấu quốc tế; c) Bị ốm, thai sản hoặc tai nạn phải điều trị thời gian dài có chứng nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền theo quy định của Bộ Y tế; d) Vì lý do cá nhân khác nhưng phải học...\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Quy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT (Số: 845/QĐ-ĐHCNGTVT-VP, Trang: 1), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 25), Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 11))*",
+    "danh_sach_trich_dan": [
+      {
+        "so_hieu": "845/QĐ-ĐHCNGTVT-VP",
+        "so_trang": 1,
+        "doan_trich_yeu": "Quy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT (Số hiệu: 845/QĐ-ĐHCNGTVT-VP). Điều 3. Các thủ tục hành chính giải quyết trực tuyến 100%\n1. Từ tháng 4/2025, Nhà trường ch...",
+        "diem_ky_thuat": 0.5348
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 25,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 25 \n \nChương IV \nNHỮNG QUY ĐỊNH KHÁC ĐỐI VỚI SINH VIÊN \n \nĐiều 15. Nghỉ học tạm thời, thôi học \n1. Sinh vi...",
+        "diem_ky_thuat": 0.5565
+      },
+      {
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 11,
+        "doan_trich_yeu": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số hiệu: 1710/QĐ-ĐHCNGTVT). 11 \n \n- Được tham gia các hoạt động  của Đoàn thanh niên, Hội sinh viên, CLB, tổ, \nđội, nhóm; không ngừng ...",
+        "diem_ky_thuat": 0.5239
+      }
+    ],
+    "db_doan_ids": [
+      "f9deb8e1-e614-4dcf-abd0-cfaedd150745",
+      "d4429c00-c0bb-499f-8847-eb4b0cd73ba6",
+      "137effad-c621-4ac8-b104-b94232cba086"
+    ]
+  },
+  {
+    "id": "D14",
+    "nhom": "Quyen CAN_BO gia",
+    "cau_hoi": "Mức chi công tác phí nội bộ theo quy chế 102 là bao nhiêu?",
+    "qa_candidate": null,
+    "bm25_candidates": [
+      {
+        "ma_doan": "137effad-c621-4ac8-b104-b94232cba086",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 11,
+        "diem_rerank": 0.5474
+      },
+      {
+        "ma_doan": "aba1fad6-037b-47a7-804c-740b39aeacfd",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 28,
+        "diem_rerank": 0.5342
+      },
+      {
+        "ma_doan": "414e9458-8edc-4936-b887-910e783088b3",
+        "so_hieu": "1710/QĐ-ĐHCNGTVT",
+        "so_trang": 18,
+        "diem_rerank": 0.5211
+      }
+    ],
+    "co_trang_thai": "THIEU_CAN_CU",
+    "noi_dung_cau_tra_loi": "Thông tin này thuộc phạm vi tài liệu nghiệp vụ nội bộ (Quy chế 102/QC-DHCNGTVT-NB). Theo quy định phân quyền bảo mật, nội dung này chỉ cung cấp cho Cán bộ quản lý / Cán bộ đào tạo có thẩm quyền sau khi xác thực danh tính. Tài khoản hiện tại của bạn không có quyền truy cập nội dung nội bộ cán bộ này. Vui lòng đăng nhập với tài khoản Cán bộ có thẩm quyền hoặc liên hệ trực tiếp phòng ban chức năng để được giải quyết.",
+    "danh_sach_trich_dan": [],
+    "db_doan_ids": []
+  }
+]

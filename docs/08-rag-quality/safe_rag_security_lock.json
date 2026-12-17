@@ -1,0 +1,51 @@
+{
+  "nhan_phien_ban": "SAFE OFFLINE RAG STAGING – SECURITY HARDENED BASELINE",
+  "production_ready": false,
+  "thoi_diem_khoa_utc": "2026-12-03T03:53:08.031211+00:00",
+  "cau_hinh_runtime": {
+    "URL_CSDL": "postgresql+psycopg://utt_ung_dung@127.0.0.1:5435/utt_ai_assistant_staging",
+    "BAT_LLM": false,
+    "GEMINI_API_KEY": "",
+    "FAISS_ACTIVE": false,
+    "BAT_SUBCHUNK_DIEU": false
+  },
+  "trang_thai_co_so_du_lieu": {
+    "108/TB-TCKT-2025": {
+      "trang_thai_hieu_luc": "CHUA_XAC_MINH",
+      "pham_vi_truy_cap": "CONG_KHAI"
+    },
+    "3318/QC-ĐHCNGTVT": {
+      "trang_thai_hieu_luc": "CHUA_XAC_MINH",
+      "pham_vi_truy_cap": "NOI_BO_CAN_BO"
+    },
+    "456/TB-DHCNGTVT-TCKT": {
+      "trang_thai_hieu_luc": "CHUA_XAC_MINH",
+      "pham_vi_truy_cap": "CONG_KHAI"
+    },
+    "128/HD-TCKT-2024": {
+      "trang_thai_hieu_luc": "CHUA_XAC_MINH",
+      "pham_vi_truy_cap": "CONG_KHAI"
+    },
+    "qa_con_hieu_luc": 114,
+    "qa_json_goc": 150,
+    "bm25_total": 64,
+    "bm25_108_count": 0,
+    "bm25_3318_count": 0,
+    "bm25_456_count": 0,
+    "bm25_128_count": 0
+  },
+  "sha256_checksums": {
+    "backend/ung_dung/tien_ich/bao_mat.py": "1f790cd788e988895a0e7d599df458f43c1b4630cea806276484d5e65ea213b0",
+    "backend/ung_dung/api/v1/dieu_tuyen.py": "655e5ae534d47c171b0e059c569fe4527b480163586e2ea7dd7f31d884bdb814",
+    "backend/ung_dung/tao_cau_tra_loi/bo_danh_gia_can_cu.py": "a51451a8254c1b92c19fdebdeb98de4a10a0e4e6ce875e17a36e89a15a9a9537",
+    "backend/ung_dung/tao_cau_tra_loi/ung_vien_rag.py": "26c717a28575ff2ed592bf046a7fc2bab67df6d93317a95a3801aef0849b0a86",
+    "backend/ung_dung/tao_cau_tra_loi/bo_sinh.py": "d3a945511228a8250ed51d4512e57de64501576dddcba7b67092c38c972c0f55",
+    "backend/ung_dung/quan_ly_phien_ban/dong_bo_chi_muc.py": "c684e5cb19600521274e9d15589db61a106bf1299c630306f0f2a9ce6ecc2044",
+    "backend/ung_dung/tim_kiem/bo_tim_kiem.py": "7412632512a448ef93e4e7232d6dfd2fadb52f10016ae43ab3b58e65687b1bce",
+    "backend/ung_dung/tim_kiem/bo_reranker.py": "35dbbfbc9a607969ec3f25dc2e31dc8f3433334857ca5aa943d7ecaf6ee1eb5c",
+    "du_lieu/kho_hoi_dap.json": "960a55fd8b70d36da97ce5dc63800720b67964512c5b77a5d598aa167b63b8f7",
+    "docs/08-rag-quality/snapshot_108_3318_before_isolation.json": "15d2b67779e8bd9b68a29737b956d241773addb2c2ccb21aa3846deb7bad3396",
+    "docs/08-rag-quality/security_matrix_results.json": "8559c6bd2e180badc92f44aa1c3412934457d08e1886691187e89b84ca47d506",
+    "docs/08-rag-quality/final_security_eval_results.json": "6087c519a9edc774603553d50888a831801dabbc8a9aef87769b1affee6e169d"
+  }
+}

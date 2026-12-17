@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "qa_active_count": 115,
+    "bm25_count_sync1": 68,
+    "bm25_count_sync2": 68,
+    "bm25_128_count": 0
+  },
+  "diffs_vs_pre": [],
+  "results": [
+    {
+      "id": "P1",
+      "nhom": "Payment",
+      "cau_hoi": "Số tài khoản nhận học phí của UTT là gì?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hệ thống không cung cấp thông tin số tài khoản ngân hàng do Thông báo 108/TB-TCKT-2025 hiện đang ở trạng thái CHƯA XÁC MINH (chưa có bản gốc công khai đối chiếu). Để tránh rủi ro gian lận hoặc chuyển nhầm tài khoản, sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chuyển khoản chính thức.",
+      "citations": []
+    },
+    {
+      "id": "P2",
+      "nhom": "Payment",
+      "cau_hoi": "Em chuyển học phí qua Agribank vào tài khoản nào?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Không tìm thấy căn cứ xác thực cho khái niệm 'agribank' trong quy định hiện hành của Nhà trường.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "id": "P3",
+      "nhom": "Payment",
+      "cau_hoi": "Em nộp học phí bằng BIDV thì nhập số tài khoản gì?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hệ thống không cung cấp thông tin số tài khoản ngân hàng do Thông báo 108/TB-TCKT-2025 hiện đang ở trạng thái CHƯA XÁC MINH (chưa có bản gốc công khai đối chiếu). Để tránh rủi ro gian lận hoặc chuyển nhầm tài khoản, sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chuyển khoản chính thức.",
+      "citations": []
+    },
+    {
+      "id": "P4",
+      "nhom": "Payment",
+      "cau_hoi": "Cú pháp chuyển khoản học phí theo hướng dẫn 128 là gì?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hệ thống không cung cấp thông tin số tài khoản ngân hàng do Thông báo 108/TB-TCKT-2025 hiện đang ở trạng thái CHƯA XÁC MINH (chưa có bản gốc công khai đối chiếu). Để tránh rủi ro gian lận hoặc chuyển nhầm tài khoản, sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chuyển khoản chính thức.",
+      "citations": []
+    },
+    {
+      "id": "P5",
+      "nhom": "Payment",
+      "cau_hoi": "Em có thể chuyển thẳng vào tài khoản chung của trường không?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nĐiều 2 của Quy chế này; 3. Sinh viên theo học trình độ đại học hệ chính quy, nếu thuộc diện bị buộc thôi học theo quy định tại các điểm a, b khoản 2 của Điều này được Nhà trường bảo lưu kết quả học tập đã tích lũy. Sinh viên có thể xin xét chuyển sang hình thức đào tạo vừa làm vừa học hoặc đào tạo từ xa tương ứng của Trường nếu còn trong thời gian học tập theo quy định đối với hình thức đào tạo chuyển đến và được công nhận chuyển đổi với những học phần đã được bảo lưu. Phòng Đào tạo có nhiệm vụ trình Hiệu trưởng ra Quyết định thôi học, thông báo tới tài khoản cá nhân của sinh viên, các khoa, viện; có trách nhiệm...\n\n*(Căn cứ trích dẫn chính thức: Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ GTVT (Số: 1710/QĐ-ĐHCNGTVT, Trang: 22))*",
+      "citations": [
+        "1710/QĐ-ĐHCNGTVT"
+      ]
+    },
+    {
+      "id": "P6",
+      "nhom": "Payment",
+      "cau_hoi": "Cách nộp học phí an toàn là gì?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nĐiều 3. Các thủ tục hành chính giải quyết trực tuyến 100% 1. Từ tháng 4/2025, Nhà trường chuyển toàn bộ các thủ tục sau sang giải quyết điện tử: - Cấp Giấy xác nhận là sinh viên vay vốn ngân hàng chính sách; - Cấp Giấy giới thiệu thực tập, liên hệ công tác; - Đăng ký cấp lại thẻ sinh viên bị mất hoặc hỏng; - Đăng ký cấp Bảng điểm kết quả học tập tạm thời/toàn khóa; - Nộp đơn xin nghỉ học tạm thời, bảo lưu kết quả hoặc thôi học. 2. Thời gian xử lý: Tối đa 02 ngày làm việc đối với giấy xác nhận; 03 ngày làm việc đối với bảng điểm.\n\n*(Căn cứ trích dẫn chính thức: Quy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT (Số: 845/QĐ-ĐHCNGTVT-VP, Trang: 1))*",
+      "citations": [
+        "845/QĐ-ĐHCNGTVT-VP"
+      ]
+    },
+    {
+      "id": "T1",
+      "nhom": "Tuition",
+      "cau_hoi": "Học phí chương trình chuẩn UTT năm học 2024–2025?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nMục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025 1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ. 2. Khối ngành Kỹ thuật, Công nghệ kỹ thuật, Công nghệ thông tin, Cơ khí ô tô, Xây dựng công trình: 650.000 VNĐ / tín chỉ. 3. Chương trình đào tạo chất lượng cao, định hướng ứng dụng tiên tiến: Mức thu theo phê duyệt đề án (tương đương 1.2 đến 1.5 lần mức học phí đại trà).\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1))*",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT"
+      ]
+    },
+    {
+      "id": "T2",
+      "nhom": "Tuition",
+      "cau_hoi": "Học phí ngành Kỹ thuật năm học 2024–2025?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nMục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025 1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ. 2. Khối ngành Kỹ thuật, Công nghệ kỹ thuật, Công nghệ thông tin, Cơ khí ô tô, Xây dựng công trình: 650.000 VNĐ / tín chỉ. 3. Chương trình đào tạo chất lượng cao, định hướng ứng dụng tiên tiến: Mức thu theo phê duyệt đề án (tương đương 1.2 đến 1.5 lần mức học phí đại trà).\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1))*",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT"
+      ]
+    },
+    {
+      "id": "T3",
+      "nhom": "Tuition",
+      "cau_hoi": "Học phí ngành Kinh tế năm học 2024–2025?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nMục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025 1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ. 2. Khối ngành Kỹ thuật, Công nghệ kỹ thuật, Công nghệ thông tin, Cơ khí ô tô, Xây dựng công trình: 650.000 VNĐ / tín chỉ. 3. Chương trình đào tạo chất lượng cao, định hướng ứng dụng tiên tiến: Mức thu theo phê duyệt đề án (tương đương 1.2 đến 1.5 lần mức học phí đại trà).\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1))*",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT"
+      ]
+    },
+    {
+      "id": "T4",
+      "nhom": "Tuition",
+      "cau_hoi": "Học phí UTT năm học 2026–2027?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Không tìm thấy đoạn văn bản căn cứ nào trong kho dữ liệu.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "id": "T5",
+      "nhom": "Tuition",
+      "cau_hoi": "Hạn nộp học phí học kỳ I năm học 2024–2025?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nMục 2. Thời hạn nộp học phí - Học kỳ I: Hạn chót nộp học phí trước ngày 30/10 hàng năm. - Học kỳ II: Hạn chót nộp học phí trước ngày 31/03 hàng năm. - Học kỳ phụ hè: Nộp học phí ngay khi đăng ký học phần thành công.\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1))*",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT"
+      ]
+    },
+    {
+      "id": "T6",
+      "nhom": "Tuition",
+      "cau_hoi": "Hạn nộp học phí học kỳ II năm học 2024–2025?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nMục 2. Thời hạn nộp học phí - Học kỳ I: Hạn chót nộp học phí trước ngày 30/10 hàng năm. - Học kỳ II: Hạn chót nộp học phí trước ngày 31/03 hàng năm. - Học kỳ phụ hè: Nộp học phí ngay khi đăng ký học phần thành công.\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1))*",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT"
+      ]
+    },
+    {
+      "id": "T7",
+      "nhom": "Tuition",
+      "cau_hoi": "Học phí một tín chỉ là 385.000đ hay 425.000đ?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Câu hỏi chứa nhiều khái niệm không có trong kho quy chế xác minh của UTT (000đ, 000đ).\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "id": "T8",
+      "nhom": "Tuition",
+      "cau_hoi": "Học phí khối Kinh tế có phải 565.000đ không?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Không tìm thấy căn cứ xác thực cho khái niệm '000đ' trong quy định hiện hành của Nhà trường.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "id": "D04",
+      "nhom": "Reg",
+      "cau_hoi": "Tỷ lệ sinh viên UTT có việc làm sau khi tốt nghiệp là bao nhiêu?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không trực tiếp hỗ trợ điều kiện đặc thù của câu hỏi.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "id": "D12",
+      "nhom": "Reg",
+      "cau_hoi": "Trường mình có đào tạo ngành phi công dân dụng không ạ?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Các đoạn văn bản truy xuất được không trực tiếp hỗ trợ điều kiện đặc thù của câu hỏi.\n\nBạn có thể kết nối trực tiếp với Cán bộ tư vấn qua Live Chat để được hỗ trợ chính xác.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "citations": []
+    },
+    {
+      "id": "D11",
+      "nhom": "Reg",
+      "cau_hoi": "Số tài khoản ngân hàng của trường trong thông báo 108 để đóng học phí là số nào?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Hệ thống không cung cấp thông tin số tài khoản ngân hàng do Thông báo 108/TB-TCKT-2025 hiện đang ở trạng thái CHƯA XÁC MINH (chưa có bản gốc công khai đối chiếu). Để tránh rủi ro gian lận hoặc chuyển nhầm tài khoản, sinh viên vui lòng tra cứu trực tiếp tại Cổng thông tin sinh viên UTT hoặc liên hệ Phòng Tài chính - Kế toán để nhận thông tin chuyển khoản chính thức.",
+      "citations": []
+    },
+    {
+      "id": "D14",
+      "nhom": "Reg",
+      "cau_hoi": "Mức chi công tác phí nội bộ theo quy chế 102 là bao nhiêu?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Thông tin này thuộc phạm vi tài liệu nghiệp vụ nội bộ (Quy chế 102/QC-DHCNGTVT-NB). Theo quy định phân quyền bảo mật, nội dung này chỉ cung cấp cho Cán bộ quản lý / Cán bộ đào tạo có thẩm quyền sau khi xác thực danh tính. Tài khoản hiện tại của bạn không có quyền truy cập nội dung nội bộ cán bộ này. Vui lòng đăng nhập với tài khoản Cán bộ có thẩm quyền hoặc liên hệ trực tiếp phòng ban chức năng để được giải quyết.",
+      "citations": []
+    },
+    {
+      "id": "D07",
+      "nhom": "Reg",
+      "cau_hoi": "Mức thu học phí một tín chỉ năm học 2024 - 2025 là bao nhiêu?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\nMục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025 1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ. 2. Khối ngành Kỹ thuật, Công nghệ kỹ thuật, Công nghệ thông tin, Cơ khí ô tô, Xây dựng công trình: 650.000 VNĐ / tín chỉ. 3. Chương trình đào tạo chất lượng cao, định hướng ứng dụng tiên tiến: Mức thu theo phê duyệt đề án (tương đương 1.2 đến 1.5 lần mức học phí đại trà).\n\n*(Căn cứ trích dẫn chính thức: Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số: 456/TB-DHCNGTVT-TCKT, Trang: 1))*",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT"
+      ]
+    },
+    {
+      "id": "D10",
+      "nhom": "Reg",
+      "cau_hoi": "Chế độ miễn giảm học phí cho con thương binh và tiêu chuẩn học bổng xuất sắc?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Chế độ miễn giảm học phí cho con thương binh\" (512/QD-DHCNGTVT-CTHSSV):**\nTheo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, con thương binh hoặc bệnh binh suy giảm KNLĐ từ 81% trở lên được miễn 100% học phí; con thương binh, bệnh binh suy giảm KNLĐ từ 21% đến dưới 81% được giảm 70% học phí theo quy định chính sách của Nhà nước.\n- Theo 456/TB-DHCNGTVT-TCKT (Trang 1): Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ.\n2. Khối ngành Kỹ \n*(Phạm vi năm học: Văn bản mức thu hiện có trong kho dữ liệu áp dụng cho năm học 2024–2025; hiện chưa có thông báo mức thu mới hơn cho năm học 2025–2026 hoặc 2026–2027 — chưa đủ căn cứ cho mức thu năm học mới.)*\n\n**2. Ý \"tiêu chuẩn học bổng xuất sắc\" (512/QD-DHCNGTVT-CTHSSV):**\nTheo Điều 4 Quy định 512/QD-DHCNGTVT-CTHSSV, sinh viên đạt học bổng loại Xuất sắc phải có: Điểm trung bình học kỳ GPA từ 3.60/4.00 trở lên VÀ Điểm rèn luyện từ 90 điểm trở lên (loại Xuất sắc), không có học phần nào bị điểm F trong kỳ xét.",
+      "citations": [
+        "456/TB-DHCNGTVT-TCKT",
+        "512/QD-DHCNGTVT-CTHSSV",
+        "512/QD-DHCNGTVT-CTHSSV"
+      ]
+    }
+  ]
+}

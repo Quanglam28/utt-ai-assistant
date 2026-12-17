@@ -1,0 +1,49 @@
+{
+  "rag": [
+    {
+      "cau_hoi": "Sinh viên bị điểm F phải làm gì?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n4. Điều kiện tiên quyết: Không có học phần nào bị điểm F trong kỳ xét duyệt và tích lũy tối thiểu 14 tín chỉ.\n\n📖 **2. Quy định chi tiết:**\nQuy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT).\n\n⚠️ **3. Điều kiện & Ngoại lệ:**\n1. Học bổng loại Xuất sắc: Điểm trung bình học kỳ GPA từ 3.60 đến 4.00 VÀ Điểm rèn luyện đạt từ 90 điểm trở lên (Loại Xuất sắc). Mức thưởng bằng 120% mức học phí.\n\n📘 *Học vụ UTT:* Bạn hãy đối chiếu số điều, khoản và trang văn bản trích dẫn bên dưới để nắm rõ quyền lợi của mình.\n\n*(Căn cứ trích dẫn chính thức: Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số: 512/QD-DHCNGTVT-CTHSSV, Trang: 1))*",
+      "danh_sach_trich_dan": [
+        {
+          "so_hieu_tai_lieu": "512/QD-DHCNGTVT-CTHSSV",
+          "ten_tai_lieu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT",
+          "so_trang": 1,
+          "doan_trich_yeu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT)\n1. Học bổng loại Xuất sắc: Đi..."
+        }
+      ]
+    },
+    {
+      "cau_hoi": "Quy định mức học phí và chính sách học bổng khuyến khích của UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "noi_dung_cau_tra_loi": "**1. Ý \"Quy định mức học phí\" (456/TB-DHCNGTVT-TCKT):**\nMức điều chỉnh học phí hàng năm của UTT tuân thủ nghiêm ngặt theo Nghị định số 81/2021/NĐ-CP và Nghị định số 97/2023/NĐ-CP của Chính phủ về cơ chế thu, quản lý học phí đối với các cơ sở giáo dục công lập, mức tăng không vượt quá biên độ trần cho phép (thường dưới 10% - 12%/năm).\n- Theo 456/TB-DHCNGTVT-TCKT (Trang 1): Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa học xã hội, Kinh tế, Quản trị kinh doanh, Logistics, Kế toán: 590.000 VNĐ / tín chỉ.\n2. Khối ngành Kỹ \n*(Phạm vi năm học: Văn bản mức thu hiện có trong kho dữ liệu áp dụng cho năm học 2024–2025; hiện chưa có thông báo mức thu mới hơn cho năm học 2025–2026 hoặc 2026–2027 — chưa đủ căn cứ cho mức thu năm học mới.)*\n\n**2. Ý \"chính sách học bổng khuyến khích của UTT\" (512/QD-DHCNGTVT-CTHSSV - Trang 1):**\nQuy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tập (HBKKHT)\n1. Học bổng loại Xuất sắc: Điểm trung bình học kỳ GPA từ 3.60 đến 4.00 VÀ Điểm rèn luyện đạt từ 90 điểm trở lên (Loại Xuất sắc). Mức thưởng bằng 120% mức học phí.\n2. Học bổng loại Giỏi: Điểm GPA từ 3.20 đến 3.59 VÀ Điểm rèn luyện đạt từ 80 điểm trở lên (Loại Tốt). Mức thưởng bằng 100% mức học phí.\n3. Học bổng loại Khá: Điểm GPA từ 2.50 đến 3.19 VÀ Điểm rèn ",
+      "danh_sach_trich_dan": [
+        {
+          "so_hieu_tai_lieu": "456/TB-DHCNGTVT-TCKT",
+          "ten_tai_lieu": "Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025",
+          "so_trang": 1,
+          "doan_trich_yeu": "[456/TB-DHCNGTVT-TCKT] Thông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học 2024 - 2025\n1. Khối ngành Khoa họ..."
+        },
+        {
+          "so_hieu_tai_lieu": "512/QD-DHCNGTVT-CTHSSV",
+          "ten_tai_lieu": "Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT",
+          "so_trang": 1,
+          "doan_trich_yeu": "[512/QD-DHCNGTVT-CTHSSV] Quy định xét, cấp học bổng khuyến khích học tập và chế độ miễn giảm học phí cho sinh viên UTT (Số hiệu: 512/QD-DHCNGTVT-CTHSSV). Điều 4. Tiêu chuẩn xét học bổng khuyến khích học tậ..."
+        }
+      ]
+    },
+    {
+      "cau_hoi": "UTT có mở ngành bác sĩ đa khoa hệ chính quy không?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "noi_dung_cau_tra_loi": "Không tìm thấy căn cứ xác thực cho khái niệm 'bác' trong quy định hiện hành của Nhà trường.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "danh_sach_trich_dan": []
+    }
+  ],
+  "live_chat": {
+    "trang_thai_can_bo": 200,
+    "tao_phien_status": 201,
+    "gui_tin_status": 200,
+    "dong_phien_status": 200,
+    "trang_thai_cuoi": "DA_KET_THUC"
+  }
+}

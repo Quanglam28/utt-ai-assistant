@@ -1,0 +1,94 @@
+# Tệp cấu hình điều phối các dịch vụ Docker cho dự án UTT AI Assistant
+# Tuân thủ: PostgreSQL 16 (cổng container 5432, cổng host 5433), FastAPI (8000), React Vite (5173)
+
+services:
+  # 1. Cơ sở dữ liệu PostgreSQL 16
+  db:
+    image: postgres:16-alpine
+    container_name: utt_csdl_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CSDL_TEN:-utt_ai_assistant}
+      POSTGRES_USER: ${CSDL_NGUOI_DUNG:-utt_ung_dung}
+      POSTGRES_PASSWORD: ${CSDL_MAT_KHAU:-utt_mat_khau_bao_mat_2026}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - du_lieu_postgres:/var/lib/postgresql/data
+    ports:
+      # Ánh xạ cổng 5433 trên máy Host ra cổng 5432 của Container (tránh xung đột với Postgres Windows)
+      - "${CONG_DATABASE_NGOAI:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CSDL_NGUOI_DUNG:-utt_ung_dung} -d ${CSDL_TEN:-utt_ai_assistant}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - mang_noi_bo_utt
+
+  # 2. Dịch vụ Backend FastAPI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: utt_backend_fastapi
+    restart: unless-stopped
+    environment:
+      - MOI_TRUONG=${MOI_TRUONG:-phat_trien}
+      - CHE_DO_GO_LOI=${CHE_DO_GO_LOI:-True}
+      - CSDL_NGUOI_DUNG=${CSDL_NGUOI_DUNG:-utt_ung_dung}
+      - CSDL_MAT_KHAU=${CSDL_MAT_KHAU:-utt_mat_khau_bao_mat_2026}
+      - CSDL_TEN=${CSDL_TEN:-utt_ai_assistant}
+      - CSDL_MAY_CHU=db
+      - CSDL_CONG=5432
+      - URL_CSDL=postgresql+psycopg://${CSDL_NGUOI_DUNG:-utt_ung_dung}:${CSDL_MAT_KHAU:-utt_mat_khau_bao_mat_2026}@db:5432/${CSDL_TEN:-utt_ai_assistant}
+      - KHOA_BI_MAT_JWT=${KHOA_BI_MAT_JWT:-utt_khoa_bi_mat_jwt_khong_chia_se_2026_rat_an_toan_32_ky_tu}
+      - BAT_LLM=${BAT_LLM:-False}
+      - LOAI_LLM=${LOAI_LLM:-gemini}
+      - TEN_MO_HINH_LLM=${TEN_MO_HINH_LLM:-gemini-3.8-flash}
+      - TEN_MO_HINH_DU_PHONG=${TEN_MO_HINH_DU_PHONG:-gemini-3.5-flash-lite}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_FREE_TIER_ONLY=${GEMINI_FREE_TIER_ONLY:-True}
+      - GIOI_HAN_RPM_GEMINI=${GIOI_HAN_RPM_GEMINI:-15}
+      - GIOI_HAN_RPD_GEMINI=${GIOI_HAN_RPD_GEMINI:-1500}
+      - GIOI_HAN_TOKEN_PHUT=${GIOI_HAN_TOKEN_PHUT:-1000000}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    ports:
+      - "${CONG_BACKEND:-8000}:8000"
+    volumes:
+      - ./backend:/ung_dung
+      - ./du_lieu:/ung_dung/du_lieu
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mang_noi_bo_utt
+
+  # 3. Dịch vụ Frontend React Vite
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: utt_frontend_react
+    restart: unless-stopped
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    ports:
+      - "${CONG_FRONTEND:-5173}:5173"
+    volumes:
+      - ./frontend:/ung_dung_frontend
+      - /ung_dung_frontend/node_modules
+    depends_on:
+      - backend
+    networks:
+      - mang_noi_bo_utt
+
+# Volume lưu trữ bền vững cho PostgreSQL (KHÔNG DÙNG docker compose down -v)
+volumes:
+  du_lieu_postgres:
+    name: utt_du_lieu_postgres_volume
+
+networks:
+  mang_noi_bo_utt:
+    name: utt_mang_noi_bo
+    driver: bridge

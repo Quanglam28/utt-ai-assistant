@@ -1,0 +1,47 @@
+{
+  "nhan_phien_ban": "SAFE OFFLINE RAG STAGING – FINAL FROZEN BASELINE",
+  "production_ready": false,
+  "thoi_diem_khoa_utc": "2026-12-03T03:37:37.749078+00:00",
+  "cau_hinh_runtime": {
+    "URL_CSDL": "postgresql+psycopg://utt_ung_dung@127.0.0.1:5435/utt_ai_assistant_staging",
+    "BAT_LLM": false,
+    "GEMINI_API_KEY": "",
+    "FAISS_ACTIVE": false,
+    "BAT_SUBCHUNK_DIEU": false
+  },
+  "trang_thai_co_so_du_lieu": {
+    "phien_ban_456": "CHUA_XAC_MINH",
+    "phien_ban_128": "CHUA_XAC_MINH",
+    "qa_con_hieu_luc": 114,
+    "qa_cho_ra_soat": 36,
+    "qa_json_goc": 150,
+    "bm25_total": 66,
+    "bm25_456_count": 0,
+    "bm25_128_count": 0
+  },
+  "nguon_cho_xac_minh": [
+    "456/TB-DHCNGTVT-TCKT",
+    "128/HD-TCKT-2024",
+    "108/TB-TCKT-2025",
+    "3318/QC-ĐHCNGTVT"
+  ],
+  "gioi_han_he_thong": [
+    "Chế độ offline BM25-only (BAT_LLM=False, FAISS_ACTIVE=False); chưa có khả năng tổng hợp tự do cho câu hỏi tổng hợp phức tạp.",
+    "Chưa nạp PDF gốc mức thu học phí 2024–2025 (4731/456), năm học 2026–2027 và hướng dẫn thanh toán/STK ngân hàng chính thức.",
+    "Chưa đạt chuẩn triển khai production (NOT PRODUCTION-READY)."
+  ],
+  "sha256_checksums": {
+    "backend/ung_dung/api/v1/dieu_tuyen.py": "3ddebadedb16ecb646d95b865ba05ab6f3421e9963433dcccfbd6d8abb5fac9a",
+    "backend/ung_dung/tao_cau_tra_loi/bo_danh_gia_can_cu.py": "a51451a8254c1b92c19fdebdeb98de4a10a0e4e6ce875e17a36e89a15a9a9537",
+    "backend/ung_dung/tao_cau_tra_loi/ung_vien_rag.py": "26c717a28575ff2ed592bf046a7fc2bab67df6d93317a95a3801aef0849b0a86",
+    "backend/ung_dung/tao_cau_tra_loi/bo_sinh.py": "d3a945511228a8250ed51d4512e57de64501576dddcba7b67092c38c972c0f55",
+    "backend/ung_dung/quan_ly_phien_ban/dong_bo_chi_muc.py": "c684e5cb19600521274e9d15589db61a106bf1299c630306f0f2a9ce6ecc2044",
+    "backend/ung_dung/tim_kiem/bo_tim_kiem.py": "7412632512a448ef93e4e7232d6dfd2fadb52f10016ae43ab3b58e65687b1bce",
+    "backend/ung_dung/tim_kiem/bo_reranker.py": "35dbbfbc9a607969ec3f25dc2e31dc8f3433334857ca5aa943d7ecaf6ee1eb5c",
+    "du_lieu/kho_hoi_dap.json": "960a55fd8b70d36da97ce5dc63800720b67964512c5b77a5d598aa167b63b8f7",
+    "docs/08-rag-quality/post_isolation_staging_snapshot.json": "6f30e7ea63811749eef0cf553fe5bc687c80bf514377344e8622d1a789827b49",
+    "docs/08-rag-quality/final_freeze_eval_results.json": "69b39d307c0af3462dd2ac2499d9808764c37917e50c1272e8a443f21ce0f1b0",
+    "docs/08-rag-quality/snapshot_456_before_isolation.json": "e30a2890d5840796cee2c1db8386e1526a17bdf149a19b2abe4cdbfbb869de29",
+    "docs/08-rag-quality/456-ISOLATION-EXECUTION-AND-REGRESSION.md": "f83a4dac4c7df7c0446369528d174625ff2391cafed0a70afec8fdcd20917885"
+  }
+}

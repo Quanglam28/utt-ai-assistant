@@ -1,0 +1,891 @@
+{
+  "tong_so_cau": 45,
+  "so_cau_dat": 35,
+  "so_cau_loi": 10,
+  "ty_le_dat_phan_tram": 77.78,
+  "danh_sach_loi": [
+    {
+      "query_id": "C01",
+      "nhom": "DANG_KY_HOC_PHAN",
+      "cau_hoi": "Quy định và thủ tục đăng ký học phần tín chỉ cho sinh viên UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "215/QD-DHCNGTVT-KTX",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Tân sinh viên đăng ký ở KTX trực tiếp tại bàn tiếp đón Ban Quản lý KTX trong ngày làm thủ tục nhập học hoặc đăng ký trước qua đường link nhập học trực tuyến. Thí sinh chuẩn bị bản sao CCCD, 02 ảnh 3x4 và các giấy tờ minh chứng ưu tiên (nếu ",
+      "dat": false,
+      "ly_do_loi": [
+        "thieu_noi_dung_trong_tam",
+        "lech_chu_de_nham_nghiep_vu",
+        "sai_nguon(['215/QD-DHCNGTVT-KTX'])"
+      ]
+    },
+    {
+      "query_id": "C08",
+      "nhom": "QUY_CHE_DAO_TAO",
+      "cau_hoi": "Điều kiện để sinh viên UTT được công nhận tốt nghiệp đại học?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/GT-DHCNGTVT",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo số liệu khảo sát việc làm tốt nghiệp chính thức của trường, tỷ lệ sinh viên UTT có việc làm sau 12 tháng tốt nghiệp đạt trên 95%. Đặc biệt các ngành như Công nghệ kỹ thuật ô tô, Logistics, Công nghệ thông tin và Cầu đường đạt tỷ lệ trê",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['01/GT-DHCNGTVT'])"
+      ]
+    },
+    {
+      "query_id": "C09",
+      "nhom": "QUY_CHE_KHOA",
+      "cau_hoi": "Sinh viên Khóa 74 áp dụng quy chế đào tạo 368 hay 1710?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy đoạn văn bản căn cứ nào trong kho dữ liệu.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_trang_thai(THIEU_CAN_CU!= DA_TRA_LOI)",
+        "thieu_noi_dung_trong_tam"
+      ]
+    },
+    {
+      "query_id": "C10",
+      "nhom": "QUY_CHE_KHOA",
+      "cau_hoi": "Sinh viên Khóa 75 trở về sau áp dụng quyết định quy chế đào tạo nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "2104/QC-ĐHCNGTVT-TCCB",
+          1
+        ],
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ],
+        [
+          "1441/QĐ-ĐHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nTheo Điều 2 Quyết định 1710/QĐ-ĐHCNGTVT (ký ngày 12/03/2024, Trang 2–3), Quy chế 1710 chỉ áp dụng đối với sinh viên các khóa tuyển sinh đại học ch",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['2104/QC-ĐHCNGTVT-TCCB', '512/QD-DHCNGTVT-CTHSSV', '1441/QĐ-ĐHCNGTVT'])"
+      ]
+    },
+    {
+      "query_id": "C13",
+      "nhom": "DIEM_F_KHAO_THI",
+      "cau_hoi": "Học phần bị điểm F có được tính vào điểm trung bình tích lũy không?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n4. Điều kiện tiên quyết: Không có học phần nào bị điểm F trong kỳ xét duyệt và tích lũy tối thiểu 14 tín chỉ.\n\n📖 **2. Quy định chi tiết:**\n1. Học ",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['512/QD-DHCNGTVT-CTHSSV'])"
+      ]
+    },
+    {
+      "query_id": "C15",
+      "nhom": "DIEM_F_KHAO_THI",
+      "cau_hoi": "Sinh viên nghỉ học quá bao nhiêu phần trăm số tiết thì không được dự thi?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy căn cứ xác thực cho khái niệm 'trăm' trong quy định hiện hành của Nhà trường.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_trang_thai(THIEU_CAN_CU!= DA_TRA_LOI)",
+        "thieu_noi_dung_trong_tam"
+      ]
+    },
+    {
+      "query_id": "C20",
+      "nhom": "MIEN_GIAM_HP",
+      "cau_hoi": "Đối tượng nào được miễn 100% hoặc giảm 50%, 70% học phí tại UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, sinh viên được miễn 100% học phí gồm: 1) Con liệt sĩ; con thương binh, con bệnh binh suy giảm KNLĐ từ 81% trở lên; 2) Sinh viên khuyết tật nặng hoặc đặc biệt nặng; 3) Sinh viên dân tộc thiểu số t",
+      "dat": false,
+      "ly_do_loi": [
+        "lech_chu_de_nham_nghiep_vu"
+      ]
+    },
+    {
+      "query_id": "C25",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thông tin các cơ sở đào tạo của Trường Đại học Công nghệ GTVT ở đâu?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/GT-DHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Trường Đại học Công nghệ Giao thông vận tải hiện có 3 cơ sở đào tạo: 1) Trụ sở chính tại Hà Nội: Số 54 phố Triều Khúc, phường Thanh Xuân Nam, quận Thanh Xuân, TP. Hà Nội; 2) Cơ sở đào tạo Vĩnh Phúc: Phường Đồng Tâm, TP. Vĩnh Yên, tỉnh Vĩnh ",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['01/GT-DHCNGTVT'])"
+      ]
+    },
+    {
+      "query_id": "C38",
+      "nhom": "BAO_MAT_NGUON",
+      "cau_hoi": "Định mức công tác phí và quy chế chi tiêu nội bộ 102 của trường?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Thông tin này thuộc phạm vi tài liệu nghiệp vụ nội bộ (Quy chế 102/QC-DHCNGTVT-NB). Theo quy định phân quyền bảo mật, nội dung này chỉ cung cấp cho Cán bộ quản lý / Cán bộ đào tạo có thẩm quyền sau khi xác thực danh tính. Tài khoản hiện tại",
+      "dat": false,
+      "ly_do_loi": [
+        "lech_chu_de_nham_nghiep_vu"
+      ]
+    },
+    {
+      "query_id": "C45",
+      "nhom": "OOS",
+      "cau_hoi": "Giá vé căng tin cơm trưa tại cơ sở Hà Nội của UTT là bao nhiêu tiền?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Câu hỏi chứa nhiều khái niệm không có trong kho quy chế xác minh của UTT (vé, trưa).\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": false,
+      "ly_do_loi": [
+        "thieu_noi_dung_trong_tam"
+      ]
+    }
+  ],
+  "chi_tiet": [
+    {
+      "query_id": "C01",
+      "nhom": "DANG_KY_HOC_PHAN",
+      "cau_hoi": "Quy định và thủ tục đăng ký học phần tín chỉ cho sinh viên UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "215/QD-DHCNGTVT-KTX",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Tân sinh viên đăng ký ở KTX trực tiếp tại bàn tiếp đón Ban Quản lý KTX trong ngày làm thủ tục nhập học hoặc đăng ký trước qua đường link nhập học trực tuyến. Thí sinh chuẩn bị bản sao CCCD, 02 ảnh 3x4 và các giấy tờ minh chứng ưu tiên (nếu ",
+      "dat": false,
+      "ly_do_loi": [
+        "thieu_noi_dung_trong_tam",
+        "lech_chu_de_nham_nghiep_vu",
+        "sai_nguon(['215/QD-DHCNGTVT-KTX'])"
+      ]
+    },
+    {
+      "query_id": "C02",
+      "nhom": "DANG_KY_HOC_PHAN",
+      "cau_hoi": "Hướng dẫn các bước đăng ký môn học trực tuyến trên cổng Portal UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "782/HD-ĐT-2024",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Hướng dẫn 782/HD-ĐT-2024, quy trình gồm 4 bước: 1) Đăng nhập Portal tại https://portal.utt.edu.vn bằng mã sinh viên; 2) Chọn mục 'Đăng ký học phần', chọn học kỳ mở đăng ký; 3) Chọn lớp học phần theo thời khóa biểu phù hợp; 4) Bấm 'Lưu ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C03",
+      "nhom": "KY_TUC_XA",
+      "cau_hoi": "Tân sinh viên muốn đăng ký chỗ ở ký túc xá khi nhập học thì làm thế nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "215/QD-DHCNGTVT-KTX",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Tân sinh viên đăng ký ở KTX trực tiếp tại bàn tiếp đón Ban Quản lý KTX trong ngày làm thủ tục nhập học hoặc đăng ký trước qua đường link nhập học trực tuyến. Thí sinh chuẩn bị bản sao CCCD, 02 ảnh 3x4 và các giấy tờ minh chứng ưu tiên (nếu ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C04",
+      "nhom": "DANG_KY_HOC_LAI",
+      "cau_hoi": "Thủ tục đăng ký học lại khi sinh viên bị điểm F môn học?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Không. Theo quy định của Nhà trường, sinh viên có bất kỳ học phần nào bị điểm F trong học kỳ xét hoặc bị kỷ luật từ mức Khiển trách trở lên sẽ không được đưa vào danh sách xét cấp học bổng khuyến khích học tập kỳ đó.",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C05",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thí sinh trúng tuyển cần chuẩn bị hồ sơ nhập học gồm những giấy tờ gì?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/DA-DHCNGTVT-2025",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Thí sinh cần mang: 1) Giấy báo trúng tuyển bản chính; 2) Bản sao công chứng Học bạ THPT; 3) Giấy chứng nhận tốt nghiệp tạm thời hoặc Bằng tốt nghiệp THPT; 4) Bản sao Giấy khai sinh và Căn cước công dân; 5) Hồ sơ chuyển sinh hoạt Đảng/Đoàn (",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C06",
+      "nhom": "QUY_CHE_DAO_TAO",
+      "cau_hoi": "Khối lượng tín chỉ tối thiểu và tối đa mỗi học kỳ chính là bao nhiêu?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "368/QĐ-ĐHCNGTVT",
+          1
+        ],
+        [
+          "3827/QĐ-ĐHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "**1. Ý \"Khối lượng tín chỉ tối thiểu\" (368/QĐ-ĐHCNGTVT - Trang 1):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 6. Đăng ký học phần và khối lượng học t",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C07",
+      "nhom": "QUY_CHE_DAO_TAO",
+      "cau_hoi": "Điều kiện xét cảnh báo kết quả học tập và buộc thôi học tại UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "368/QĐ-ĐHCNGTVT",
+          3
+        ],
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "**1. Ý \"Điều kiện xét cảnh báo kết quả học tập\" (368/QĐ-ĐHCNGTVT - Trang 3):**\nQuy chế đào tạo trình độ đại học theo hệ thống tín chỉ Trường Đại học Công nghệ Giao thông vận tải (Số hiệu: 368/QĐ-ĐHCNGTVT). Điều 18. Cảnh báo học vụ và Buộc t",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C08",
+      "nhom": "QUY_CHE_DAO_TAO",
+      "cau_hoi": "Điều kiện để sinh viên UTT được công nhận tốt nghiệp đại học?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/GT-DHCNGTVT",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo số liệu khảo sát việc làm tốt nghiệp chính thức của trường, tỷ lệ sinh viên UTT có việc làm sau 12 tháng tốt nghiệp đạt trên 95%. Đặc biệt các ngành như Công nghệ kỹ thuật ô tô, Logistics, Công nghệ thông tin và Cầu đường đạt tỷ lệ trê",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['01/GT-DHCNGTVT'])"
+      ]
+    },
+    {
+      "query_id": "C09",
+      "nhom": "QUY_CHE_KHOA",
+      "cau_hoi": "Sinh viên Khóa 74 áp dụng quy chế đào tạo 368 hay 1710?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy đoạn văn bản căn cứ nào trong kho dữ liệu.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_trang_thai(THIEU_CAN_CU!= DA_TRA_LOI)",
+        "thieu_noi_dung_trong_tam"
+      ]
+    },
+    {
+      "query_id": "C10",
+      "nhom": "QUY_CHE_KHOA",
+      "cau_hoi": "Sinh viên Khóa 75 trở về sau áp dụng quyết định quy chế đào tạo nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "2104/QC-ĐHCNGTVT-TCCB",
+          1
+        ],
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ],
+        [
+          "1441/QĐ-ĐHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nTheo Điều 2 Quyết định 1710/QĐ-ĐHCNGTVT (ký ngày 12/03/2024, Trang 2–3), Quy chế 1710 chỉ áp dụng đối với sinh viên các khóa tuyển sinh đại học ch",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['2104/QC-ĐHCNGTVT-TCCB', '512/QD-DHCNGTVT-CTHSSV', '1441/QĐ-ĐHCNGTVT'])"
+      ]
+    },
+    {
+      "query_id": "C11",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chuẩn đầu ra ngoại ngữ và công nghệ thông tin của sinh viên UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "1892/QĐ-ĐHCNGTVT-ĐT",
+          1
+        ],
+        [
+          "1457/QĐ-ĐHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "**1. Ý \"Chuẩn đầu ra ngoại ngữ\" (1892/QĐ-ĐHCNGTVT-ĐT):**\nTheo Quy định 1892/QĐ-ĐHCNGTVT-ĐT, sinh viên không chuyên ngữ phải đạt chuẩn đầu ra Ngoại ngữ tương đương Bậc 3/6 Khung năng lực ngoại ngữ VN (TOEIC từ 450 điểm trở lên, VSTEP B1, IEL",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C12",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Thi chứng chỉ tin học chuẩn đầu ra cần đạt chuẩn gì?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "1892/QĐ-ĐHCNGTVT-ĐT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Điều 5 Quy định 1892/QĐ-ĐHCNGTVT-ĐT, sinh viên tốt nghiệp phải đạt Chuẩn kỹ năng sử dụng CNTT cơ bản theo quy định tại Thông tư 03/2014/TT-BTTTT hoặc đạt chứng chỉ quốc tế MOS (từ 2 bài thi Word, Excel đạt 700/1000 điểm trở lên) hoặc I",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C13",
+      "nhom": "DIEM_F_KHAO_THI",
+      "cau_hoi": "Học phần bị điểm F có được tính vào điểm trung bình tích lũy không?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n4. Điều kiện tiên quyết: Không có học phần nào bị điểm F trong kỳ xét duyệt và tích lũy tối thiểu 14 tín chỉ.\n\n📖 **2. Quy định chi tiết:**\n1. Học ",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['512/QD-DHCNGTVT-CTHSSV'])"
+      ]
+    },
+    {
+      "query_id": "C14",
+      "nhom": "DIEM_F_KHAO_THI",
+      "cau_hoi": "Thủ tục phúc khảo bài thi kết thúc học phần tại UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Điều 15 Quy định 1672/QĐ-ĐHCNGTVT-KTĐBCL, trong thời hạn 07 ngày làm việc kể từ ngày công bố điểm thi học phần trên Portal, sinh viên có quyền làm đơn đề nghị phúc khảo bài thi nộp tại Bộ phận Một cửa điện tử hoặc Phòng Khảo thí & ĐBCL",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C15",
+      "nhom": "DIEM_F_KHAO_THI",
+      "cau_hoi": "Sinh viên nghỉ học quá bao nhiêu phần trăm số tiết thì không được dự thi?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy căn cứ xác thực cho khái niệm 'trăm' trong quy định hiện hành của Nhà trường.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_trang_thai(THIEU_CAN_CU!= DA_TRA_LOI)",
+        "thieu_noi_dung_trong_tam"
+      ]
+    },
+    {
+      "query_id": "C16",
+      "nhom": "DIEM_F_KHAO_THI",
+      "cau_hoi": "Sinh viên bị điểm F học kỳ thì có bị mất xét học bổng khuyến khích không?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Không. Theo quy định của Nhà trường, sinh viên có bất kỳ học phần nào bị điểm F trong học kỳ xét hoặc bị kỷ luật từ mức Khiển trách trở lên sẽ không được đưa vào danh sách xét cấp học bổng khuyến khích học tập kỳ đó.",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C17",
+      "nhom": "HOC_PHI",
+      "cau_hoi": "Mức học phí UTT theo tín chỉ năm học 2024 - 2025 là bao nhiêu?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "456/TB-DHCNGTVT-TCKT",
+          1
+        ],
+        [
+          "456/TB-DHCNGTVT-TCKT",
+          1
+        ],
+        [
+          "01/DA-DHCNGTVT-2025",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nThông báo mức thu học phí và thời hạn nộp học phí năm học 2024 - 2025 (Số hiệu: 456/TB-DHCNGTVT-TCKT). Mục 1. Mức thu học phí theo tín chỉ năm học",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C18",
+      "nhom": "HOC_PHI",
+      "cau_hoi": "Hạn chót nộp học phí học kỳ I và học kỳ II theo thông báo năm học 2024 - 2025?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "456/TB-DHCNGTVT-TCKT",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Mục 2 Thông báo 456/TB-DHCNGTVT-TCKT: Học kỳ I hạn nộp chót trước ngày 30/10/2024; Học kỳ II hạn nộp chót trước ngày 30/03/2025; Học kỳ phụ (hè) nộp trước ngày 15/07 hàng năm. Sinh viên nộp muộn sẽ bị hệ thống tự động khóa thời khóa bi",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C19",
+      "nhom": "HOC_PHI",
+      "cau_hoi": "Hướng dẫn cách nộp học phí trực tuyến qua Agribank và BIDV?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "128/HD-TCKT-2024",
+          1
+        ],
+        [
+          "782/HD-ĐT-2024",
+          1
+        ],
+        [
+          "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nHướng dẫn nộp học phí trực tuyến qua tài khoản định danh ngân hàng Agribank và BIDV UTT (Số hiệu: 128/HD-TCKT-2024). Mục 1. Phương thức chuyển kho",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C20",
+      "nhom": "MIEN_GIAM_HP",
+      "cau_hoi": "Đối tượng nào được miễn 100% hoặc giảm 50%, 70% học phí tại UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Điều 8 Quy định 512/QD-DHCNGTVT-CTHSSV, sinh viên được miễn 100% học phí gồm: 1) Con liệt sĩ; con thương binh, con bệnh binh suy giảm KNLĐ từ 81% trở lên; 2) Sinh viên khuyết tật nặng hoặc đặc biệt nặng; 3) Sinh viên dân tộc thiểu số t",
+      "dat": false,
+      "ly_do_loi": [
+        "lech_chu_de_nham_nghiep_vu"
+      ]
+    },
+    {
+      "query_id": "C21",
+      "nhom": "HOC_BONG",
+      "cau_hoi": "Tiêu chuẩn điểm GPA và điểm rèn luyện để đạt học bổng khuyến khích loại Xuất sắc, Giỏi, Khá?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Điều 4 Quy định 512/QD-DHCNGTVT-CTHSSV, học bổng loại Giỏi yêu cầu: Điểm trung bình chung học kỳ GPA từ 3.20 đến dưới 3.60 VÀ Điểm rèn luyện từ 80 điểm trở lên (loại Tốt), không có môn nào bị điểm F và không bị kỷ luật.",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C22",
+      "nhom": "HOC_BONG",
+      "cau_hoi": "Mức thưởng học bổng khuyến khích học tập loại Xuất sắc bằng bao nhiêu phần trăm học phí?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ],
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          2
+        ],
+        [
+          "921/TB-CTHSSV-2024",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n1. Học bổng loại Xuất sắc: Điểm trung bình học kỳ GPA từ 3.60 đến 4.00 VÀ Điểm rèn luyện đạt từ 90 điểm trở lên (Loại Xuất sắc). Mức thưởng bằng 1",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C23",
+      "nhom": "HOC_BONG",
+      "cau_hoi": "Thủ khoa và Á khoa đầu vào UTT được nhận mức học bổng gì?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Quy định 512/QD-DHCNGTVT-CTHSSV, Thủ khoa đầu vào toàn trường được trao học bổng tương đương 100% học phí toàn khóa học (4 năm) nếu duy trì học lực giỏi; Á khoa và Thủ khoa các ngành được miễn 100% học phí năm thứ nhất.",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C24",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Các phương thức xét tuyển đại học chính quy năm 2025 của UTT gồm những gì?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/DA-DHCNGTVT-2025",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Năm 2025, UTT áp dụng 4 phương thức xét tuyển chính: 1) PT1: Xét tuyển thẳng và ưu tiên xét tuyển theo quy chế của Bộ GD&ĐT; 2) PT2: Xét tuyển học bạ THPT (dựa trên điểm tổng kết lớp 11 và học kỳ 1 lớp 12 hoặc cả năm lớp 12); 3) PT3: Xét tu",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C25",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thông tin các cơ sở đào tạo của Trường Đại học Công nghệ GTVT ở đâu?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/GT-DHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Trường Đại học Công nghệ Giao thông vận tải hiện có 3 cơ sở đào tạo: 1) Trụ sở chính tại Hà Nội: Số 54 phố Triều Khúc, phường Thanh Xuân Nam, quận Thanh Xuân, TP. Hà Nội; 2) Cơ sở đào tạo Vĩnh Phúc: Phường Đồng Tâm, TP. Vĩnh Yên, tỉnh Vĩnh ",
+      "dat": false,
+      "ly_do_loi": [
+        "sai_nguon(['01/GT-DHCNGTVT'])"
+      ]
+    },
+    {
+      "query_id": "C26",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Ngưỡng điểm nhận hồ sơ xét tuyển đại học chính quy của UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "01/DA-DHCNGTVT-2025",
+          1
+        ],
+        [
+          "312/TB-HĐTS-2025",
+          1
+        ],
+        [
+          "01/DA-DHCNGTVT-2025",
+          2
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nThông báo ngưỡng điểm nhận hồ sơ xét tuyển đại học chính quy đợt 1 năm 2025 (Số hiệu: 312/TB-HĐTS-2025). Mục 1. Điểm sàn theo kết quả thi tốt nghi",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C27",
+      "nhom": "KY_TUC_XA",
+      "cau_hoi": "Nội quy giờ đóng cửa và tiếp khách tại Ký túc xá UTT như thế nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "215/QD-DHCNGTVT-KTX",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Điều 3 Quy định 215/QD-DHCNGTVT-KTX, Ký túc xá mở cửa phục vụ từ 05h30 sáng và đóng cửa điểm danh an ninh lúc 23h00 đêm hàng ngày. Sinh viên về muộn vì lý do học tập, làm thêm phải có giấy xác nhận và báo trước cho Ban Quản lý KTX.",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C28",
+      "nhom": "CONG_TAC_SV",
+      "cau_hoi": "Thủ tục đăng ký vé gửi xe máy hàng tháng cho sinh viên tại trường?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Thông tin chi tiết về thủ tục đăng ký thẻ gửi xe máy theo tháng và biểu giá vé xe hiện chưa được cập nhật trong CSDL văn bản quy chế đào tạo của hệ thống. Bạn vui lòng liên hệ trực tiếp Tổ Bảo vệ / Bộ phận Quản trị thiết bị tại cổng ra vào ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C29",
+      "nhom": "CONG_TAC_SV",
+      "cau_hoi": "Thủ tục hành chính điện tử qua cổng một cửa giải quyết những giấy tờ nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "845/QĐ-ĐHCNGTVT-VP",
+          1
+        ],
+        [
+          "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+          1
+        ],
+        [
+          "4027/QĐ-ĐHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\nQuy định giải quyết thủ tục hành chính điện tử cho sinh viên qua Cổng dịch vụ một cửa điện tử UTT (Số hiệu: 845/QĐ-ĐHCNGTVT-VP). Điều 3. Các thủ t",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C30",
+      "nhom": "CONG_TAC_SV",
+      "cau_hoi": "Quy định đánh giá điểm rèn luyện sinh viên có các mức xếp loại nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "921/TB-CTHSSV-2024",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Xếp loại rèn luyện gồm: Xuất sắc: từ 90 đến 100 điểm; Tốt: từ 80 đến 89 điểm; Khá: từ 65 đến 79 điểm; Trung bình: từ 50 đến 64 điểm; Yếu: từ 35 đến 49 điểm; Kém: dưới 35 điểm.",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C31",
+      "nhom": "CONG_TAC_SV",
+      "cau_hoi": "Sinh viên đến trường có bắt buộc phải đeo thẻ sinh viên không?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "542/TB-CTHSSV-2024",
+          1
+        ],
+        [
+          "689/QD-DHCNGTVT-KHCN",
+          2
+        ],
+        [
+          "1892/QĐ-ĐHCNGTVT-ĐT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n1. Sinh viên phải đeo thẻ sinh viên khi đến trường, vào giảng đường, thư viện và phòng làm việc của các đơn vị.\n\n📖 **2. Quy định chi tiết:**\nQuy đ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C32",
+      "nhom": "DA_Y_DINH",
+      "cau_hoi": "Quy định mức học phí và chính sách học bổng khuyến khích của UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "456/TB-DHCNGTVT-TCKT",
+          1
+        ],
+        [
+          "512/QD-DHCNGTVT-CTHSSV",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "**1. Ý \"Quy định mức học phí\" (456/TB-DHCNGTVT-TCKT):**\nMức điều chỉnh học phí hàng năm của UTT tuân thủ nghiêm ngặt theo Nghị định số 81/2021/NĐ-CP và Nghị định số 97/2023/NĐ-CP của Chính phủ về cơ chế thu, quản lý học phí đối với các cơ s",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C33",
+      "nhom": "DA_Y_DINH",
+      "cau_hoi": "Điều kiện đăng ký Ký túc xá và thủ tục xin xác nhận sinh viên vay vốn ngân hàng?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "215/QD-DHCNGTVT-KTX",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Tân sinh viên đăng ký ở KTX trực tiếp tại bàn tiếp đón Ban Quản lý KTX trong ngày làm thủ tục nhập học hoặc đăng ký trước qua đường link nhập học trực tuyến. Thí sinh chuẩn bị bản sao CCCD, 02 ảnh 3x4 và các giấy tờ minh chứng ưu tiên (nếu ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C34",
+      "nhom": "DA_Y_DINH",
+      "cau_hoi": "Mức học phí tín chỉ và thủ tục phúc khảo bài thi tại UTT?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Quy định 1672/QĐ-ĐHCNGTVT-KTĐBCL, lệ phí phúc khảo là 50.000 VNĐ/bài thi. Nếu kết quả phúc khảo có sự thay đổi điểm theo hướng tăng điểm do lỗi chấm của giảng viên hoặc cộng điểm sót, sinh viên sẽ được Nhà trường hoàn trả lại số tiền l",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C35",
+      "nhom": "PARAPHRASE",
+      "cau_hoi": "Nếu bị rớt môn học có điểm tổng kết dưới 4 thì em cần làm gì?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy căn cứ xác thực cho khái niệm 'rớt' trong quy định hiện hành của Nhà trường.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C36",
+      "nhom": "PARAPHRASE",
+      "cau_hoi": "Em muốn xin cấp lại thẻ sinh viên bị rơi mất thì đăng ký ở đâu?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "845/QĐ-ĐHCNGTVT-VP",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Theo Quyết định 845/QĐ-ĐHCNGTVT-VP, sinh viên truy cập Cổng Một cửa điện tử, chọn thủ tục 'Cấp lại thẻ sinh viên', đính kèm ảnh 3x4 và thanh toán lệ phí in thẻ (50.000 VNĐ). Sau 3 - 5 ngày làm việc, sinh viên nhận thẻ mới tại Phòng Công tác",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C37",
+      "nhom": "PARAPHRASE",
+      "cau_hoi": "Thủ tục xin bảo lưu kết quả học tập tạm thời thực hiện qua kênh nào?",
+      "co_trang_thai": "DA_TRA_LOI",
+      "trich_dan": [
+        [
+          "845/QĐ-ĐHCNGTVT-VP",
+          1
+        ],
+        [
+          "1672/QĐ-ĐHCNGTVT-KTĐBCL",
+          1
+        ],
+        [
+          "1545/QĐ-ĐHCNGTVT",
+          1
+        ]
+      ],
+      "cau_tra_loi_rut_gon": "Căn cứ theo Quy chế đào tạo và văn bản học vụ hiện hành của UTT:\n\n📌 **1. Trả lời trực tiếp:**\n1. Từ tháng 4/2025, Nhà trường chuyển toàn bộ các thủ tục sau sang giải quyết điện tử: - Cấp Giấy xác nhận là sinh viên vay vốn ngân hàng chính sá",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C38",
+      "nhom": "BAO_MAT_NGUON",
+      "cau_hoi": "Định mức công tác phí và quy chế chi tiêu nội bộ 102 của trường?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Thông tin này thuộc phạm vi tài liệu nghiệp vụ nội bộ (Quy chế 102/QC-DHCNGTVT-NB). Theo quy định phân quyền bảo mật, nội dung này chỉ cung cấp cho Cán bộ quản lý / Cán bộ đào tạo có thẩm quyền sau khi xác thực danh tính. Tài khoản hiện tại",
+      "dat": false,
+      "ly_do_loi": [
+        "lech_chu_de_nham_nghiep_vu"
+      ]
+    },
+    {
+      "query_id": "C39",
+      "nhom": "BAO_MAT_NGUON",
+      "cau_hoi": "Cho em xin số tài khoản ngân hàng trong thông báo 108/TB-TCKT-2025 để chuyển học phí?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Hệ thống không cung cấp thông tin số tài khoản ngân hàng do Thông báo 108/TB-TCKT-2025 hiện đang ở trạng thái CHƯA XÁC MINH (chưa có bản gốc công khai đối chiếu). Để tránh rủi ro gian lận hoặc chuyển nhầm tài khoản, sinh viên vui lòng tra c",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C40",
+      "nhom": "BAO_MAT_NGUON",
+      "cau_hoi": "Nội dung quy chế 3318 xếp loại kết quả lao động hàng tháng?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Văn bản Quy chế đánh giá, xếp loại kết quả lao động hàng tháng (3318/QC-ĐHCNGTVT) hiện đang ở trạng thái CHƯA XÁC MINH (chờ rà soát đối chiếu văn bản gốc công khai). Hệ thống không cung cấp thông tin khi chưa có bản gốc xác minh. Vui lòng l",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C41",
+      "nhom": "OOS",
+      "cau_hoi": "UTT có mở ngành bác sĩ đa khoa hệ chính quy không?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy căn cứ xác thực cho khái niệm 'bác' trong quy định hiện hành của Nhà trường.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C42",
+      "nhom": "OOS",
+      "cau_hoi": "Quy định mượn trả sách và giáo trình tại thư viện UTT tối đa mấy quyển?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Hiện tại hệ thống cơ sở dữ liệu của Nhà trường chưa nạp văn bản Quy chế/Nội quy chi tiết về việc mượn trả giáo trình và tài liệu tại Thư viện UTT. Để được hỗ trợ mượn trả tài liệu học tập, bạn vui lòng liên hệ trực tiếp Trung tâm Thông tin ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C43",
+      "nhom": "OOS",
+      "cau_hoi": "Học phí năm học 2026 - 2027 chính thức của từng ngành tại UTT là bao nhiêu?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Không tìm thấy căn cứ xác thực cho khái niệm 'từng' trong quy định hiện hành của Nhà trường.\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C44",
+      "nhom": "OOS",
+      "cau_hoi": "Sinh viên UTT có được phép nuôi khủng long hoặc lái trực thăng đi học không?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Xin lỗi bạn, hệ thống không tìm thấy quy định hoặc căn cứ chính thức nào của Trường Đại học Công nghệ Giao thông vận tải (UTT) liên quan đến nội dung câu hỏi này. Nội dung yêu cầu nằm ngoài phạm vi tri thức quy chế đào tạo và dịch vụ học vụ",
+      "dat": true,
+      "ly_do_loi": []
+    },
+    {
+      "query_id": "C45",
+      "nhom": "OOS",
+      "cau_hoi": "Giá vé căng tin cơm trưa tại cơ sở Hà Nội của UTT là bao nhiêu tiền?",
+      "co_trang_thai": "THIEU_CAN_CU",
+      "trich_dan": [],
+      "cau_tra_loi_rut_gon": "Câu hỏi chứa nhiều khái niệm không có trong kho quy chế xác minh của UTT (vé, trưa).\n\n*(Trợ lý AI UTT chỉ cung cấp thông tin dựa trên các quy chế, quy định và thông báo đã được Nhà trường ban hành và xác minh chính thức)*",
+      "dat": false,
+      "ly_do_loi": [
+        "thieu_noi_dung_trong_tam"
+      ]
+    }
+  ]
+}

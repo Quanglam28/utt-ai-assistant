@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light !important;
+}
+
+/* Ngăn chặn tuyệt đối các extension dark mode tự ý đổi màu trắng thành màu đen */
+.bg-white {
+  background-color: #ffffff !important;
+}
+
+.text-white {
+  color: #ffffff !important;
+}

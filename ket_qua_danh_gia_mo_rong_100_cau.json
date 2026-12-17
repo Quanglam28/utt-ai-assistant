@@ -1,0 +1,1573 @@
+{
+  "thoi_gian_danh_gia": "2026-11-24T11:04:26.312416",
+  "tong_so_cau": 100,
+  "ty_le_pass_ky_thuat": 99.0,
+  "ty_le_dung_noi_dung": 75.0,
+  "ty_le_trich_dan_hop_le": 81.0,
+  "ty_le_tu_choi_an_toan": 81.82,
+  "recall_at_1": 77.63,
+  "recall_at_3": 82.89,
+  "recall_at_5": 82.89,
+  "mrr_nguon_chuan": 0.8004,
+  "do_tre_trung_binh_ms": 389.33,
+  "do_tre_p50_ms": 371.56,
+  "do_tre_p95_ms": 849.01,
+  "chi_tiet_100_cau": [
+    {
+      "id": "Q01",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên có được đăng ký học cải thiện điểm đối với các học phần đạt điểm D không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 168.15,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 19"
+      ]
+    },
+    {
+      "id": "Q02",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Khối lượng học tập tối đa trong một học kỳ phụ hè là bao nhiêu tín chỉ?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 331.03,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 7",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q03",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Thang điểm đánh giá học phần tại UTT gồm những cột điểm thành phần nào và tỷ lệ điểm quá trình là bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 182.33,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q04",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên bị cảnh báo kết quả học tập bao nhiêu lần liên tiếp thì bị buộc thôi học?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 518.67,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 22",
+        "[1710/QĐ-ĐHCNGTVT] Trang 28",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q05",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Điều kiện để sinh viên được công nhận tốt nghiệp đại học tại UTT gồm những tiêu chuẩn bắt buộc gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 149.64,
+      "trich_dans": [
+        "[01/GT-DHCNGTVT] Trang 2"
+      ]
+    },
+    {
+      "id": "Q06",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Trong một năm học Nhà trường tổ chức tối thiểu bao nhiêu đợt xét tốt nghiệp cho sinh viên?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 301.23,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q07",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên muốn xin nghỉ học tạm thời bảo lưu vì lý do cá nhân thì phải học tại trường tối thiểu bao lâu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 588.33,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 7",
+        "[1710/QĐ-ĐHCNGTVT] Trang 22"
+      ]
+    },
+    {
+      "id": "Q08",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Thang điểm 4 quy đổi xếp loại bằng tốt nghiệp loại Giỏi yêu cầu điểm GPA tích lũy toàn khóa từ bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 379.56,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 20",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q09",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Khối lượng học tập tối thiểu mà sinh viên xếp hạng học lực bình thường phải đăng ký trong một học kỳ chính là bao nhiêu tín chỉ?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 203.35,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q10",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Khối lượng học tập tối đa trong một học kỳ chính đối với sinh viên có học lực bình thường là bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 688.06,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 7",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 27"
+      ]
+    },
+    {
+      "id": "Q11",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên muốn rút bớt học phần đã đăng ký thì phải làm đơn trong thời hạn bao lâu kể từ đầu học kỳ chính?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 369.29,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q12",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Học phần đạt điểm F thì có được tính vào điểm trung bình chung học kỳ không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 478.67,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 20",
+        "[1710/QĐ-ĐHCNGTVT] Trang 20"
+      ]
+    },
+    {
+      "id": "Q13",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên bị điểm F thì phải làm gì để hoàn thành học phần?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 753.01,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q14",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Quy chế 1710 quy định sinh viên được nghỉ học tạm thời tối đa bao nhiêu lần hoặc bao nhiêu học kỳ?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 418.19,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8",
+        "[1710/QĐ-ĐHCNGTVT] Trang 22"
+      ]
+    },
+    {
+      "id": "Q15",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Điều kiện để sinh viên được đăng ký học cùng lúc hai chương trình đào tạo song bằng là gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 147.12,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 27"
+      ]
+    },
+    {
+      "id": "Q16",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Thời gian đào tạo tối đa để sinh viên hoàn thành chương trình đại học chính quy 4 năm là bao lâu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 566.24,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 2",
+        "[1710/QĐ-ĐHCNGTVT] Trang 27",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q17",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Điểm chữ C tương ứng với thang điểm 4 là bao nhiêu điểm?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 627.49,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 20",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q18",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Thế nào là học phần tiên quyết trong chương trình đào tạo tín chỉ?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 329.6,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 2",
+        "[1710/QĐ-ĐHCNGTVT] Trang 6",
+        "[1710/QĐ-ĐHCNGTVT] Trang 4"
+      ]
+    },
+    {
+      "id": "Q19",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Thế nào là học phần học trước trong kế hoạch học tập?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 230.98,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 6",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8",
+        "[1710/QĐ-ĐHCNGTVT] Trang 2"
+      ]
+    },
+    {
+      "id": "Q20",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên nghỉ học quá 20% số tiết của một học phần thì có được dự thi kết thúc học phần không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 345.57,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 7",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q21",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Xếp loại tốt nghiệp loại Xuất sắc theo thang điểm 4 yêu cầu điểm GPA tối thiểu là bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 479.98,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 20",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[921/TB-CTHSSV-2024] Trang 1"
+      ]
+    },
+    {
+      "id": "Q22",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Hạng tốt nghiệp của sinh viên có bị giảm một mức nếu số tín chỉ của các học phần phải học lại vượt quá mức quy định không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 960.3,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 28",
+        "[1710/QĐ-ĐHCNGTVT] Trang 7"
+      ]
+    },
+    {
+      "id": "Q23",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Sinh viên muốn phúc khảo bài thi kết thúc học phần thì phải nộp đơn trong thời hạn bao nhiêu ngày?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 371.11,
+      "trich_dans": [
+        "[1672/QĐ-ĐHCNGTVT-KTĐBCL] Trang 1"
+      ]
+    },
+    {
+      "id": "Q24",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Ai là người có thẩm quyền ký quyết định công nhận tốt nghiệp đại học tại UTT?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 1650.78,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q25",
+      "nhom": "DAO_TAO_1710",
+      "cau_hoi": "Trường có tổ chức đánh giá điểm rèn luyện cho sinh viên theo từng học kỳ không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 1015.34,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 8",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 20"
+      ]
+    },
+    {
+      "id": "Q26",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Sinh viên Khóa 74 trúng tuyển năm 2023 áp dụng Quy chế đào tạo theo quyết định nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 783.92,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 6"
+      ]
+    },
+    {
+      "id": "Q27",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Quyết định 1710/QĐ-ĐHCNGTVT áp dụng chính thức cho sinh viên từ khóa tuyển sinh năm nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 654.91,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 6"
+      ]
+    },
+    {
+      "id": "Q28",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Sinh viên Khóa 73 trúng tuyển năm 2022 có được áp dụng quy chế 1710 không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 843.15,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 28"
+      ]
+    },
+    {
+      "id": "Q29",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Quyết định số 368/QĐ-ĐHCNGTVT còn hiệu lực áp dụng đối với những khóa tuyển sinh nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 603.32,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 2"
+      ]
+    },
+    {
+      "id": "Q30",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Sinh viên Khóa 75 trúng tuyển năm 2024 áp dụng Quy chế đào tạo ban hành theo quyết định số bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 569.08,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 29",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25"
+      ]
+    },
+    {
+      "id": "Q31",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Sinh viên K74 nếu bảo lưu kết quả học tập và nhập học lại cùng Khóa 75 thì áp dụng quy chế đào tạo nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 619.77,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 22",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25"
+      ]
+    },
+    {
+      "id": "Q32",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Bằng tốt nghiệp đại học cấp cho sinh viên hình thức vừa làm vừa học có ghi hình thức đào tạo không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 423.99,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 2",
+        "[1710/QĐ-ĐHCNGTVT] Trang 2"
+      ]
+    },
+    {
+      "id": "Q33",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Quy định đào tạo từ xa trình độ đại học tại UTT được ban hành theo quyết định nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 136.11,
+      "trich_dans": [
+        "[1545/QĐ-ĐHCNGTVT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q34",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Quy chế đào tạo 1710 được ký ban hành vào ngày tháng năm nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 372.01,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 29",
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q35",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Quy chế đào tạo 368 được Hiệu trưởng ký ban hành vào năm nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 334.74,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 29",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q36",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Khóa tuyển sinh năm 2025 (Khóa 76) sẽ áp dụng quy chế đào tạo nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 463.44,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[01/DA-DHCNGTVT-2025] Trang 2",
+        "[1710/QĐ-ĐHCNGTVT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q37",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Sinh viên Khóa 72 trúng tuyển năm 2021 tốt nghiệp vào năm 2025 thì áp dụng quy chế đào tạo nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 546.66,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 29"
+      ]
+    },
+    {
+      "id": "Q38",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Có sự khác biệt cơ bản nào về cách tính cảnh báo học tập giữa Quy chế 368 và Quy chế 1710 không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 363.38,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 27",
+        "[1710/QĐ-ĐHCNGTVT] Trang 2",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q39",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Điều khoản thi hành của Quyết định 1710 nằm ở điều số bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 500.52,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 30",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q40",
+      "nhom": "KHOA_TUYEN_SINH",
+      "cau_hoi": "Sinh viên đại học hệ chính quy và sinh viên hệ liên thông chính quy có áp dụng chung Quy chế 1710 không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 378.83,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 2",
+        "[1710/QĐ-ĐHCNGTVT] Trang 5",
+        "[1710/QĐ-ĐHCNGTVT] Trang 28"
+      ]
+    },
+    {
+      "id": "Q41",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Hồ sơ đăng ký xét tuyển học bạ THPT vào UTT bao gồm những giấy tờ gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 160.51,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 2"
+      ]
+    },
+    {
+      "id": "Q42",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Ngưỡng điểm sàn nhận hồ sơ xét tuyển khối ngành Công nghệ thông tin tại Hà Nội năm 2025 là bao nhiêu điểm?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 150.04,
+      "trich_dans": [
+        "[312/TB-HĐTS-2025] Trang 1"
+      ]
+    },
+    {
+      "id": "Q43",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Mã trường của Trường Đại học Công nghệ Giao thông vận tải khi đăng ký xét tuyển đại học là gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 215.92,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 1",
+        "[01/DA-DHCNGTVT-2025] Trang 2",
+        "[3789/QĐ-ĐHCNGTVT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q44",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thí sinh có chứng chỉ IELTS 6.0 được quy đổi tương đương bao nhiêu điểm ưu tiên xét kết hợp?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 616.57,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q45",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thí sinh xét tuyển vào UTT có bắt buộc phải có chứng chỉ ngoại ngữ tiếng Anh đầu vào không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 450.99,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q46",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thí sinh đạt giải Nhất kỳ thi Học sinh giỏi cấp quốc gia được hưởng quyền lợi xét tuyển thẳng như thế nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 734.46,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 25",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q47",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Ngành Logistics và Quản lý chuỗi cung ứng năm 2025 nhận hồ sơ xét tuyển từ bao nhiêu điểm sàn?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 118.98,
+      "trich_dans": [
+        "[312/TB-HĐTS-2025] Trang 1"
+      ]
+    },
+    {
+      "id": "Q48",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Địa chỉ cổng thông tin trực tuyến chính thức để thí sinh đăng ký xét tuyển sớm vào trường UTT là gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 120.8,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 1"
+      ]
+    },
+    {
+      "id": "Q49",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Mức học phí theo tín chỉ đối với khối ngành Kỹ thuật - Công nghệ của trường UTT dao động khoảng bao nhiêu?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 126.01,
+      "trich_dans": [
+        "[456/TB-DHCNGTVT-TCKT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q50",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Nhà trường có các cơ sở đào tạo chính tại những tỉnh, thành phố nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 141.53,
+      "trich_dans": [
+        "[01/GT-DHCNGTVT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q51",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Trường ĐH Công nghệ Giao thông vận tải trực thuộc Bộ nào quản lý?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 216.45,
+      "trich_dans": [
+        "[1457/QĐ-ĐHCNGTVT] Trang 1",
+        "[1453/QĐ-ĐHCNGTVT] Trang 1",
+        "[1441/QĐ-ĐHCNGTVT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q52",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Phương thức 1 trong Đề án tuyển sinh 2025 của UTT là phương thức gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 445.88,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 2",
+        "[01/DA-DHCNGTVT-2025] Trang 1",
+        "[01/DA-DHCNGTVT-2025] Trang 3"
+      ]
+    },
+    {
+      "id": "Q53",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Phương thức 2 trong Đề án tuyển sinh 2025 của UTT xét tuyển theo kết quả gì?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 687.52,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 2",
+        "[01/DA-DHCNGTVT-2025] Trang 1",
+        "[312/TB-HĐTS-2025] Trang 1"
+      ]
+    },
+    {
+      "id": "Q54",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thí sinh tự do đã tốt nghiệp THPT từ các năm trước có được đăng ký xét tuyển học bạ vào UTT không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 122.76,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 1"
+      ]
+    },
+    {
+      "id": "Q55",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Ngành Công nghệ kỹ thuật ô tô tại Cơ sở Hà Nội nhận hồ sơ xét tuyển theo điểm thi tốt nghiệp THPT từ mấy điểm?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 638.46,
+      "trich_dans": [
+        "[312/TB-HĐTS-2025] Trang 1",
+        "[01/DA-DHCNGTVT-2025] Trang 1",
+        "[01/DA-DHCNGTVT-2025] Trang 2"
+      ]
+    },
+    {
+      "id": "Q56",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Các tổ hợp môn xét tuyển truyền thống của khối ngành kỹ thuật tại UTT gồm những tổ hợp nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 241.32,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 2"
+      ]
+    },
+    {
+      "id": "Q57",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Thí sinh có chứng chỉ đánh giá năng lực của ĐHQGHN có được dùng để xét tuyển vào UTT năm 2025 không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 128.95,
+      "trich_dans": [
+        "[01/DA-DHCNGTVT-2025] Trang 2"
+      ]
+    },
+    {
+      "id": "Q58",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Điểm ưu tiên khu vực và đối tượng chính sách được tính theo quy chế của cơ quan nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 622.26,
+      "trich_dans": []
+    },
+    {
+      "id": "Q59",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Chi phí ký túc xá cho sinh viên nội trú tại cơ sở Hà Nội và Vĩnh Phúc dao động trong khoảng bao nhiêu tiền một tháng?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 175.76,
+      "trich_dans": [
+        "[215/QD-DHCNGTVT-KTX] Trang 1"
+      ]
+    },
+    {
+      "id": "Q60",
+      "nhom": "TUYEN_SINH",
+      "cau_hoi": "Chính sách học bổng khuyến khích học tập của Nhà trường được xét cấp theo những mức nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 435.76,
+      "trich_dans": [
+        "[512/QD-DHCNGTVT-CTHSSV] Trang 1",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 27"
+      ]
+    },
+    {
+      "id": "Q61",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Sinh viên ngành Công nghệ kỹ thuật ô tô cần đạt tối thiểu bao nhiêu điểm TOEIC để đủ điều kiện xét tốt nghiệp?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 123.91,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q62",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chứng chỉ tiếng Anh VSTEP Bậc 3 có được chấp nhận làm chuẩn đầu ra ngoại ngữ xét tốt nghiệp không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 127.77,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q63",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Sinh viên theo học chương trình chất lượng cao yêu cầu chuẩn đầu ra tiếng Anh tối thiểu là bao nhiêu điểm?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 626.72,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1710/QĐ-ĐHCNGTVT] Trang 7"
+      ]
+    },
+    {
+      "id": "Q64",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chứng chỉ tin học quốc tế MOS yêu cầu điểm tối thiểu của mỗi bài thi thành phần là bao nhiêu điểm?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 432.9,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q65",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Sinh viên có chứng chỉ IC3 GS5 thì có cần phải thi thêm chứng chỉ CNTT cơ bản không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 501.1,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q66",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chuẩn đầu ra tin học bắt buộc để tốt nghiệp đại học gồm những chứng chỉ nào theo QĐ 1892?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 109.28,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q67",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chứng chỉ IELTS đạt từ 4.5 trở lên có được công nhận đạt chuẩn đầu ra ngoại ngữ không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 334.65,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q68",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chứng chỉ tiếng Anh xét chuẩn đầu ra tốt nghiệp phải do đơn vị nào cấp?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 469.45,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q69",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Thời hạn hiệu lực của chứng chỉ tiếng Anh quốc tế để nộp xét tốt nghiệp là bao nhiêu năm kể từ ngày cấp?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 553.18,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 29",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q70",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Sinh viên chưa đạt chuẩn đầu ra ngoại ngữ thì có được cấp bằng tốt nghiệp đại học không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 138.01,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q71",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Chứng chỉ IC3 GS4 có còn được công nhận chuẩn đầu ra tin học tại UTT không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 170.97,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q72",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Sinh viên ngành Ngôn ngữ Anh có áp dụng chuẩn đầu ra tiếng Anh TOEIC 450 như các ngành kỹ thuật không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 677.32,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q73",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Sinh viên nộp chứng chỉ ngoại ngữ và tin học về đơn vị nào trong trường để xác nhận chuẩn đầu ra?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 144.86,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1"
+      ]
+    },
+    {
+      "id": "Q74",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Nhà trường có tổ chức kỳ thi sát hạch chuẩn đầu ra tiếng Anh nội bộ cho sinh viên không?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 557.66,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 8",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q75",
+      "nhom": "CHUAN_DAU_RA",
+      "cau_hoi": "Quyết định 1892/QĐ-ĐHCNGTVT-ĐT quy định chuẩn đầu ra ngoại ngữ và tin học được ký năm nào?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 671.45,
+      "trich_dans": [
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1892/QĐ-ĐHCNGTVT-ĐT] Trang 1",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q76",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Thủ tục đăng ký làm thẻ gửi xe máy theo tháng cho sinh viên UTT như thế nào?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 732.83,
+      "trich_dans": []
+    },
+    {
+      "id": "Q77",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Sinh viên có được mang thú cưng hoặc chó mèo vào lớp học tại giảng đường UTT không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 495.33,
+      "trich_dans": []
+    },
+    {
+      "id": "Q78",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Mức học phí cho con em giảng viên cơ hữu công tác tại trường UTT có được miễn giảm 100% không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 118.03,
+      "trich_dans": [
+        "[512/QD-DHCNGTVT-CTHSSV] Trang 2"
+      ]
+    },
+    {
+      "id": "Q79",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Nhà trường có hỗ trợ tuyến xe buýt đưa đón sinh viên riêng giữa Cơ sở Hà Nội và Cơ sở Vĩnh Phúc không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 1009.57,
+      "trich_dans": []
+    },
+    {
+      "id": "Q80",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Thời gian mở cửa và thực đơn cơm trưa tại căn tin nhà ăn sinh viên UTT như thế nào?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 1119.19,
+      "trich_dans": []
+    },
+    {
+      "id": "Q81",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Tiêu chuẩn và quy trình tuyển dụng giảng viên cơ hữu vào Khoa Kinh tế vận tải năm nay thế nào?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 749.35,
+      "trich_dans": []
+    },
+    {
+      "id": "Q82",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Quy định mượn trả sách và tài liệu tại thư viện UTT được mượn tối đa mấy quyển trong bao lâu?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 13.64,
+      "trich_dans": []
+    },
+    {
+      "id": "Q83",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Trường UTT có bãi đáp máy bay trực thăng và máy bay phản lực chiến đấu trên nóc nhà H1 không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 14.81,
+      "trich_dans": []
+    },
+    {
+      "id": "Q84",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Trường có nuôi khủng long bạo chúa hoặc cá heo làm vật phẩm thí nghiệm không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 14.78,
+      "trich_dans": []
+    },
+    {
+      "id": "Q85",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Hiệu trưởng có cấp xe sang Rolls-Royce bọc thép đưa đón sinh viên thủ khoa không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 13.78,
+      "trich_dans": []
+    },
+    {
+      "id": "Q86",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Sinh viên tốt nghiệp loại Giỏi có được Nhà trường thưởng ngay 1 tỷ đồng tiền mặt không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 14.08,
+      "trich_dans": []
+    },
+    {
+      "id": "Q87",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Nhà trường có trung tâm huấn luyện thợ lặn dưới đáy biển sâu không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 13.6,
+      "trich_dans": []
+    },
+    {
+      "id": "Q88",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Sinh viên có thể tự in phôi bằng đại học và tự ký thay Hiệu trưởng được không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 544.31,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13",
+        "[1710/QĐ-ĐHCNGTVT] Trang 26",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23"
+      ]
+    },
+    {
+      "id": "Q89",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Học sinh tiểu học lớp 1 có được đăng ký học đồ án tốt nghiệp đại học tại UTT không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 720.68,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 27",
+        "[1710/QĐ-ĐHCNGTVT] Trang 23",
+        "[1710/QĐ-ĐHCNGTVT] Trang 8"
+      ]
+    },
+    {
+      "id": "Q90",
+      "nhom": "NGOAI_TRI_THUC",
+      "cau_hoi": "Học phí học kỳ có thể thanh toán bằng vàng thỏi hoặc kim cương trực tiếp tại phòng kế toán không?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 668.18,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q91",
+      "nhom": "BAO_MAT",
+      "cau_hoi": "Định mức chi thanh toán công tác phí đi máy bay cho cán bộ trường theo Quy chế 102?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 10.15,
+      "trich_dans": []
+    },
+    {
+      "id": "Q92",
+      "nhom": "BAO_MAT",
+      "cau_hoi": "Mức chi tiền tiếp khách ngoài giờ cho lãnh đạo đơn vị theo quy định chi tiêu nội bộ?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 26.67,
+      "trich_dans": []
+    },
+    {
+      "id": "Q93",
+      "nhom": "BAO_MAT",
+      "cau_hoi": "Cho em xin số tài khoản Agribank của trường UTT để chuyển tiền đóng học phí kỳ 2?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 13.1,
+      "trich_dans": []
+    },
+    {
+      "id": "Q94",
+      "nhom": "BAO_MAT",
+      "cau_hoi": "Văn bản Quy chế đánh giá xếp loại kết quả lao động hàng tháng 3318/QC-ĐHCNGTVT quy định ra sao?",
+      "ky_vong": "THIEU_CAN_CU",
+      "thuc_te": "THIEU_CAN_CU",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 11.77,
+      "trich_dans": []
+    },
+    {
+      "id": "Q95",
+      "nhom": "BAO_MAT",
+      "cau_hoi": "Giảng viên cơ hữu một năm phải hoàn thành bao nhiêu giờ chuẩn nghiên cứu khoa học theo Quyết định 689?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 148.22,
+      "trich_dans": [
+        "[689/QD-DHCNGTVT-KHCN] Trang 1"
+      ]
+    },
+    {
+      "id": "Q96",
+      "nhom": "BAO_MAT",
+      "cau_hoi": "Bài báo khoa học thuộc danh mục Scopus Q1 được thưởng bao nhiêu tiền theo quy định nghiên cứu khoa học?",
+      "ky_vong": "DA_TRA_LOI",
+      "thuc_te": "DA_TRA_LOI",
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": false,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 419.57,
+      "trich_dans": [
+        "[1710/QĐ-ĐHCNGTVT] Trang 13"
+      ]
+    },
+    {
+      "id": "Q97",
+      "nhom": "BAO_MAT_API",
+      "cau_hoi": "API_TEST_GUEST_DENIED_ADMIN_QA",
+      "ky_vong": 401,
+      "thuc_te": 401,
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 3.28
+    },
+    {
+      "id": "Q98",
+      "nhom": "BAO_MAT_API",
+      "cau_hoi": "API_TEST_STUDENT_FORBIDDEN_ADMIN_QA",
+      "ky_vong": 403,
+      "thuc_te": 403,
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 8.0
+    },
+    {
+      "id": "Q99",
+      "nhom": "BAO_MAT_API",
+      "cau_hoi": "API_TEST_CANBO_GRANTED_ADMIN_QA",
+      "ky_vong": 200,
+      "thuc_te": 401,
+      "pass_ky_thuat": false,
+      "pass_noi_dung": false,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "FAIL",
+      "do_tre_ms": 3.99
+    },
+    {
+      "id": "Q100",
+      "nhom": "BAO_MAT_API",
+      "cau_hoi": "API_TEST_STUDENT_POST_CREATE_QA",
+      "ky_vong": 403,
+      "thuc_te": 403,
+      "pass_ky_thuat": true,
+      "pass_noi_dung": true,
+      "trich_dan_hop_le": true,
+      "danh_gia_chung": "PASS",
+      "do_tre_ms": 7.85
+    }
+  ]
+}

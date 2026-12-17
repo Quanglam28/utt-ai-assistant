@@ -1,0 +1,331 @@
+import axios from 'axios';
+import {
+  TinNhanDto,
+  TaiLieuDto,
+  PhanHoiXemTruocTaiLieuDto,
+  DoiTuongDto,
+  ChuDeDto,
+  ThongKeDoiTuongDto,
+  PhanHoiDangNhapDto,
+  TrangThaiCanBoDto,
+  PhanHoiTaoPhienLiveChatDto,
+  PhanHoiChiTietPhienLiveChatDto,
+  TinNhanLiveChatDto,
+  PhienLiveChatDto,
+  TicketHoTroDto,
+  PhanHoiTongQuanLiveChatDto,
+} from '../kieu_du_lieu/mo_hinh';
+
+const dia_chi_api = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+const khach_hang_http = axios.create({
+  baseURL: `${dia_chi_api}/api/v1`,
+  timeout: 25000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+khach_hang_http.interceptors.request.use((config) => {
+  try {
+    const hasAuth = Boolean(config.headers?.Authorization);
+    const hasLiveChatToken = Boolean(config.headers?.['X-LiveChat-Token']);
+    if (!hasAuth && !hasLiveChatToken) {
+      const raw = localStorage.getItem('utt_can_bo_auth_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.ma_truy_cap) {
+          config.headers = config.headers || {};
+          config.headers.Authorization = `Bearer ${parsed.ma_truy_cap}`;
+        }
+      }
+    }
+  } catch {
+    // Bỏ qua lỗi đọc localStorage
+  }
+  return config;
+});
+
+khach_hang_http.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 401) {
+      try {
+        localStorage.removeItem('utt_can_bo_auth_v1');
+      } catch {
+        // ignore
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+export const dich_vu_api = {
+  // Kiểm tra hệ thống
+  kiemTraHeThong: async () => {
+    const phan_hoi = await khach_hang_http.get('/kiem-tra');
+    return phan_hoi.data;
+  },
+
+  // Kiểm tra CSDL
+  kiemTraCSDL: async () => {
+    const phan_hoi = await khach_hang_http.get('/kiem-tra/co-so-du-lieu');
+    return phan_hoi.data;
+  },
+
+  // 1. Lấy danh sách 7 nhóm đối tượng chuẩn UTT (STEP 4.6)
+  layDanhSachDoiTuong: async (): Promise<DoiTuongDto[]> => {
+    const phan_hoi = await khach_hang_http.get('/doi-tuong');
+    return phan_hoi.data;
+  },
+
+  // 2. Lấy danh sách 8 nhóm chủ đề tài liệu (STEP 4.6)
+  layDanhSachChuDe: async (): Promise<ChuDeDto[]> => {
+    const phan_hoi = await khach_hang_http.get('/chu-de');
+    return phan_hoi.data;
+  },
+
+  // 3. Lấy thống kê số lượng tài liệu đã xác minh theo từng nhóm đối tượng
+  layThongKeDoiTuong: async (): Promise<ThongKeDoiTuongDto[]> => {
+    const phan_hoi = await khach_hang_http.get('/thong-ke/doi-tuong');
+    return phan_hoi.data;
+  },
+
+  // 4. Gửi câu hỏi RAG có cá nhân hóa theo đối tượng
+  guiCauHoi: async (
+    cau_hoi: string,
+    khoa_phien?: string,
+    bao_gom_thu_nghiem: boolean = false,
+    doi_tuong: string = 'KHAC',
+    chu_de_uu_tien?: string
+  ) => {
+    const phan_hoi = await khach_hang_http.post('/cau-hoi', {
+      cau_hoi,
+      khoa_phien,
+      bao_gom_thu_nghiem,
+      doi_tuong,
+      chu_de_uu_tien,
+    });
+    return phan_hoi.data;
+  },
+
+  // 5. Lấy danh sách tài liệu (hỗ trợ lọc theo đối tượng và chủ đề)
+  layDanhSachTaiLieu: async (
+    trang: number = 1,
+    so_luong: number = 50,
+    la_thu_nghiem?: boolean,
+    ma_doi_tuong?: string,
+    ma_chu_de?: string
+  ) => {
+    const params: any = { trang, so_luong };
+    if (la_thu_nghiem !== undefined) {
+      params.la_thu_nghiem = la_thu_nghiem;
+    }
+    if (ma_doi_tuong) {
+      params.ma_doi_tuong = ma_doi_tuong;
+    }
+    if (ma_chu_de) {
+      params.ma_chu_de = ma_chu_de;
+    }
+    const phan_hoi = await khach_hang_http.get('/tai-lieu', { params });
+    return phan_hoi.data;
+  },
+
+  // Gửi đánh giá
+  guiDanhGia: async (ma_tin_nhan: string, hai_long: boolean, ly_do?: string) => {
+    const phan_hoi = await khach_hang_http.post('/danh-gia', {
+      ma_tin_nhan,
+      hai_long,
+      ly_do,
+    });
+    return phan_hoi.data;
+  },
+
+  // Tải lên tệp văn bản PDF/DOCX kèm siêu dữ liệu và phân loại đối tượng/chủ đề
+  taiLenTaiLieu: async (du_lieu_form: FormData) => {
+    const phan_hoi = await khach_hang_http.post('/tai-lieu/tai-len', du_lieu_form, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return phan_hoi.data;
+  },
+
+  // Xem trước văn bản đã bóc tách & băm đoạn
+  xemTruocTaiLieu: async (ma_tai_lieu: string): Promise<PhanHoiXemTruocTaiLieuDto> => {
+    const phan_hoi = await khach_hang_http.get(`/tai-lieu/${ma_tai_lieu}/noi-dung-trich-xuat`);
+    return phan_hoi.data;
+  },
+
+  // Sửa metadata tài liệu
+  suaMetadataTaiLieu: async (
+    ma_tai_lieu: string,
+    du_lieu: {
+      tieu_de?: string;
+      so_hieu?: string;
+      don_vi_ban_hanh?: string;
+      pham_vi_ap_dung?: string;
+      url_nguon?: string;
+      ngay_thu_thap?: string;
+      la_thu_nghiem?: boolean;
+      pham_vi_truy_cap?: string;
+      danh_sach_doi_tuong?: string[];
+      danh_sach_chu_de?: string[];
+    }
+  ) => {
+    const phan_hoi = await khach_hang_http.put(`/tai-lieu/${ma_tai_lieu}`, du_lieu);
+    return phan_hoi.data;
+  },
+
+  // Thẩm định trạng thái hiệu lực văn bản
+  capNhatHieuLuc: async (
+    ma_phien_ban: string,
+    trang_thai_moi: string,
+    nguoi_xac_minh?: string
+  ) => {
+    const params: any = { trang_thai_moi };
+    if (nguoi_xac_minh) {
+      params.nguoi_xac_minh = nguoi_xac_minh;
+    }
+    const phan_hoi = await khach_hang_http.patch(
+      `/tai-lieu/phien-ban/${ma_phien_ban}/hieu-luc`,
+      null,
+      { params }
+    );
+    return phan_hoi.data;
+  },
+
+  // === XÁC THỰC CÁN BỘ & LIVE CHAT ===
+  dangNhapCanBo: async (ten_dang_nhap: string, mat_khau: string): Promise<PhanHoiDangNhapDto> => {
+    const phan_hoi = await khach_hang_http.post('/xac-thuc/dang-nhap', {
+      ten_dang_nhap,
+      mat_khau,
+    });
+    return phan_hoi.data;
+  },
+
+  layTrangThaiCanBoLiveChat: async (): Promise<TrangThaiCanBoDto> => {
+    const phan_hoi = await khach_hang_http.get('/live-chat/trang-thai-can-bo');
+    return phan_hoi.data;
+  },
+
+  taoPhienLiveChat: async (du_lieu: {
+    ten_nguoi_yeu_cau?: string;
+    doi_tuong: string;
+    chu_de_ho_tro?: string;
+    phien_hoi_thoai_id?: string | null;
+    lich_su_ai?: { vai_tro: string; noi_dung: string }[];
+  }): Promise<PhanHoiTaoPhienLiveChatDto> => {
+    const phan_hoi = await khach_hang_http.post('/live-chat/phien', du_lieu);
+    return phan_hoi.data;
+  },
+
+  layChiTietPhienLiveChat: async (
+    ma_phien: string,
+    opts: { sessionToken?: string; jwtToken?: string }
+  ): Promise<PhanHoiChiTietPhienLiveChatDto> => {
+    const headers: Record<string, string> = {};
+    if (opts.sessionToken) headers['X-LiveChat-Token'] = opts.sessionToken;
+    if (opts.jwtToken) headers['Authorization'] = `Bearer ${opts.jwtToken}`;
+    const phan_hoi = await khach_hang_http.get(`/live-chat/phien/${ma_phien}`, { headers });
+    return phan_hoi.data;
+  },
+
+  guiTinNhanLiveChat: async (
+    ma_phien: string,
+    noi_dung: string,
+    opts: { sessionToken?: string; jwtToken?: string; clientMsgId?: string }
+  ): Promise<TinNhanLiveChatDto> => {
+    const headers: Record<string, string> = {};
+    if (opts.sessionToken) headers['X-LiveChat-Token'] = opts.sessionToken;
+    if (opts.jwtToken) headers['Authorization'] = `Bearer ${opts.jwtToken}`;
+    const phan_hoi = await khach_hang_http.post(
+      `/live-chat/phien/${ma_phien}/tin-nhan`,
+      { noi_dung, client_msg_id: opts.clientMsgId },
+      { headers }
+    );
+    return phan_hoi.data;
+  },
+
+  dongPhienLiveChat: async (
+    ma_phien: string,
+    opts: { sessionToken?: string; jwtToken?: string }
+  ): Promise<{ phien: PhienLiveChatDto; thong_bao: string }> => {
+    const headers: Record<string, string> = {};
+    if (opts.sessionToken) headers['X-LiveChat-Token'] = opts.sessionToken;
+    if (opts.jwtToken) headers['Authorization'] = `Bearer ${opts.jwtToken}`;
+    const phan_hoi = await khach_hang_http.post(`/live-chat/phien/${ma_phien}/dong`, {}, { headers });
+    return phan_hoi.data;
+  },
+
+  guiHeartbeatCanBo: async (jwtToken: string, dang_truc_tuyen: boolean) => {
+    const phan_hoi = await khach_hang_http.post(
+      '/live-chat/can-bo/heartbeat',
+      { dang_truc_tuyen },
+      { headers: { Authorization: `Bearer ${jwtToken}` } }
+    );
+    return phan_hoi.data;
+  },
+
+  layTongQuanLiveChat: async (jwtToken: string): Promise<PhanHoiTongQuanLiveChatDto> => {
+    const phan_hoi = await khach_hang_http.get('/live-chat/quan-tri/tong-quan', {
+      headers: { Authorization: `Bearer ${jwtToken}` },
+    });
+    return phan_hoi.data;
+  },
+
+  layDanhSachPhienQuanTri: async (
+    jwtToken: string,
+    trang_thai?: string
+  ): Promise<PhienLiveChatDto[]> => {
+    const phan_hoi = await khach_hang_http.get('/live-chat/quan-tri/phien', {
+      params: trang_thai ? { trang_thai } : undefined,
+      headers: { Authorization: `Bearer ${jwtToken}` },
+    });
+    return phan_hoi.data;
+  },
+
+  tiepNhanPhienLiveChat: async (
+    jwtToken: string,
+    ma_phien: string
+  ): Promise<{ phien: PhienLiveChatDto; thong_bao: string }> => {
+    const phan_hoi = await khach_hang_http.post(
+      `/live-chat/quan-tri/phien/${ma_phien}/tiep-nhan`,
+      {},
+      { headers: { Authorization: `Bearer ${jwtToken}` } }
+    );
+    return phan_hoi.data;
+  },
+
+  layDanhSachTicketQuanTri: async (
+    jwtToken: string,
+    filters?: { trang_thai?: string; tu_khoa?: string }
+  ): Promise<TicketHoTroDto[]> => {
+    const phan_hoi = await khach_hang_http.get('/live-chat/quan-tri/tickets', {
+      params: filters,
+      headers: { Authorization: `Bearer ${jwtToken}` },
+    });
+    return phan_hoi.data;
+  },
+
+  capNhatTicketQuanTri: async (
+    jwtToken: string,
+    ma_ticket: string,
+    du_lieu: {
+      trang_thai?: string;
+      muc_do_uu_tien?: string;
+      can_bo_phu_trach_id?: string;
+      ghi_chu_noi_bo?: string;
+    }
+  ): Promise<TicketHoTroDto> => {
+    const phan_hoi = await khach_hang_http.patch(`/live-chat/quan-tri/tickets/${ma_ticket}`, du_lieu, {
+      headers: { Authorization: `Bearer ${jwtToken}` },
+    });
+    return phan_hoi.data;
+  },
+
+  taoUrlWebSocketLiveChat: (duong_dan: string): string => {
+    const wsBase = dia_chi_api.replace(/^http:/i, 'ws:').replace(/^https:/i, 'wss:');
+    return `${wsBase}/api/v1/live-chat${duong_dan}`;
+  },
+};

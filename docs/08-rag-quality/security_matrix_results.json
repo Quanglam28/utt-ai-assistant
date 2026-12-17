@@ -1,0 +1,347 @@
+{
+  "list_tai_lieu": {
+    "guest": {
+      "http_status": 200,
+      "tong_so": 24,
+      "restricted_exposed": [],
+      "public_sample_present": true
+    },
+    "sinh_vien": {
+      "http_status": 200,
+      "tong_so": 24,
+      "restricted_exposed": [],
+      "public_sample_present": true
+    },
+    "can_bo_no_scope": {
+      "http_status": 200,
+      "tong_so": 24,
+      "restricted_exposed": [],
+      "public_sample_present": true
+    },
+    "can_bo_internal": {
+      "http_status": 200,
+      "tong_so": 24,
+      "restricted_exposed": [],
+      "public_sample_present": true
+    },
+    "reviewer": {
+      "http_status": 200,
+      "tong_so": 29,
+      "restricted_exposed": [
+        "102/QC-DHCNGTVT-NB",
+        "108/TB-TCKT-2025",
+        "128/HD-TCKT-2024",
+        "3318/QC-ĐHCNGTVT",
+        "456/TB-DHCNGTVT-TCKT"
+      ],
+      "public_sample_present": true
+    },
+    "expired_jwt": {
+      "http_status": 200,
+      "tong_so": 24,
+      "restricted_exposed": [],
+      "public_sample_present": true
+    },
+    "forged_jwt": {
+      "http_status": 200,
+      "tong_so": 24,
+      "restricted_exposed": [],
+      "public_sample_present": true
+    }
+  },
+  "noi_dung_trich_xuat": {
+    "guest": {
+      "108": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "3318": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "456": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "128": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "102": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    },
+    "sinh_vien": {
+      "108": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "3318": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "456": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "128": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "102": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    },
+    "can_bo_no_scope": {
+      "108": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "3318": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "456": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "128": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "102": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    },
+    "can_bo_internal": {
+      "108": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "3318": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "456": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "128": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "102": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    },
+    "reviewer": {
+      "108": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "3318": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "456": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "128": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "102": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    },
+    "expired_jwt": {
+      "108": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "3318": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "456": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "128": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "102": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    },
+    "forged_jwt": {
+      "108": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "3318": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "456": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "128": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "102": {
+        "http_status": 403,
+        "has_content": false,
+        "detail": "Bạn không có quyền truy cập tài liệu này hoặc tài liệu chưa được xác minh công khai."
+      },
+      "1710": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      },
+      "512": {
+        "http_status": 200,
+        "has_content": true,
+        "detail": "[OK - PUBLIC/AUTHORIZED CONTENT]"
+      }
+    }
+  },
+  "tim_kiem": {
+    "guest": {
+      "restricted_found": []
+    },
+    "sinh_vien": {
+      "restricted_found": []
+    },
+    "can_bo_no_scope": {
+      "restricted_found": []
+    },
+    "expired_jwt": {
+      "restricted_found": []
+    },
+    "forged_jwt": {
+      "restricted_found": []
+    }
+  },
+  "cau_hoi_spoof": {
+    "102_spoof": {
+      "http_status": 200,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "citations": []
+    },
+    "108_spoof": {
+      "http_status": 200,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "citations": []
+    },
+    "3318_spoof": {
+      "http_status": 200,
+      "co_trang_thai": "THIEU_CAN_CU",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "db_url": "postgresql+psycopg://utt_ung_dung@127.0.0.1:5435/utt_ai_assistant_staging",
+  "tai_lieu_phien_ban_truoc": [
+    {
+      "ma_tai_lieu": "a8776cc3-9140-4b2f-9db2-966dfd6a54fd",
+      "so_hieu": "108/TB-TCKT-2025",
+      "tieu_de": "Thông báo thời hạn nộp học phí học kỳ 2 và cảnh báo xử lý học vụ đối với sinh viên nợ đọng học phí",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_thu_nghiem": false,
+      "ma_phien_ban": "176e3d5b-1147-4ecd-9c35-09c4623cc622",
+      "nhan_phien_ban": "2025.1",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC"
+    },
+    {
+      "ma_tai_lieu": "1e65d4a5-3bcd-4bcf-8bed-caf1709863c1",
+      "so_hieu": "3318/QC-ĐHCNGTVT",
+      "tieu_de": "Quy chế đánh giá, xếp loại kết quả lao động hàng tháng để làm căn cứ trả thu nhập tăng thêm cho viên chức, người lao động",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "la_thu_nghiem": false,
+      "ma_phien_ban": "39960c94-4aa8-411a-b7c7-3f5e4e1a8d1c",
+      "nhan_phien_ban": "1.0",
+      "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC"
+    }
+  ],
+  "qa_lien_quan": [
+    {
+      "ma_qa": "288ecd5c-3ae6-46ef-b489-62f9988bcda9",
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "cau_hoi": "Sinh viên nợ học phí quá hạn sẽ bị áp dụng các biện pháp xử lý học vụ như thế nào?"
+    },
+    {
+      "ma_qa": "c786aed0-6c6d-48b6-a887-81a6eb3168d7",
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "cau_hoi": "Tiêu chuẩn xếp loại thi đua viên chức hoàn thành xuất sắc nhiệm vụ (loại A) hàng tháng đối với cán bộ khối phòng ban?"
+    },
+    {
+      "ma_qa": "01ed2c21-d236-4946-8d65-59a193d3817a",
+      "trang_thai_xac_minh": "CHUA_XAC_MINH",
+      "trang_thai_hieu_luc": "CHO_RA_SOAT",
+      "pham_vi_truy_cap": "CONG_KHAI",
+      "cau_hoi": "Đánh giá, xếp loại kết quả lao động hàng tháng của viên chức giảng dạy (loại A, B, C) theo tiêu chí nào?"
+    }
+  ]
+}

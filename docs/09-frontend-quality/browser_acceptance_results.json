@@ -1,0 +1,52 @@
+{
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "page_errors": [],
+  "network_5xx": [],
+  "auth_header_hosts": [
+    "http://localhost:8000/api/v1/live-chat/can-bo/heartbeat",
+    "http://localhost:8000/api/v1/live-chat/phien/585e4078-0063-4a6f-a57c-b27743542620",
+    "http://localhost:8000/api/v1/live-chat/phien/585e4078-0063-4a6f-a57c-b27743542620/tin-nhan",
+    "http://localhost:8000/api/v1/live-chat/quan-tri/phien",
+    "http://localhost:8000/api/v1/live-chat/quan-tri/phien/585e4078-0063-4a6f-a57c-b27743542620/tiep-nhan",
+    "http://localhost:8000/api/v1/live-chat/quan-tri/tickets",
+    "http://localhost:8000/api/v1/live-chat/quan-tri/tong-quan"
+  ],
+  "cases": {
+    "B_D10": {
+      "has_2_cites": true,
+      "markdown_clean": true,
+      "has_trang_2_and_1": true,
+      "has_456": false,
+      "expand_collapse_ok": true
+    },
+    "B_T1_THIEU_CAN_CU": {
+      "thieu_can_cu_banner": true,
+      "no_590_650": true,
+      "live_chat_btn_visible": true
+    },
+    "B_REFRESH": {
+      "reset_clean": true
+    },
+    "C_LIVE_CHAT": {
+      "student_msg_persisted": true,
+      "staff_reply_received": true,
+      "msg_count_occurrences": 1
+    },
+    "C_LOGOUT_AND_ISOLATION": {
+      "staff_auth_cleared": true,
+      "student_live_chat_intact": true
+    },
+    "D_GUEST_RBAC": {
+      "upload_form_hidden": true,
+      "no_restricted_in_list": true,
+      "guest_preview_108_status": 403
+    },
+    "E_MOBILE_390x844": {
+      "no_horizontal_overflow": true,
+      "input_visible": true,
+      "send_btn_visible": true
+    }
+  }
+}

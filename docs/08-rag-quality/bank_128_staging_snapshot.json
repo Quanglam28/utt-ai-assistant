@@ -1,0 +1,24 @@
+{
+  "qa": [
+    {
+      "ma_qa": "a0586f87-e0c2-4f51-9230-a6e6a64784e3",
+      "cau_hoi": "Số tài khoản ngân hàng chính thức để sinh viên nộp học phí UTT là số nào?",
+      "old_trang_thai_hieu_luc": "CON_HIEU_LUC",
+      "new_trang_thai_hieu_luc": "CHO_RA_SOAT"
+    },
+    {
+      "ma_qa": "2f6e796f-918e-411b-ba71-4583171146e4",
+      "cau_hoi": "Cú pháp chuẩn ghi nội dung chuyển khoản khi sinh viên nộp học phí qua Internet Banking là gì?",
+      "old_trang_thai_hieu_luc": "CON_HIEU_LUC",
+      "new_trang_thai_hieu_luc": "CHO_RA_SOAT"
+    }
+  ],
+  "phien_ban": [
+    {
+      "ma_phien_ban": "cf254480-6e09-4ca3-aa3f-f53b7de20bbe",
+      "so_hieu": "128/HD-TCKT-2024",
+      "old_trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+      "new_trang_thai_hieu_luc": "CHUA_XAC_MINH"
+    }
+  ]
+}
