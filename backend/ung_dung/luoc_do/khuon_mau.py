@@ -243,6 +243,11 @@ class YeuCauGuiCauHoi(BaseModel):
     bao_gom_thu_nghiem: bool = Field(default=False, description="Cho phép tìm kiếm trên cả tài liệu thử nghiệm giả lập")
 
 
+class CauHoiD8(YeuCauGuiCauHoi):
+    khoa: Optional[int] = Field(None, ge=1, le=99)
+    he_dao_tao: Optional[Literal["CHINH_QUY", "TU_XA", "VLVH", "LIEN_THONG"]] = None
+
+
 class PhanHoiCauTraLoi(BaseModel):
     """Kết quả phản hồi của trợ lý AI bao gồm câu trả lời và căn cứ trích dẫn."""
     ma_tin_nhan: UUID
@@ -273,6 +278,11 @@ class PhanHoiCoNguon(PhanHoiCauTraLoi):
     # Chỉ đăng ký model này khi mở xuất bản để giữ hợp đồng D6 khi tắt.
     loai_nguon_tra_loi: Optional[Literal["QUY_CHE_PDF", "CAN_BO_XAC_NHAN"]] = None
     thong_tin_xac_nhan_can_bo: Optional[XacNhanCanBo] = None
+
+
+class PhanHoiD8(PhanHoiCoNguon):
+    phien_ban_d8_id: Optional[UUID] = None
+    sha256_d8: Optional[str] = None
 
 
 class YeuCauTimKiem(BaseModel):

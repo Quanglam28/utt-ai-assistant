@@ -71,6 +71,8 @@ export interface XacNhanQA {
   thoi_diem_xuat_ban: string; ngay_het_han: string | null; ma_phan_hoi: string;
 }
 export interface TinNhanDto {
+  phien_ban_d8_id?: string | null;
+  sha256_d8?: string | null;
   loai_nguon_tra_loi?: 'QUY_CHE_PDF' | 'CAN_BO_XAC_NHAN' | null;
   thong_tin_xac_nhan_can_bo?: XacNhanQA | null;
   khoa_phien?: string;
@@ -157,6 +159,59 @@ export interface PhanHoiXemTruocTaiLieuDto {
   tong_so_doan: number;
   danh_sach_trang: ThongTinTrangXemTruocDto[];
   danh_sach_doan: ThongTinDoanXemTruocDto[];
+}
+
+export type LoaiD8 = 'THEM_MOI' | 'THAY_THE_TOAN_BO' | 'SUA_DOI_MOT_PHAN' | 'DINH_CHINH_PDF';
+export type HeD8 = 'TAT_CA' | 'CHINH_QUY' | 'TU_XA' | 'VLVH' | 'LIEN_THONG';
+export interface PhamViD8 {
+  tieu_de: string; don_vi_ban_hanh: string; ngay_hieu_luc: string;
+  doi_tuong: string; he_dao_tao: HeD8; khoa_tu: number | null; khoa_den: number | null;
+  dieu_khoan: string | null;
+}
+export interface NhapD8 extends PhamViD8 {
+  loai: LoaiD8; so_hieu: string; ngay_ban_hanh: string; chu_de: string;
+  pham_vi_truy_cap: 'CONG_KHAI' | 'NOI_BO_CAN_BO' | 'NOI_BO_GIANG_VIEN';
+  phien_ban_cu_id: string | null;
+}
+export interface TaiLieuD8 extends Partial<NhapD8> {
+  id: string; kho?: 'D6'|'D8'; tai_lieu_id: string; tieu_de: string; so_hieu: string;
+  trang_thai?: 'BAN_NHAP'|'CHO_RA_SOAT'|'YEU_CAU_CHINH_SUA'|'TU_CHOI'|'DA_PHAT_HANH';
+  trang_thai_hieu_luc?: string; nhan_phien_ban: number|string; phien_ban?: number;
+  sha256: string|null; cua_toi?: boolean; nguoi_tao_id?: string; nguoi_duyet_id?: string|null;
+  tong_so_trang?: number; tong_so_doan?: number; kich_thuoc_bytes?: number; ten_tep_goc?: string;
+  dot_id?: string|null; hoan_tac_id?: string|null; cu?: string|null; phien_ban_d6_id?: string|null;
+  phien_ban_thay_the_id?: string; sua_doi?: string[]; tao_luc?: string;
+  doi_tuong_d6?: string[]; chu_de_d6?: string[]; xu_ly?: string;
+}
+export interface GoiYD8 extends Pick<NhapD8, 'so_hieu'|'tieu_de'|'don_vi_ban_hanh'|'doi_tuong'|'chu_de'|'pham_vi_truy_cap'> {
+  id: string; nguon: 'D6'|'D8'; nhan_phien_ban: string|number; trang_thai: string;
+  diem_phu_hop: number; ly_do_goi_y: string; cach_khop: 'SO_HIEU'|'BM25';
+  tinh_huong_goi_y: Exclude<LoaiD8, 'THEM_MOI'>;
+}
+export interface PdfD8 {
+  goi_y: GoiYD8[];
+  sha256: string; kich_thuoc_bytes: number; tong_so_doan: number;
+  trang: {so_trang:number; van_ban:string; canh_bao_scan:boolean}[];
+}
+export interface TrichXuatD8 {
+  trang: {so_trang:number; van_ban_tho:string; canh_bao_scan:boolean}[];
+  doan: {id:string; thu_tu:number; so_trang:number; noi_dung:string}[];
+}
+export interface TacDongD8 {
+  preview_hash:string; phien_ban:number; qa_ids:string[]; de_xuat_ids:string[];
+  so_lien_ket:number; so_lien_ket_d7:number; so_trich_dan:number; trang_scan:number[];
+  cau_hoi: Record<string,string>;
+}
+type DoiChieuD8 = {cu:string|null; moi:string|null};
+export interface SoSanhD8 {
+  trang:(DoiChieuD8 & {so_trang:number})[]; doan:(DoiChieuD8 & {thu_tu:number})[];
+}
+export interface DotD8 {
+  id:string; stt:number; phien_ban_id:string; dot_truoc_id:string|null; hoan_tac_id:string|null;
+  nguoi_thuc_hien:string; nguoi_thuc_hien_id:string; ly_do:string; tao_luc:string; preview_hash:string;
+}
+export interface NhatKyD8 {
+  id:string; phien_ban_id:string; nguoi_thuc_hien_id:string; hanh_dong:string; chi_tiet:string; tao_luc:string;
 }
 
 export interface PhanHoiDangNhapDto {

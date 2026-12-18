@@ -429,6 +429,8 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         vai_tro: 'tro_ly',
         noi_dung: phan_hoi.noi_dung_cau_tra_loi,
         loai_nguon_tra_loi: phan_hoi.loai_nguon_tra_loi,
+        phien_ban_d8_id: phan_hoi.phien_ban_d8_id,
+        sha256_d8: phan_hoi.sha256_d8,
         thong_tin_xac_nhan_can_bo: phan_hoi.thong_tin_xac_nhan_can_bo,
         khoa_phien: phan_hoi.thong_tin_xac_nhan_can_bo ? phan_hoi.khoa_phien : undefined,
         co_trang_thai: phan_hoi.co_trang_thai,
@@ -891,7 +893,14 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
 
                 {/* Danh sách nguồn trích dẫn nếu có */}
                 {la_tro_ly && msg.loai_nguon_tra_loi !== 'CAN_BO_XAC_NHAN' && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
-                  <DanhSachNguonTrichDan danh_sach_trich_dan={msg.danh_sach_trich_dan} />
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
+                    {msg.phien_ban_d8_id && msg.sha256_d8 && msg.danh_sach_trich_dan.every(t => t.da_xac_minh_tep_goc && t.ma_doan) &&
+                      <details className="mt-2 text-xs text-emerald-800">
+                        <summary className="cursor-pointer font-semibold">PDF gốc D8 đã xác minh</summary>
+                        <div className="mt-1 font-mono break-all">SHA-256 · {msg.sha256_d8}</div>
+                      </details>}
+                    <DanhSachNguonTrichDan danh_sach_trich_dan={msg.danh_sach_trich_dan} />
+                  </div>
                 )}
 
                 {/* Thanh công cụ phụ (Sao chép, Like/Dislike) cho tin nhắn AI */}

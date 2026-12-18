@@ -63,6 +63,46 @@ khach_hang_http.interceptors.response.use(
 
 const qa = '/de-xuat-qa';
 const http = khach_hang_http;
+import type { DotD8, NhapD8, NhatKyD8, PdfD8, PhamViD8, SoSanhD8, TacDongD8, TaiLieuD8, TrichXuatD8 } from '../kieu_du_lieu/mo_hinh';
+
+const khoD8 = '/d8/tai-lieu';
+async function docD8<T>(suffix: string) {
+  return (await http.get<T>(khoD8 + suffix)).data;
+}
+async function guiD8<T = TaiLieuD8>(suffix: string, data?: unknown) {
+  return (await http.post<T>(khoD8 + suffix, data, data instanceof FormData
+    ? {headers:{'Content-Type':'multipart/form-data'}, timeout: 120000} : {})).data;
+}
+export const apiD8 = {
+  cauHinh: async () => (await axios.get<{d8?:boolean; dong_bang?:boolean}>(dia_chi_api + '/', {timeout:10000})).data,
+  danhSach: (loc?: {q: string; chu_de: string; doi_tuong: string; chi_dang_hieu_luc: 'true'}) =>
+    docD8<TaiLieuD8[]>(loc ? '/?' + new URLSearchParams(loc).toString() : '/'),
+  chiTiet: (id:string) => docD8<TaiLieuD8>('/'+id),
+  phienBan: (id:string) => docD8<TaiLieuD8[]>('/'+id+'/phien-ban'),
+  trichXuat: (id:string) => docD8<TrichXuatD8>('/'+id+'/trich-xuat'),
+  pdf: async (id:string) => (await http.get<Blob>(khoD8+'/'+id+'/pdf',{responseType:'blob'})).data,
+  soSanh: (id:string) => docD8<SoSanhD8>('/'+id+'/so-sanh'),
+  kiemTra(file:File) {
+    const form = new FormData(); form.append('tep',file);
+    return guiD8<PdfD8>('/kiem-tra-pdf',form);
+  },
+  taiLen(file:File, info:NhapD8, sha:string) {
+    const form = new FormData(); form.append('tep',file); form.append('thong_tin',JSON.stringify(info));
+    form.append('sha256_da_xem',sha);
+    return guiD8('/tai-len',form);
+  },
+  sua: async (id:string, phien_ban:number, fields:PhamViD8) =>
+    (await http.patch<TaiLieuD8>(khoD8+'/'+id,{...fields,phien_ban})).data,
+  tacDong: (id:string) => guiD8<TacDongD8>('/'+id+'/xem-tac-dong'),
+  gui: (id:string, phien_ban:number) => guiD8('/'+id+'/gui-duyet',{phien_ban}),
+  xuLy: (id:string, op:'yeu-cau-sua'|'tu-choi', phien_ban:number, ly_do:string) =>
+    guiD8('/'+id+'/'+op,{phien_ban,ly_do}),
+  duyet: (id:string, view:TacDongD8, da_ra_soat_scan:boolean) => guiD8('/'+id+'/duyet-phat-hanh',
+    {phien_ban:view.phien_ban,preview_hash:view.preview_hash,da_ra_soat_scan}),
+  lichSu: () => docD8<DotD8[]>('/phat-hanh/lich-su'),
+  hoanTac: (id:string,phien_ban:number,ly_do:string) => guiD8('/phat-hanh/'+id+'/hoan-tac',{phien_ban,ly_do}),
+  nhatKy: (id:string) => docD8<NhatKyD8[]>('/'+id+'/nhat-ky')
+};
 export const qaApi = {
   thongKe: async () => (await http.get<ThongKeQA>(qa + '/thong-ke')).data,
   danhSach: async () => (await http.get<(DongQA & {cua_toi: boolean})[]>(qa + '/')).data,

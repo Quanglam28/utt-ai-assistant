@@ -87,6 +87,7 @@ class CauHinhHeThong(BaseSettings):
     NGUONG_RERANKER: float = Field(default=0.45, description="Ngưỡng tin cậy của bộ Reranker")
 
     # 8. Chế độ đóng băng ghi kho tri thức (Read-Only Knowledge Freeze cho Pha 1)
+    BAT_QUAN_LY_VONG_DOI_TAI_LIEU: bool = False
     DONG_BANG_KHO_TRI_THUC: bool = Field(
         default=True,
         description="Bật chế độ đóng băng ghi kho tri thức (chặn 8 API ghi Admin CMS bằng HTTP 503 trước khi ghi đĩa/DB)"

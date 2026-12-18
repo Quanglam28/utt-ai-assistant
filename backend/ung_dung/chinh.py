@@ -175,13 +175,32 @@ if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
         raise RuntimeError("D7 chỉ chạy trên CSDL dev/test riêng.")
 
     ung_dung.include_router(de_xuat_qa.router)
-    if cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT:
+    if cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT and not cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
         # Chỉ thay bản sao của route trên ứng dụng này, giữ nguyên router D6.
         original, = [route for route in ung_dung.routes
                      if getattr(route, "endpoint", None) is de_xuat_qa.xu_ly_cau_hoi_sinh_vien]
         ung_dung.router.routes.remove(original)
         ung_dung.add_api_route(original.path, de_xuat_qa.question, methods=["POST"],
                                tags=original.tags, response_model=PhanHoiCoNguon)
+
+
+if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
+    import re
+    from sqlalchemy.engine import make_url
+    from ung_dung.api.v1 import vong_doi_tai_lieu
+    from ung_dung.vong_doi_tai_lieu.dieu_phoi import question, xu_ly_cau_hoi_sinh_vien
+    from ung_dung.luoc_do.khuon_mau import PhanHoiD8
+
+    target = make_url(cai_dat.URL_CSDL)
+    if (target.host != "127.0.0.1" or target.query or target.username != "utt_app_runtime"
+            or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+            or target.port in (None, 5432, 5433, 5435, 5438, 55464)):
+        raise RuntimeError("D8 chỉ chạy trên cụm DEV/test riêng.")
+    ung_dung.include_router(vong_doi_tai_lieu.router)
+    original, = [r for r in ung_dung.routes if getattr(r, "endpoint", None) is xu_ly_cau_hoi_sinh_vien]
+    ung_dung.router.routes.remove(original)
+    ung_dung.add_api_route(original.path, question, methods=["POST"], tags=original.tags,
+                           response_model=PhanHoiD8)
 
 
 @ung_dung.get("/")
@@ -191,5 +210,7 @@ def trang_chu():
         "he_thong": cai_dat.TEN_HE_THONG,
         "phien_ban": cai_dat.PHIEN_BAN,
         "tai_lieu_api": "/docs",
+        **({"d8": True, "dong_bang": cai_dat.DONG_BANG_KHO_TRI_THUC}
+           if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU else {}),
         "trang_thai": "Hoạt động bình thường"
     }

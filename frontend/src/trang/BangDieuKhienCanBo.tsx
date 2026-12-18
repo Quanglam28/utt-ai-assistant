@@ -598,7 +598,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
               {tab === 'cho_ra_soat_qa' && 'Chờ rà soát QA'}
             </h2>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+              className={`hidden sm:inline-flex shrink-0 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                 wsQuanTriKetNoi ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
               }`}
             >
@@ -610,6 +610,10 @@ export const BangDieuKhienCanBo: React.FC = () => {
             <button
               type="button"
               onClick={() => {
+                if (tab === 'tai_lieu') {
+                  setReload(n => n + 1);
+                  return;
+                }
                 if (tab === 'cho_ra_soat_qa') {
                   refreshQA();
                   return;
@@ -623,7 +627,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
               <RefreshCw className="w-3.5 h-3.5" />
               <span className="whitespace-nowrap">Làm mới</span>
             </button>
-            <span className="text-slate-600">
+            <span className="hidden lg:inline text-slate-600 whitespace-nowrap">
               Xin chào, <strong className="text-[#102A50]">{auth.ho_va_ten}</strong>
             </span>
           </div>
@@ -1083,7 +1087,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
         </React.Suspense>
         {tab === 'tai_lieu' && (
           <div className="flex-1 overflow-y-auto">
-            <QuanLyTaiLieu />
+            <QuanLyTaiLieu rev={reload} roles={auth.danh_sach_vai_tro} />
           </div>
         )}
       </main>
