@@ -347,7 +347,7 @@ def history(key: UUID, db: DB, user: Admin):
         for r in rows(
             db,
             """SELECT * FROM d8.lich_su_thao_tac
-                 WHERE phien_ban_id=:v ORDER BY tao_luc""",
+                 WHERE phien_ban_id=:v ORDER BY tao_luc, id""",
             v=key,
         )
     ]

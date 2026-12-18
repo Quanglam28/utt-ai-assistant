@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime, timezone
 from hashlib import sha256
 from zoneinfo import ZoneInfo
 
@@ -41,9 +41,19 @@ def lock(db, shared=False):
     )
 
 
+def _digest_default(obj):
+    if isinstance(obj, datetime):
+        if obj.tzinfo is not None and obj.utcoffset() is not None:
+            obj = obj.astimezone(timezone.utc)
+        return obj.isoformat()
+    if isinstance(obj, date):
+        return obj.isoformat()
+    return str(obj)
+
+
 def digest(value):
     return sha256(
-        json.dumps(value, sort_keys=True, default=str, ensure_ascii=False).encode()
+        json.dumps(value, sort_keys=True, default=_digest_default, ensure_ascii=False).encode()
     ).hexdigest()
 
 

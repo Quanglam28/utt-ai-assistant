@@ -163,7 +163,10 @@ def client(monkeypatch, tmp_path):
 
 def post(c, path, data, who="author", code=200):
     r = c.post(BASE + path, json=data, headers=auth(who))
-    assert r.status_code == code, r.text
+    assert r.status_code == code, (
+        f"POST {path} HTTP {r.status_code} phien_ban={data.get('phien_ban')} "
+        f"preview_hash={data.get('preview_hash', '')[:8]} payload={r.text[:400]}"
+    )
     return r.json()
 
 
@@ -196,7 +199,7 @@ def upload(
         data={"thong_tin": json.dumps(data)},
         files={"tep": (filename, body if isinstance(body, bytes) else pdf(body), "application/pdf")},
     )
-    assert r.status_code == code, r.text
+    assert r.status_code == code, f"Upload {kind} old={old} HTTP {r.status_code} {r.text[:400]}"
     return "/" + r.json()["id"] if code == 201 else r.json()
 
 
@@ -325,7 +328,10 @@ def test_roles(client):
     assert client.get(BASE + path + "/nhat-ky", headers=auth("review")).status_code == 403
     d = post(client, path + "/duyet-phat-hanh", body, "boss")
     undo(client, d, 403, "review")
-    assert client.get(BASE + path + "/nhat-ky", headers=auth("boss")).status_code == 200
+    history = client.get(BASE + path + "/nhat-ky", headers=auth("boss"))
+    assert history.status_code == 200, history.text
+    keys = [(row["tao_luc"], row["id"]) for row in history.json()]
+    assert len(keys) > 1 and keys == sorted(keys)
 
 
 def test_freeze(client, monkeypatch):
@@ -384,8 +390,10 @@ def test_correction_and_rollback(client):
     first = publish(client, upload(client))
     assert "nha A" in ask(client)["noi_dung_cau_tra_loi"]
     path = upload(client, B, kind=kho.FIX, old=first["id"])
-    diff = client.get(BASE + path + "/so-sanh", headers=auth("boss")).json()
-    assert len(diff["trang"]) == len(diff["doan"]) == 1
+    response = client.get(BASE + path + "/so-sanh", headers=auth("boss"))
+    assert response.status_code == 200, f"{path} HTTP {response.status_code} {response.text[:400]}"
+    diff = response.json()
+    assert len(diff["trang"]) == len(diff["doan"]) == 1, f"{path} {diff}"
     second = publish(client, path)
     assert second["nhan_phien_ban"] == 2 and second["sha256"] != first["sha256"]
     assert "nha B" in ask(client)["noi_dung_cau_tra_loi"]
@@ -507,11 +515,31 @@ def test_failed_index(client, monkeypatch):
 def test_d6_correction(client):
     path = upload(client, number="OLD", kind=kho.FIX, old=OLD)
     d = publish(client, path)
-    assert d["nhan_phien_ban"] == 2
-    assert len(client.get(BASE + path + "/phien-ban", headers=auth("boss")).json()) == 2
-    assert ask(client)["sha256_d8"] == d["sha256"]
+    context = f"phien_ban_id={d['id']} dot_id={d['dot_id']}"
+    assert d["nhan_phien_ban"] == 2, context
+    versions = client.get(BASE + path + "/phien-ban", headers=auth("boss"))
+    assert versions.status_code == 200 and len(versions.json()) == 2, (
+        f"{context} HTTP {versions.status_code} {versions.text[:400]}"
+    )
+    assert ask(client)["sha256_d8"] == d["sha256"], context
     undo(client, d)
-    assert not ask(client)["phien_ban_d8_id"]
+    assert not ask(client)["phien_ban_d8_id"], context
+
+
+def test_d6_correction_preview_hash_timezone(client):
+    path = upload(client, number="OLD", kind=kho.FIX, old=OLD)
+    client.conn.execute(text("SET LOCAL TIME ZONE 'UTC'"))
+    body = submit(client, path)
+    expected = body["preview_hash"]
+    # Kiểm tra hai chiều trước khi phát hành làm thay đổi dữ liệu nghiệp vụ.
+    for zone in ("Asia/Ho_Chi_Minh", "UTC"):
+        client.conn.execute(text("SELECT set_config('TimeZone', :zone, true)"), {"zone": zone})
+        actual = preview(client, path)["preview_hash"]
+        assert actual == expected, f"{path} {zone} preview_hash={actual[:8]} UTC={expected[:8]}"
+
+    client.conn.execute(text("SET LOCAL TIME ZONE 'Asia/Ho_Chi_Minh'"))
+    doc = post(client, path + "/duyet-phat-hanh", body, "review", 200)
+    assert doc["dot_id"] and doc["nhan_phien_ban"] == 2, f"{path} preview_hash={expected[:8]}"
 
 
 def test_private_and_scope(client):
