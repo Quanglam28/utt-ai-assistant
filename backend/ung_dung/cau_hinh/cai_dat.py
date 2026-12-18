@@ -9,6 +9,10 @@ from functools import lru_cache
 
 
 class CauHinhHeThong(BaseSettings):
+    BAT_DE_XUAT_QA_LIVE_CHAT: bool = False
+    BAT_KIEM_DUYET_QA: bool = False
+    BAT_XUAT_BAN_QA_LIVE_CHAT: bool = False
+
     """Lớp cấu hình hệ thống kế thừa từ BaseSettings của Pydantic."""
     
     # 1. Môi trường chung

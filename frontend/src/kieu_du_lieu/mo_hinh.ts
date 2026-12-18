@@ -37,7 +37,43 @@ export interface ThongTinTrichDanDto {
   nhan_xac_minh_nguon?: string;
 }
 
+export type LoaiQA = 'QUY_CHE' | 'HUONG_DAN_NGHIEP_VU';
+export type TrangThaiQA = 'CHO_RA_SOAT' | 'YEU_CAU_CHINH_SUA' | 'DA_XUAT_BAN' | 'TU_CHOI' | 'DA_THU_HOI' | 'HET_HAN';
+export interface ThongKeQA {
+  tao: boolean; duyet: boolean; xuat_ban: boolean; dong_bang: boolean; cho_ra_soat: number;
+}
+export interface NoiDungQA {
+  cau_hoi_chuan: string; cau_tra_loi_chuan: string; loai_kien_thuc: LoaiQA;
+  doi_tuong: string; pham_vi_ap_dung: { khoa: string; he: string };
+  ngay_het_han: string | null; doan_ids: string[];
+}
+export interface TaoQA extends NoiDungQA {
+  phien_ho_tro_id: string; tin_nhan_hoi_id: string; tin_nhan_tra_loi_id: string;
+}
+export interface DongQA {
+  ma_de_xuat: string; cau_hoi_chuan: string; trang_thai: TrangThaiQA; loai_kien_thuc: LoaiQA;
+  doi_tuong: string; ngay_het_han: string | null; so_lan_su_dung: number; so_lan_bao_sai: number;
+}
+export interface NguonQA {
+  doan_id: string; so_hieu: string; so_trang: number | null; dieu_khoan: string | null; noi_dung: string;
+}
+export interface ChiTietQA extends DongQA, TaoQA {
+  phien_ban: number; ly_do_xu_ly: string | null; canh_bao_pii: string[];
+  trung_lap: { id: string; loai: string; diem: number; q: string }[];
+  nguon: (NguonQA | null)[];
+}
+export interface LichSuQA {
+  hanh_dong: string; thoi_gian: string; ho_va_ten: string | null; ghi_chu: string | null;
+  trang_thai_cu: TrangThaiQA | null; trang_thai_moi: TrangThaiQA;
+}
+export interface XacNhanQA {
+  ma_de_xuat: string; ten_nguoi_duyet: string; loai_kien_thuc: LoaiQA;
+  thoi_diem_xuat_ban: string; ngay_het_han: string | null; ma_phan_hoi: string;
+}
 export interface TinNhanDto {
+  loai_nguon_tra_loi?: 'QUY_CHE_PDF' | 'CAN_BO_XAC_NHAN' | null;
+  thong_tin_xac_nhan_can_bo?: XacNhanQA | null;
+  khoa_phien?: string;
   ma_tin_nhan: string;
   vai_tro: 'nguoi_dung' | 'tro_ly';
   noi_dung: string;

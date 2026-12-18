@@ -199,6 +199,18 @@ def kiem_tra_quyen_quan_tri(
     return nguoi_dung
 
 
+def co_quyen_kiem_duyet_qa(user: dict) -> bool:
+    return bool({"QUAN_TRI_VIEN", "KIEM_DUYET_QA"}.intersection(user["danh_sach_vai_tro"]))
+
+
+def kiem_tra_quyen_kiem_duyet_qa(
+    user: dict = Depends(lay_nguoi_dung_xac_thuc),
+) -> dict:
+    if not co_quyen_kiem_duyet_qa(user):
+        raise HTTPException(403, "Cần quyền kiểm duyệt QA.")
+    return user
+
+
 def tao_session_token_live_chat() -> str:
     """Sinh token phiên khách ngẫu nhiên không thể đoán (256-bit)."""
     import secrets

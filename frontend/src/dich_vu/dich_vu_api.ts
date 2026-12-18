@@ -1,4 +1,5 @@
 import axios from 'axios';
+import type { ThongKeQA, DongQA, TaoQA, NoiDungQA, ChiTietQA, LichSuQA, NguonQA, XacNhanQA } from '../kieu_du_lieu/mo_hinh';
 import {
   TinNhanDto,
   TaiLieuDto,
@@ -59,6 +60,28 @@ khach_hang_http.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+const qa = '/de-xuat-qa';
+const http = khach_hang_http;
+export const qaApi = {
+  thongKe: async () => (await http.get<ThongKeQA>(qa + '/thong-ke')).data,
+  danhSach: async () => (await http.get<(DongQA & {cua_toi: boolean})[]>(qa + '/')).data,
+  timNguon: async (q: string) => (await http.get<NguonQA[]>(qa + '/tim-nguon', {params: {q}})).data,
+  chiTiet: async (id: string) => (await http.get<ChiTietQA>(qa + '/' + id)).data,
+  lichSu: async (id: string) => (await http.get<LichSuQA[]>(qa + '/' + id + '/lich-su')).data,
+  tao: async (v: TaoQA) => (await http.post<ChiTietQA>(qa + '/tu-live-chat', v)).data,
+  sua: async (id: string, v: NoiDungQA, phien_ban: number) =>
+    (await http.patch<ChiTietQA>(qa + '/' + id, {...v, phien_ban})).data,
+  guiLai: (id: string, phien_ban: number) => http.post<DongQA>(qa + '/' + id + '/gui-lai', {phien_ban}),
+  xuLy: (id: string, op: 'yeu-cau-sua' | 'tu-choi' | 'thu-hoi', phien_ban: number, ly_do: string) =>
+    http.post<DongQA>(qa + '/' + id + '/' + op, {phien_ban, ly_do}),
+  duyet: (id: string, phien_ban: number, checks: boolean[], thay_the_id: string | null) =>
+    http.post<DongQA>(qa + '/' + id + '/duyet-xuat-ban', {phien_ban, thay_the_id,
+      che_do: thay_the_id ? 'THAY_THE_DE_XUAT_CU' : 'MOI', da_xoa_pii: checks[0],
+      da_kiem_tra_can_cu: checks[1], da_chon_pham_vi_han_dung: checks[2]}),
+  baoSai: (info: XacNhanQA, khoa_phien: string) =>
+    http.post<{da_ghi_nhan: boolean}>(qa + '/' + info.ma_de_xuat + '/bao-sai', {khoa_phien, ma_phan_hoi: info.ma_phan_hoi}),
+};
 
 export const dich_vu_api = {
   // Kiểm tra hệ thống

@@ -3,7 +3,7 @@ Lược đồ Pydantic kiểm tra tính hợp lệ dữ liệu đầu vào/ra (D
 100% tiếng Việt không dấu.
 """
 
-from typing import List, Optional
+from typing import List, Optional, Literal
 from datetime import datetime, date
 from uuid import UUID
 from pydantic import BaseModel, Field
@@ -259,6 +259,21 @@ class PhanHoiCauTraLoi(BaseModel):
 # -----------------------------------------------------------------------------
 # 4. TÌM KIẾM TRUY XUẤT
 # -----------------------------------------------------------------------------
+
+class XacNhanCanBo(BaseModel):
+    ma_de_xuat: UUID
+    ten_nguoi_duyet: str
+    loai_kien_thuc: Literal["QUY_CHE", "HUONG_DAN_NGHIEP_VU"]
+    thoi_diem_xuat_ban: datetime
+    ngay_het_han: Optional[datetime] = None
+    ma_phan_hoi: str
+
+
+class PhanHoiCoNguon(PhanHoiCauTraLoi):
+    # Chỉ đăng ký model này khi mở xuất bản để giữ hợp đồng D6 khi tắt.
+    loai_nguon_tra_loi: Optional[Literal["QUY_CHE_PDF", "CAN_BO_XAC_NHAN"]] = None
+    thong_tin_xac_nhan_can_bo: Optional[XacNhanCanBo] = None
+
 
 class YeuCauTimKiem(BaseModel):
     """Yêu cầu tìm kiếm đoạn tài liệu theo từ khóa hoặc câu hỏi."""

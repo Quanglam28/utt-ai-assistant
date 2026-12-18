@@ -162,6 +162,27 @@ async def xu_ly_loi_he_thong(request: Request, exc: Exception):
 ung_dung.include_router(dieu_tuyen_v1)
 ung_dung.include_router(live_chat_router)
 
+if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
+        or cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT):
+    from ung_dung.api.v1 import de_xuat_qa
+    from ung_dung.luoc_do.khuon_mau import PhanHoiCoNguon
+    from sqlalchemy.engine import make_url
+    import re
+
+    target = make_url(cai_dat.URL_CSDL)
+    if (not re.fullmatch(r"utt_d7_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+            or target.port in (None, 5432, 5433, 5435, 5438)):
+        raise RuntimeError("D7 chỉ chạy trên CSDL dev/test riêng.")
+
+    ung_dung.include_router(de_xuat_qa.router)
+    if cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT:
+        # Chỉ thay bản sao của route trên ứng dụng này, giữ nguyên router D6.
+        original, = [route for route in ung_dung.routes
+                     if getattr(route, "endpoint", None) is de_xuat_qa.xu_ly_cau_hoi_sinh_vien]
+        ung_dung.router.routes.remove(original)
+        ung_dung.add_api_route(original.path, de_xuat_qa.question, methods=["POST"],
+                               tags=original.tags, response_model=PhanHoiCoNguon)
+
 
 @ung_dung.get("/")
 def trang_chu():

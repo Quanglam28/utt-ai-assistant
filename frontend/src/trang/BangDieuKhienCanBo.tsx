@@ -21,7 +21,8 @@ import {
   Menu,
   X,
 } from 'lucide-react';
-import { dich_vu_api } from '../dich_vu/dich_vu_api';
+import { dich_vu_api, qaApi } from '../dich_vu/dich_vu_api';
+import type { ThongKeQA } from '../kieu_du_lieu/mo_hinh';
 import {
   PhanHoiDangNhapDto,
   PhanHoiTongQuanLiveChatDto,
@@ -33,8 +34,12 @@ import { QuanLyTaiLieu } from './QuanLyTaiLieu';
 import { BieuTuongCauUTT } from '../thanh_phan/bieu_tuong/LogoUTT';
 
 const KHOA_JWT_CAN_BO = 'utt_can_bo_auth_v1';
+const QuanLyChoRaSoatQA = React.lazy(() => import('../thanh_phan/quan_tri/QuanLyChoRaSoatQA')
+  .then(m => ({default: m.QuanLyChoRaSoatQA})));
+const LuuDeXuat = React.lazy(() => import('../thanh_phan/quan_tri/SoanDeXuat')
+  .then(m => ({default: m.LuuDeXuat})));
 
-type TabQuanTri = 'tong_quan' | 'live_chat' | 'tickets' | 'tai_lieu';
+type TabQuanTri = 'tong_quan' | 'live_chat' | 'tickets' | 'tai_lieu' | 'cho_ra_soat_qa';
 
 const NHAN_TRANG_THAI_PHIEN: Record<string, { nhan: string; mau: string }> = {
   CHO_TIEP_NHAN: { nhan: 'Chờ tiếp nhận', mau: 'bg-amber-100 text-amber-800 border-amber-200' },
@@ -90,7 +95,24 @@ export const BangDieuKhienCanBo: React.FC = () => {
   const wsPhienRef = useRef<WebSocket | null>(null);
   const cuoiTinRef = useRef<HTMLDivElement>(null);
 
-  const jwtToken = auth?.ma_truy_cap || '';
+  const chiDuyet = auth?.danh_sach_vai_tro?.includes('KIEM_DUYET_QA') &&
+    !auth.danh_sach_vai_tro.some(role => ['QUAN_TRI_VIEN','CAN_BO','CAN_BO_DAO_TAO'].includes(role));
+  const jwtToken = chiDuyet ? '' : auth?.ma_truy_cap || '';
+  const [qa, setQA] = useState<ThongKeQA>();
+  const [luu, setLuu] = useState<{tin: TinNhanLiveChatDto; hoi: TinNhanLiveChatDto[]}>();
+  const [reload, setReload] = useState(0);
+  const refreshQA = () => setReload(n => n + 1);
+  useEffect(() => {
+    if (!auth) return;
+    let active = true;
+    if (chiDuyet) setTab('cho_ra_soat_qa');
+    const load = () => qaApi.thongKe().then(v => {
+      if (active && (v.tao || v.duyet)) setQA(v);
+    }).catch(() => { if (active) setQA(undefined); });
+    load();
+    const timer = qa && window.setInterval(load, 60000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [auth, reload, !!qa, chiDuyet]);
 
   const xuLyDangXuat = useCallback(() => {
     if (jwtToken) {
@@ -98,6 +120,9 @@ export const BangDieuKhienCanBo: React.FC = () => {
     }
     localStorage.removeItem(KHOA_JWT_CAN_BO);
     setAuth(null);
+    setQA(undefined);
+    setLuu(undefined);
+    setTab('live_chat');
     setPhienDangChon(null);
     setTinNhanPhien([]);
   }, [jwtToken]);
@@ -489,7 +514,8 @@ export const BangDieuKhienCanBo: React.FC = () => {
                 { id: 'live_chat', ten: 'Live Chat', icon: MessageSquareMore, badge: soChoTiepNhan },
                 { id: 'tickets', ten: 'Quản lý Tickets', icon: Ticket },
                 { id: 'tai_lieu', ten: 'Kho Tài liệu', icon: BookOpen },
-              ].map((item) => {
+                ...(qa ? [{id: 'cho_ra_soat_qa', ten: 'Chờ rà soát QA', icon: ShieldCheck, badge: qa.cho_ra_soat}] : []),
+              ].filter(item => !chiDuyet || item.id === 'cho_ra_soat_qa').map((item) => {
                 const Icon = item.icon;
                 const active = tab === item.id;
                 return (
@@ -552,7 +578,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
       </aside>
 
       {/* NỘI DUNG CHÍNH */}
-      <main className="flex-1 flex flex-col min-w-0">
+      <main className={'flex-1 flex flex-col min-w-0' + (tab === 'cho_ra_soat_qa' ? ' lg:h-dvh' : '')}>
         {/* TOPBAR */}
         <header className="h-14 bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -569,6 +595,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
               {tab === 'live_chat' && 'Live Chat Hỗ trợ Người học & Thí sinh'}
               {tab === 'tickets' && 'Quản lý Ticket Hỗ trợ'}
               {tab === 'tai_lieu' && 'Kho Tài liệu & Văn bản Pháp quy UTT'}
+              {tab === 'cho_ra_soat_qa' && 'Chờ rà soát QA'}
             </h2>
             <span
               className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
@@ -583,6 +610,10 @@ export const BangDieuKhienCanBo: React.FC = () => {
             <button
               type="button"
               onClick={() => {
+                if (tab === 'cho_ra_soat_qa') {
+                  refreshQA();
+                  return;
+                }
                 taiDuLieuTongQuan();
                 taiDanhSachPhien();
                 taiDanhSachTicket();
@@ -590,7 +621,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#F56600] text-slate-600 hover:text-[#F56600] transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Làm mới</span>
+              <span className="whitespace-nowrap">Làm mới</span>
             </button>
             <span className="text-slate-600">
               Xin chào, <strong className="text-[#102A50]">{auth.ho_va_ten}</strong>
@@ -831,6 +862,11 @@ export const BangDieuKhienCanBo: React.FC = () => {
                               </div>
                             )}
                             <p className="whitespace-pre-line leading-relaxed">{msg.noi_dung}</p>
+                            {laCanBo && qa?.tao && <button type="button" className="mt-2 text-xs font-semibold text-orange-200 hover:underline"
+                              onClick={() => setLuu({tin: msg, hoi: tinNhanPhien.slice(0, tinNhanPhien.indexOf(msg))
+                                .filter(t => t.nguoi_gui_loai === 'NGUOI_DUNG' && t.phien_ho_tro_id === msg.phien_ho_tro_id).reverse()})}>
+                              + Lưu vào kho chờ duyệt
+                            </button>}
                             <div
                               className={`text-[10px] mt-1 ${
                                 laCanBo ? 'text-slate-300 text-right' : 'text-slate-400'
@@ -1038,7 +1074,13 @@ export const BangDieuKhienCanBo: React.FC = () => {
           </div>
         )}
 
-        {/* TAB 4: KHO TÀI LIỆU (TÁI SỬ DỤNG COMPONENT CÓ SẴN) */}
+        <React.Suspense fallback={<p className="p-4">Đang mở đề xuất…</p>}>
+        {luu && qa?.tao && <LuuDeXuat {...luu} dong={() => setLuu(undefined)}
+          xong={() => { setLuu(undefined); refreshQA(); setTab('cho_ra_soat_qa'); }} />}
+        {tab === 'cho_ra_soat_qa' && (qa ? <QuanLyChoRaSoatQA quyen={qa} refresh={refreshQA}
+          rev={reload} admin={auth.danh_sach_vai_tro.includes('QUAN_TRI_VIEN')} /> :
+          <p className="p-6 text-sm">Hàng đợi chưa khả dụng. Hãy bấm Làm mới để thử lại.</p>)}
+        </React.Suspense>
         {tab === 'tai_lieu' && (
           <div className="flex-1 overflow-y-auto">
             <QuanLyTaiLieu />

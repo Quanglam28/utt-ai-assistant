@@ -1,5 +1,29 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { qaApi } from '../../dich_vu/dich_vu_api';
+import type { XacNhanQA } from '../../kieu_du_lieu/mo_hinh';
+
+function NguonCanBo({info, phien}: {info: XacNhanQA; phien?: string}) {
+  const [state, setState] = useState<'ready'|'busy'|'done'|'failed'>('ready');
+  const date = (iso: string) => new Date(iso).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit', year:'numeric'});
+  async function report() {
+    if (!phien) return;
+    setState('busy');
+    try {
+      await qaApi.baoSai(info, phien);
+      setState('done');
+    } catch (e: any) { setState(e.response?.status === 409 ? 'done' : 'failed'); }
+  }
+  return <aside className="mt-3 rounded-lg border-l-4 border-teal-600 bg-teal-50 p-3 text-xs text-teal-950" aria-live="polite">
+    Theo phản hồi đã xác nhận của Cán bộ <b>{info.ten_nguoi_duyet}</b> ngày {date(info.thoi_diem_xuat_ban)}.
+    {info.ngay_het_han && <div>Áp dụng đến {new Date(info.ngay_het_han).toLocaleString('vi-VN')}</div>}
+    {state === 'done' ? <p className="mt-2 font-semibold">Đã ghi nhận phản hồi của bạn.</p> :
+      phien && <button type="button" className="mt-2 block underline" disabled={state === 'busy'} onClick={report}>
+        Thông tin này đã cũ / chưa đúng
+      </button>}
+    {state === 'failed' && <p>Chưa gửi được. Hãy thử lại hoặc liên hệ cán bộ.</p>}
+  </aside>;
+}
 import {
   Send,
   Loader2,
@@ -404,6 +428,9 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         ma_tin_nhan: phan_hoi.ma_tin_nhan,
         vai_tro: 'tro_ly',
         noi_dung: phan_hoi.noi_dung_cau_tra_loi,
+        loai_nguon_tra_loi: phan_hoi.loai_nguon_tra_loi,
+        thong_tin_xac_nhan_can_bo: phan_hoi.thong_tin_xac_nhan_can_bo,
+        khoa_phien: phan_hoi.thong_tin_xac_nhan_can_bo ? phan_hoi.khoa_phien : undefined,
         co_trang_thai: phan_hoi.co_trang_thai,
         danh_sach_trich_dan: phan_hoi.danh_sach_trich_dan,
         thoi_gian_xu_ly_ms: phan_hoi.thoi_gian_xu_ly_ms,
@@ -830,7 +857,12 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                 )}
 
                 {/* Nội dung câu trả lời (hỗ trợ Markdown sạch) */}
-                {la_tro_ly ? (
+                {la_tro_ly && msg.loai_nguon_tra_loi === 'CAN_BO_XAC_NHAN' && msg.thong_tin_xac_nhan_can_bo ? (
+                  <>
+                    <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>
+                    <NguonCanBo info={msg.thong_tin_xac_nhan_can_bo} phien={msg.khoa_phien} />
+                  </>
+                ) : la_tro_ly ? (
                   <div className="space-y-1.5 break-words [&_strong]:font-bold [&_em]:italic [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:leading-relaxed">
                     <ReactMarkdown>{msg.noi_dung}</ReactMarkdown>
                   </div>
@@ -858,7 +890,7 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                 )}
 
                 {/* Danh sách nguồn trích dẫn nếu có */}
-                {la_tro_ly && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
+                {la_tro_ly && msg.loai_nguon_tra_loi !== 'CAN_BO_XAC_NHAN' && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
                   <DanhSachNguonTrichDan danh_sach_trich_dan={msg.danh_sach_trich_dan} />
                 )}
 
