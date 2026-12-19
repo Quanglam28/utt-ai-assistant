@@ -3,6 +3,7 @@
 # ruff: noqa: E402
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,19 +20,27 @@ from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 from ung_dung.vong_doi_tai_lieu import (
     ai_adapter as ai,
     ai_nghiep_vu as service,
+    dieu_phoi,
+    nguon_chat,
+    tep,
     goi_y,
     kho,
 )
 from kiem_thu.test_vong_doi_tai_lieu_d8 import (
+    ASK,
+    CHUNK,
     BASE,
     OLD,
     A,
+    Q,
+    ask,
     auth,
     post,
     pdf,
     preview,
     publish,
     submit,
+    undo,
     upload,
     proposal,
 )
@@ -78,6 +87,8 @@ class Fake:
             value = self.errors.pop(0)
             if value == "timeout":
                 raise httpx.ReadTimeout("mock")
+            if value == "network":
+                raise httpx.ConnectError("mock")
             if isinstance(value, int):
                 return httpx.Response(value)
             result = value
@@ -120,6 +131,7 @@ class Fake:
 
 @pytest.fixture(autouse=True)
 def fake(monkeypatch, tmp_path):
+    monkeypatch.setattr(cfg, "BAT_D8_AI_CHAT_TAI_LIEU", False)
     stub = Fake()
     monkeypatch.setattr(
         httpx.HTTPTransport,
@@ -281,7 +293,11 @@ def test_rerank(client, fake):
     assert result["goi_y"][0]["cach_khop"] == "SO_HIEU"
     assert EMAIL not in str(fake.data)
     assert len(fake.data[0]["ung_vien"]) == 2
-    assert fake.requests[0].extensions["timeout"]["read"] <= 6
+    assert (
+        fake.requests[0].extensions["timeout"]["read"]
+        <= cfg.D8_AI_TIMEOUT_RERANK_GIAY
+        == 12
+    )
     assert KEY not in str(fake.requests[0].url)
     assert fake.requests[0].headers["x-goog-api-key"] == KEY
 
@@ -312,7 +328,10 @@ def test_preview_and_publish(client, fake):
     assert result["thong_ke"] == dict.fromkeys(service.LABELS, 1)
     assert [r["nhan_ai"] for r in result["tac_dong_qa_ai"]] == list(service.LABELS)
     assert (
-        len(fake.requests) == 1 and fake.requests[0].extensions["timeout"]["read"] <= 18
+        len(fake.requests) == 1
+        and fake.requests[0].extensions["timeout"]["read"]
+        <= cfg.D8_AI_TIMEOUT_QA_GIAY
+        == 22
     )
     assert any("Bản cũ" in r["nguon_cu"] for r in fake.data[0])
     after = preview(client, path)
@@ -447,6 +466,7 @@ def test_provider(client, monkeypatch, fake, name):
 
 
 def test_cooldown(monkeypatch, fake):
+    monkeypatch.setattr(cfg, "D8_AI_MODEL", "gemini-3.8-flash")
     monkeypatch.setattr(cfg, "D8_AI_MODEL_DU_PHONG", "gemini-3.5-flash-lite")
     fake.errors = [429, "{}"]
     provider = ai.provider()
@@ -469,3 +489,329 @@ def test_quota(monkeypatch, fake, name):
     with pytest.raises(ai.AiError) as exc:
         ai.provider().generate("test", 6)
     assert exc.value.status == 429 and len(fake.requests) == int(name != "tpm_toi_da")
+
+
+CHAT = "BAT_D8_AI_CHAT_TAI_LIEU"
+ANSWER = "Mượn phòng tự học buổi tối tại nhà A qua cổng đăng ký điện tử."
+VALID = json.dumps(dict(du_can_cu=True, cac_y=[ANSWER]))
+
+
+def chat_data(fake):
+    (request,) = fake.requests
+    prompt = json.loads(request.content)["contents"][0]["parts"][0]["text"]
+    return json.loads(prompt.splitlines()[-1])
+
+
+def test_chat_public(client, fake, monkeypatch):
+    doc = publish(client, upload(client))
+    original = ask(client)
+    assert not fake.requests and not getattr(cfg, CHAT)
+    assert original["nguon_sinh_tra_loi"] == "D8_TRICH_DOAN_GOC"
+    assert original["noi_dung_cau_tra_loi"] == A
+    monkeypatch.setattr(cfg, CHAT, True)
+    fake.errors = [VALID]
+    result = ask(client)
+    assert result["nguon_sinh_tra_loi"] == "D8_AI_CHAT"
+    assert result["noi_dung_cau_tra_loi"] == ANSWER + "\n\nNguồn: Phong hoc (NEW)."
+    assert result["sha256_d8"] == original["sha256_d8"] == doc["sha256"]
+    assert result["phien_ban_d8_id"] == doc["id"]
+    (ref,) = result["danh_sach_trich_dan"]
+    (before,) = original["danh_sach_trich_dan"]
+    assert ref == dict(before, ma_trich_dan=ref["ma_trich_dan"])
+    assert ref["doan_trich_yeu"] == A and ref["so_trang"] == 1
+    assert client.conn.execute(
+        text("""SELECT t.noi_dung, d.doan_trich_yeu, d.so_trang
+        FROM public.tin_nhan t JOIN d8.trich_dan_tin_nhan d ON d.tin_nhan_id=t.ma_tin_nhan
+        WHERE d.id=:id"""),
+        {"id": ref["ma_trich_dan"]},
+    ).one() == (result["noi_dung_cau_tra_loi"], A, 1)
+    assert chat_data(fake) == dict(
+        cau_hoi=Q,
+        doan_trich=[dict(so_hieu="NEW", tieu_de="Phong hoc", so_trang=1, noi_dung=A)],
+    )
+    assert "gemini-3.5-flash-lite:generateContent" in fake.requests[0].url.path
+    assert (
+        fake.requests[0].extensions["timeout"]["read"]
+        <= cfg.D8_AI_TIMEOUT_CHAT_GIAY
+        == 12
+    )
+
+
+def test_chat_guards(client, fake, monkeypatch):
+    publish(client, upload(client))
+    monkeypatch.setattr(cfg, CHAT, True)
+    for flag in (
+        "BAT_D8_AI",
+        "BAT_QUAN_LY_VONG_DOI_TAI_LIEU",
+        "D8_AI_CHI_GOI_FREE_TIER",
+    ):
+        with monkeypatch.context() as m:
+            m.setattr(cfg, flag, False)
+            assert ask(client)["noi_dung_cau_tra_loi"] == A
+    assert not ask(client, "Thiên thạch ngoài vũ trụ?")["nguon_sinh_tra_loi"]
+    assert not fake.requests
+
+
+def test_chat_private(client, fake, monkeypatch):
+    publish(client, upload(client, pham_vi_truy_cap="NOI_BO_CAN_BO"))
+    monkeypatch.setattr(cfg, CHAT, True)
+    assert not ask(client)["phien_ban_d8_id"]
+    result = client.post(ASK, headers=auth("boss"), json=dict(cau_hoi=Q)).json()
+    assert result["nguon_sinh_tra_loi"] == "D8_TRICH_DOAN_GOC"
+    assert result["noi_dung_cau_tra_loi"] == A and not fake.requests
+
+
+def test_chat_mask_and_mixed_sources(client, fake, monkeypatch):
+    doc = publish(client, upload(client))
+    source = kho.version(client.conn, doc["id"])
+    chunk = dict(phien_ban_id=source["id"], so_trang=1, noi_dung=A)
+    private = dict(source, pham_vi_truy_cap="NOI_BO")
+    monkeypatch.setattr(cfg, CHAT, True)
+    chat = service.tong_hop_tra_loi_chat_tu_tai_lieu
+    assert chat(Q, [(source, chunk), (private, chunk)]) is None and not fake.requests
+    pii = [EMAIL, "+84 912 345 678", "72DCTT12345", "CCCD: 012 345 678 901"]
+    fake.errors = [json.dumps(dict(du_can_cu=False, cac_y=[]))]
+    assert "chưa đủ" in chat(Q + " " + " / ".join(pii), [(source, chunk)])
+    assert chat_data(fake)["cau_hoi"] == Q + " " + " / ".join(["[ẨN]"] * 4)
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        "timeout",
+        "network",
+        429,
+        "no_key",
+        "",
+        "{bad",
+        '{"du_can_cu":true,"cac_y":[]}',
+        json.dumps(dict(du_can_cu=True, cac_y=["Phí 500.000 đồng."])),
+        json.dumps(dict(du_can_cu=True, cac_y=[ANSWER], so_trang=99)),
+    ],
+)
+def test_chat_fallback(client, fake, monkeypatch, failure):
+    publish(client, upload(client))
+    monkeypatch.setattr(cfg, CHAT, True)
+    if failure == "no_key":
+        monkeypatch.setattr(cfg, "GEMINI_API_KEY", "")
+    else:
+        fake.errors = [failure]
+    result = ask(client)
+    assert result["nguon_sinh_tra_loi"] == "D8_TRICH_DOAN_GOC"
+    assert (
+        result["noi_dung_cau_tra_loi"]
+        == result["danh_sach_trich_dan"][0]["doan_trich_yeu"]
+        == A
+    )
+    assert len(fake.requests) == int(failure != "no_key")
+
+
+def test_chat_revoked_during_request(client, fake, monkeypatch):
+    doc = publish(client, upload(client))
+    monkeypatch.setattr(cfg, CHAT, True)
+    respond = fake.respond
+
+    def revoke(request):
+        undo(client, doc)
+        return respond(request)
+
+    monkeypatch.setattr(fake, "respond", revoke)
+    fake.errors = [VALID]
+    result = ask(client)
+    assert not result["phien_ban_d8_id"] and result["noi_dung_cau_tra_loi"] != ANSWER
+    assert len(fake.requests) == 1
+
+
+def follow(client, result, q="xem nguồn"):
+    reply = ask(client, q, khoa_phien=result["khoa_phien"])
+    assert reply["nguon_sinh_tra_loi"] == "XEM_NGUON"
+    return reply["noi_dung_cau_tra_loi"]
+
+
+def document_url(client, key):
+    doc = kho.version(client.conn, key)
+    return f"{nguon_chat.ROOT}/tai-lieu/{doc['tai_lieu_id']}/phien-ban/{key}"
+
+
+def test_source_d8(client, fake, monkeypatch):
+    path = upload(client)
+    url = document_url(client, path[1:])
+    assert client.get(url).status_code == 404
+    monkeypatch.setattr(cfg, CHAT, True)
+    assert client.get(url).status_code == 404
+    doc = publish(client, path)
+    fake.errors = [VALID]
+    result = ask(client)
+    for q in (
+        "tôi muốn xem nguồn",
+        "CHO TÔI XIN NGUỒN!",
+        "xem van ban goc",
+        "link nguồn đâu",
+        "dẫn chứng",
+    ):
+        reply = follow(client, result, q)
+        assert url + "#page=1" in reply and "**Trang 1**" in reply
+    assert ask(client, "nguồn ở đâu")["noi_dung_cau_tra_loi"] == nguon_chat.NO_SOURCE
+    assert follow(client, dict(khoa_phien="phien_sai")) == nguon_chat.NO_SOURCE
+    response = client.get(url)
+    assert response.status_code == 200 and response.content.startswith(b"%PDF")
+    assert response.headers["content-disposition"].startswith("inline")
+    with monkeypatch.context() as m:
+        m.setattr(cfg, CHAT, False)
+        assert client.get(url).status_code == 404
+    undo(client, doc)
+    assert client.get(url).status_code == 404
+    assert url not in follow(client, result)
+    assert len(fake.requests) == 1
+
+
+def test_source_html(client, fake, monkeypatch):
+    doc = publish(client, upload(client, body=A + " <script>alert</script>"))
+    url = document_url(client, doc["id"])
+    monkeypatch.setattr(cfg, CHAT, True)
+    fake.errors = [VALID]
+    result = ask(client)
+    tep.verify(kho.version(client.conn, doc["id"])).unlink()
+    assert "#page-1" in follow(client, result)
+    response = client.get(url)
+    assert response.status_code == 200 and 'id="page-1"' in response.text
+    assert "&lt;script&gt;" in response.text and "<script>" not in response.text
+    assert "default-src 'none'" in response.headers["content-security-policy"]
+
+
+def test_source_internal(client, fake, monkeypatch):
+    doc = publish(client, upload(client, pham_vi_truy_cap="NOI_BO_CAN_BO"))
+    monkeypatch.setattr(cfg, CHAT, True)
+    assert client.get(document_url(client, doc["id"])).status_code == 404
+    result = client.post(ASK, headers=auth("boss"), json=dict(cau_hoi=Q)).json()
+    body = client.post(
+        ASK,
+        headers=auth("boss"),
+        json=dict(cau_hoi="xin link nguồn", khoa_phien=result["khoa_phien"]),
+    ).json()["noi_dung_cau_tra_loi"]
+    assert "Phong hoc" in body and "nội bộ" in body and "](" not in body
+    assert "Phong hoc" not in follow(client, result)
+    assert not fake.requests
+
+
+def mock_d6(monkeypatch):
+    def answer(req, db, nguoi_dung_xac_thuc):
+        from ung_dung.mo_hinh.csdl import PhienHoiThoai, TinNhan, TrichDanTinNhan
+        from ung_dung.luoc_do.khuon_mau import PhanHoiCauTraLoi, ThongTinTrichDan
+        from datetime import datetime, timezone
+
+        session = PhienHoiThoai(khoa_phien="phien_thu_d6")
+        msg = TinNhan(
+            phien_hoi_thoai=session,
+            vai_tro="tro_ly",
+            noi_dung="Bản cũ",
+            co_trang_thai="DA_TRA_LOI",
+        )
+        ref = TrichDanTinNhan(
+            tin_nhan=msg,
+            doan_id=CHUNK,
+            doan_trich_yeu="Bản cũ",
+            diem_tin_cay=1,
+            so_trang=1,
+        )
+        db.add(ref)
+        db.commit()
+        return PhanHoiCauTraLoi(
+            ma_tin_nhan=msg.ma_tin_nhan,
+            khoa_phien=session.khoa_phien,
+            noi_dung_cau_hoi=req.cau_hoi,
+            noi_dung_cau_tra_loi=msg.noi_dung,
+            co_trang_thai="DA_TRA_LOI",
+            danh_sach_trich_dan=[
+                ThongTinTrichDan(
+                    ma_trich_dan=ref.ma_trich_dan,
+                    ma_doan=CHUNK,
+                    ten_tai_lieu="Old",
+                    so_hieu_tai_lieu="OLD",
+                    so_trang=1,
+                    doan_trich_yeu="Bản cũ",
+                    diem_tin_cay=1,
+                    thu_tu_uu_tien=1,
+                )
+            ],
+            thoi_gian_xu_ly_ms=1,
+            thoi_gian_tao=datetime.now(timezone.utc),
+        )
+
+    monkeypatch.setattr(dieu_phoi, "xu_ly_cau_hoi_sinh_vien", answer)
+
+
+@pytest.mark.parametrize("reason", ["khoa", "insufficient", "timeout", "invented"])
+def test_legacy_sources(client, fake, monkeypatch, reason):
+    publish(client, upload(client, tieu_de="Phong hoc K76"))
+    mock_d6(monkeypatch)
+    monkeypatch.setattr(cfg, CHAT, True)
+    fake.errors = [json.dumps(dict(du_can_cu=True, cac_y=["Bản cũ"]))]
+    if reason == "insufficient":
+        fake.errors.insert(0, json.dumps(dict(du_can_cu=False, cac_y=[])))
+    elif reason == "timeout":
+        fake.errors = ["timeout"]
+    elif reason == "invented":
+        fake.errors = [json.dumps(dict(du_can_cu=True, cac_y=["Phí 500 đồng."]))]
+    result = ask(client, Q if reason == "insufficient" else Q + " K74")
+    if reason in ("timeout", "invented"):
+        assert result["noi_dung_cau_tra_loi"] == "Bản cũ"
+    else:
+        assert result["nguon_sinh_tra_loi"] == "D6_AI_CHAT"
+        assert "Nguồn: Old (OLD)." in result["noi_dung_cau_tra_loi"]
+    link = follow(client, result)
+    url = f"{nguon_chat.ROOT}/can-cu/d6/{OLD}"
+    assert url in link and "Bản cũ" in client.get(url).text
+    assert len(fake.requests) == 1 + int(reason == "insufficient")
+
+
+def test_chat_d7(client, monkeypatch, fake):
+    key = proposal(client)
+    monkeypatch.setattr(cfg, CHAT, True)
+    url = f"{nguon_chat.ROOT}/can-cu/d7/{key}"
+    assert client.get(url).status_code == 404
+    client.conn.execute(
+        text("""DELETE FROM de_xuat_hoi_dap_nguon WHERE de_xuat_id=:k"""), dict(k=key)
+    )
+    client.conn.execute(
+        text("""UPDATE de_xuat_hoi_dap SET trang_thai='DA_XUAT_BAN',
+     nguoi_duyet_id=(SELECT ma_nguoi_dung FROM nguoi_dung WHERE ten_dang_nhap='boss'),
+     thoi_diem_xuat_ban=now(),ngay_het_han=now()+interval '1 day',loai_kien_thuc='HUONG_DAN_NGHIEP_VU'
+     WHERE ma_de_xuat=:k"""),
+        dict(k=key),
+    )
+    fake.errors = [json.dumps(dict(du_can_cu=True, cac_y=["Phòng C"]))]
+    result = ask(client)
+    assert result["nguon_sinh_tra_loi"] == "D7_AI_CHAT", result
+    assert "Nguồn:" in result["noi_dung_cau_tra_loi"]
+    assert url in follow(client, result)
+    assert "Phong C" in client.get(url).text and len(fake.requests) == 1
+    client.conn.execute(
+        text("UPDATE de_xuat_hoi_dap SET trang_thai='DA_THU_HOI' WHERE ma_de_xuat=:k"),
+        dict(k=key),
+    )
+    assert client.get(url).status_code == 404 and url not in follow(client, result)
+
+
+def test_markdown_and_links():
+    body = service.chat_markdown(
+        [
+            "Học phí là 2.450.000 đồng.",
+            "Hạn đăng ký ngày 25/12/2026.",
+            "Lưu ý chỉ áp dụng K76.",
+        ],
+        "Thông báo",
+    )
+    assert "**2.450.000 đồng**" in body and "- **Hạn đăng ký:** **25/12/2026**" in body
+    assert "*Lưu ý chỉ áp dụng K76.*" in body and body.endswith("Nguồn: Thông báo.")
+    assert not nguon_chat.asks_source("Nguồn học bổng có những loại nào?")
+    for url in (
+        "javascript:alert(1)",
+        "data:text/html,x",
+        "//example.com",
+        "/admin",
+        "https://user@utt.edu.vn",
+    ):
+        assert not nguon_chat.web_url(url)
+    assert nguon_chat.web_url("https://utt.edu.vn/x") == "https://utt.edu.vn/x"
+    assert not re.search(r"(?<!\\)\]\(", nguon_chat.plain("x](javascript:test)"))

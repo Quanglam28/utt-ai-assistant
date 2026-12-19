@@ -1,5 +1,6 @@
 """Bọc tuyến câu hỏi. Commit nội bộ của D6/D7 chỉ kết thúc savepoint."""
 
+import re
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -16,13 +17,15 @@ from ung_dung.tien_ich.bao_mat import (
     xac_dinh_quyen_truy_cap_tai_lieu,
 )
 
-from . import chi_muc, kho, tep
+from . import ai_nghiep_vu, chi_muc, kho, nguon_chat, tep
 
 
-def respond(db, req, hit=None):
+def respond(db, req, hit=None, summary=None, *, source_reply=None):
     target = req.doi_tuong or "KHAC"
     session = (
-        db.query(PhienHoiThoai).filter_by(khoa_phien=req.khoa_phien).first() if req.khoa_phien else None
+        db.query(PhienHoiThoai).filter_by(khoa_phien=req.khoa_phien).first()
+        if req.khoa_phien
+        else None
     )
     if not session:
         session = PhienHoiThoai(khoa_phien="phien_" + uuid4().hex, doi_tuong=target)
@@ -34,13 +37,25 @@ def respond(db, req, hit=None):
     db.add(TinNhan(**common, vai_tro="nguoi_dung", noi_dung=req.cau_hoi))
     db.flush()
     refs, extra = [], {}
-    if hit:
+    if source_reply:
+        body, status = source_reply, "DA_TRA_LOI"
+        extra["nguon_sinh_tra_loi"] = "XEM_NGUON"
+    elif hit:
         coverage, _, doc, chunk = hit
-        body, status = chunk["noi_dung"], "DA_TRA_LOI"
+        body, status = summary or chunk["noi_dung"], "DA_TRA_LOI"
+        if summary == ai_nghiep_vu.INSUFFICIENT:
+            status = "THIEU_CAN_CU"
     else:
         status = "THIEU_CAN_CU"
         body = "Chưa đủ căn cứ áp dụng. Bạn vui lòng nêu rõ khóa, hệ đào tạo và điều khoản cần hỏi."
-    msg = TinNhan(**common, vai_tro="tro_ly", noi_dung=body, co_trang_thai=status)
+    msg = TinNhan(
+        **common,
+        vai_tro="tro_ly",
+        noi_dung=body,
+        co_trang_thai=status,
+        y_dinh_truy_van="XEM_NGUON" if source_reply else None,
+        thoi_gian_tao=datetime.now(timezone.utc),
+    )
     db.add(msg)
     db.flush()
     if hit:
@@ -52,7 +67,7 @@ def respond(db, req, hit=None):
             msg=msg.ma_tin_nhan,
             chunk=chunk["id"],
             doc=doc["id"],
-            body=body,
+            body=chunk["noi_dung"],
             page=chunk["so_trang"],
         ).one()["id"]
         refs.append(
@@ -63,7 +78,7 @@ def respond(db, req, hit=None):
                 so_hieu_tai_lieu=doc["so_hieu"],
                 nhan_phien_ban=str(doc["nhan_phien_ban"]),
                 so_trang=chunk["so_trang"],
-                doan_trich_yeu=body,
+                doan_trich_yeu=chunk["noi_dung"],
                 diem_tin_cay=coverage,
                 thu_tu_uu_tien=1,
                 da_xac_minh_tep_goc=True,
@@ -71,7 +86,12 @@ def respond(db, req, hit=None):
             )
         )
         extra.update(
-            phien_ban_d8_id=doc["id"], sha256_d8=doc["sha256"], loai_nguon_tra_loi="QUY_CHE_PDF"
+            phien_ban_d8_id=doc["id"],
+            sha256_d8=doc["sha256"],
+            loai_nguon_tra_loi="QUY_CHE_PDF",
+            nguon_sinh_tra_loi="D8_AI_CHAT"
+            if summary and status == "DA_TRA_LOI"
+            else "D8_TRICH_DOAN_GOC",
         )
     out = PhanHoiD8(
         ma_tin_nhan=msg.ma_tin_nhan,
@@ -81,6 +101,7 @@ def respond(db, req, hit=None):
         noi_dung_cau_tra_loi=body,
         co_trang_thai=status,
         danh_sach_trich_dan=refs,
+        chat_nguon_gon=ai_nghiep_vu.chat_enabled(),
         thoi_gian_xu_ly_ms=0,
         thoi_gian_tao=datetime.now(timezone.utc),
         **extra,
@@ -119,6 +140,63 @@ def exclusions(db, rules, ctx):
     return docs, chunks, qa, proposals
 
 
+def wrong_scope(ctx, doc, chunk):
+    # Một số PDF cũ chỉ ghi khóa trong tiêu đề hoặc thân bài, thiếu phạm vi có cấu trúc.
+    if doc["khoa_tu"] or doc["khoa_den"]:
+        return False
+    cohorts = {
+        int(n)
+        for n in re.findall(
+            r"\b(?:k|khóa|khoá|khoa)\s*(\d{2})\b", doc["tieu_de"] + " " + chunk["noi_dung"], re.I
+        )
+    }
+    return bool(cohorts and ctx.year and ctx.year not in cohorts)
+
+
+def legacy_answer(db, req, out, allowed):
+    """Ràng buộc QA không có trích dẫn PDF với đúng tin nhắn đã lưu."""
+    result = PhanHoiD8(**out.model_dump(), chat_nguon_gon=True)
+    if out.co_trang_thai != "DA_TRA_LOI":
+        return result
+    info = result.thong_tin_xac_nhan_can_bo
+    tag = None
+    if info:
+        tag = f"d7:{info.ma_de_xuat}"
+    else:
+        # QA khớp nguyên đáp án và câu hỏi hoặc liên kết đúng đoạn đã trả.
+        matches = kho.rows(
+            db,
+            """SELECT q.ma_qa FROM public.kho_hoi_dap q
+          WHERE q.cau_tra_loi=:answer AND (lower(q.cau_hoi)=lower(:question) OR EXISTS (
+            SELECT 1 FROM public.hoi_dap_nguon h JOIN public.trich_dan_tin_nhan r ON r.doan_id=h.doan_id
+            WHERE h.qa_id=q.ma_qa AND r.tin_nhan_id=:m))
+          ORDER BY (lower(q.cau_hoi)=lower(:question)) DESC,q.ma_qa LIMIT 2""",
+            answer=out.noi_dung_cau_tra_loi,
+            question=req.cau_hoi,
+            m=out.ma_tin_nhan,
+        ).all()
+        if len(matches) == 1:
+            tag = f"qa:{matches[0]['ma_qa']}"
+    refs = nguon_chat.legacy_refs(db, out.ma_tin_nhan, tag, allowed)
+    if not refs:
+        return result
+    summary = ai_nghiep_vu.edit_legacy(req.cau_hoi, refs)
+    if summary and summary != ai_nghiep_vu.INSUFFICIENT:
+        result.noi_dung_cau_tra_loi = summary
+        result.nguon_sinh_tra_loi = "D7_AI_CHAT" if info else "D6_AI_CHAT"
+    if tag or result.nguon_sinh_tra_loi:
+        kho.rows(
+            db,
+            """UPDATE public.tin_nhan SET noi_dung=:body,
+                  y_dinh_truy_van=coalesce(:tag,y_dinh_truy_van)
+                  WHERE ma_tin_nhan=:m AND vai_tro='tro_ly'""",
+            body=result.noi_dung_cau_tra_loi,
+            tag=tag,
+            m=out.ma_tin_nhan,
+        )
+    return result
+
+
 def question(
     yeu_cau: CauHoiD8,
     db: Session = Depends(lay_phien_csdl),
@@ -126,16 +204,37 @@ def question(
 ):
     kho.lock(db, shared=True)
     ctx = chi_muc.Context(yeu_cau)
+    summary = None
+    chat = ai_nghiep_vu.chat_enabled()
+    allowed = xac_dinh_quyen_truy_cap_tai_lieu(user)["pham_vi_cho_phep"]
+    if chat and nguon_chat.asks_source(yeu_cau.cau_hoi):
+        return respond(db, yeu_cau, source_reply=nguon_chat.latest(db, yeu_cau.khoa_phien, allowed))
     try:
         index = chi_muc.current(db)
-        allowed = xac_dinh_quyen_truy_cap_tai_lieu(user)["pham_vi_cho_phep"]
         hit, ambiguous = index.find(yeu_cau.cau_hoi, ctx, allowed)
+        if chat and hit and wrong_scope(ctx, *hit[2:]):
+            hit = None
         if hit:
             tep.verify(hit[2])
+            if chat:
+                # D8 chỉ trích dẫn một kết quả thắng rõ ràng. Không gửi các ứng viên phụ.
+                doc, chunk = hit[2:]
+                db.commit()  # Nhả khóa đọc trước khi đợi HTTP.
+                summary = ai_nghiep_vu.tong_hop_tra_loi_chat_tu_tai_lieu(
+                    yeu_cau.cau_hoi, [(doc, chunk)]
+                )
+                kho.lock(db, shared=True)
+                index = chi_muc.current(db)
+                hit, ambiguous = index.find(yeu_cau.cau_hoi, ctx, allowed)
+                if hit:
+                    tep.verify(hit[2])
+                    if hit[2:] != (doc, chunk):
+                        summary = None
     except (HTTPException, OSError):
         return respond(db, yeu_cau)
-    if hit or ambiguous:
-        return respond(db, yeu_cau, hit)
+    fallback = hit if summary == ai_nghiep_vu.INSUFFICIENT else None
+    if (hit and not fallback) or ambiguous:
+        return respond(db, yeu_cau, hit, summary)
 
     docs, chunks, qa, proposals = exclusions(db, index.docs.values(), ctx)
     with db.begin_nested() as tentative:
@@ -173,9 +272,13 @@ def question(
                 out = answer(inner, yeu_cau, out)
                 info = getattr(out, "thong_tin_xac_nhan_can_bo", None)
                 denied = bool(info and info.ma_de_xuat in proposals)
+        if fallback and out.co_trang_thai != "DA_TRA_LOI":
+            denied = True
         if denied:
             tentative.rollback()
     if denied:
-        return respond(db, yeu_cau)
+        return respond(db, yeu_cau, fallback, summary)
+    if chat:
+        out = legacy_answer(db, yeu_cau, out, allowed)
     db.commit()
     return out

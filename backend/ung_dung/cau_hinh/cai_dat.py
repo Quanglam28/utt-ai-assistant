@@ -90,6 +90,9 @@ class CauHinhHeThong(BaseSettings):
     BAT_QUAN_LY_VONG_DOI_TAI_LIEU: bool = False
     BAT_OCR_PDF_SCAN: bool = False
     BAT_D8_AI: bool = False
+    BAT_D8_AI_CHAT_TAI_LIEU: bool = False
+    BAT_XET_TUYEN_THU: bool = False
+    THU_MUC_MINH_CHUNG_TUYEN_SINH: str = ""
     D8_AI_NHA_CUNG_CAP: str = "gemini"
     D8_AI_CHI_GOI_FREE_TIER: bool = True
     D8_AI_MODEL: str = ""
@@ -97,8 +100,9 @@ class CauHinhHeThong(BaseSettings):
     D8_AI_BASE_URL: str = ""
     GROQ_API_KEY: str = Field("", repr=False)
     OPENROUTER_API_KEY: str = Field("", repr=False)
-    D8_AI_TIMEOUT_RERANK_GIAY: float = Field(6.0, gt=0, le=60)
-    D8_AI_TIMEOUT_QA_GIAY: float = Field(18.0, gt=0, le=120)
+    D8_AI_TIMEOUT_RERANK_GIAY: float = Field(12.0, gt=0, le=60)
+    D8_AI_TIMEOUT_QA_GIAY: float = Field(22.0, gt=0, le=120)
+    D8_AI_TIMEOUT_CHAT_GIAY: float = Field(12.0, gt=0, le=60)
     D8_AI_MAX_UNG_VIEN: int = Field(8, ge=1, le=8)
     D8_AI_MAX_QA: int = Field(15, ge=1, le=15)
     OCR_DPI: int = Field(270, ge=150, le=300)

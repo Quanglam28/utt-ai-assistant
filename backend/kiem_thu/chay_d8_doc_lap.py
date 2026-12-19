@@ -89,6 +89,7 @@ def main():
                 BAT_QUAN_LY_VONG_DOI_TAI_LIEU="True",
                 BAT_OCR_PDF_SCAN=str(ocr),
                 BAT_D8_AI=str(ai),
+                BAT_D8_AI_CHAT_TAI_LIEU=str(ai),
                 GEMINI_API_KEY="",
                 OPENAI_API_KEY="",
                 OPENROUTER_API_KEY="",

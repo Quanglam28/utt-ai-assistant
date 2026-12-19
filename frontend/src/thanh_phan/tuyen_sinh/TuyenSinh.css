@@ -1,0 +1,123 @@
+.ts, .ts-strip { color:#152e50; font-size:13px; line-height:1.5; text-align:left; overflow-wrap:anywhere }
+.ts { --accent:#d84d04; --line:#e1e7ef; --cream:#fff6ec; }
+.ts :is(button,select), .ts-upload label { cursor:pointer }
+.ts button:disabled { opacity:.52; cursor:default }
+.ts :focus-visible, .ts-upload:focus-within { outline:2px solid #fc8d42; outline-offset:2px }
+.ts h2 { font-size:21px; font-weight:800; letter-spacing:-.5px }
+.ts h3 { font-weight:700; font-size:15px }
+.ts p, .ts small { color:#54657b }
+.ts small { display:block; font-size:11.5px; line-height:1.45 }
+.ts :is(.ts-primary,.ts-outline,.ts-link,.ts-back,.ts-thumb), .ts-strip { display:flex; align-items:center; justify-content:center; gap:7px; font-weight:700 }
+.ts .ts-primary,.ts .ts-outline { min-height:40px; border-radius:11px; padding:9px 14px }
+.ts .ts-primary { background:linear-gradient(110deg,#f26409,#de4c02); color:white }
+.ts .ts-primary:hover:not(:disabled) { background:#d34800 }
+.ts .ts-outline,.ts .ts-link { color:#bd4503 }
+.ts .ts-outline { border:1px solid #ffc591 }
+.ts .ts-outline:hover, .ts-strip:hover { background:#ffedd8 }
+.ts-strip { flex:none; background:white; width:100%; border-bottom:1px solid #faddc4; padding:8px; font-size:12px; color:#bf4805 }
+.ts-row,.ts-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+.ts-welcome,.ts-host,.ts-wizard { flex:1; min-height:0; display:flex; flex-direction:column; background:white }
+.ts-welcome { text-align:center; overflow:auto; background:linear-gradient(#fff6eb,#fff 54%); padding:24px }
+.ts-welcome>div { margin:auto; width:min(100%,420px) }
+.ts-welcome h2 { margin:12px 0 5px }
+.ts-welcome p { font-size:14px }
+.ts-welcome .ts-primary { margin:23px 0 26px; width:100%; min-height:46px; font-size:14px }
+.ts-welcome article { position:relative; overflow:hidden; background:linear-gradient(110deg,#fff9f1,#ffefda); border:1px solid #ffcc99; border-radius:19px; padding:18px; text-align:left }
+.ts-welcome article span { background:#e85708; color:white; font-size:10px; font-weight:800; padding:3px 8px; border-radius:8px }
+.ts-welcome article>svg { position:absolute; right:-8px; bottom:-21px; color:#f68a36; opacity:.26; transform:rotate(-13deg) }
+.ts-welcome article p { font-size:13px; margin:8px 0 16px; max-width:87% }
+.ts-step,.ts-actions { padding:12px 16px; flex:none }
+.ts-step { font-size:12px }
+.ts-step ol { margin-top:11px; display:flex; gap:6px }
+.ts-step li { height:4px; flex:1; border-radius:6px; background:#edf0f5 }
+.ts-step .done { background:#f56600 }
+.ts-back { color:#607083 }
+.ts-scroll { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:5px 16px 16px }
+.ts-stack { display:flex; flex-direction:column; gap:12px; min-width:0 }
+.ts-scroll>.ts-stack,.ts-step,.ts-actions { width:100%; max-width:640px; margin:0 auto }
+.ts-actions { border-top:1px solid var(--line); font-weight:600; flex-wrap:nowrap; font-size:12px }
+.ts-actions .ts-primary { flex:1 }
+.ts-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+.ts-methods button { border:1px solid var(--line); border-radius:13px; padding:11px; text-align:left; position:relative; min-height:98px; display:flex; flex-direction:column; gap:4px }
+.ts-methods b { line-height:1.3 }
+.ts-methods svg { color:var(--accent); margin-bottom:3px }
+.ts-methods svg+svg { position:absolute; top:11px; right:10px }
+.ts-methods button:hover,.ts-methods [aria-pressed=true],.ts-stats [aria-pressed=true] { border-color:#ff791b; background:#fff7ef }
+.ts-methods [aria-pressed=true] { box-shadow:inset 0 0 0 1px #ff791b }
+.ts label { display:block; min-width:0; font-size:12px; font-weight:650 }
+.ts :is(input:not([type=checkbox],[type=file]),select,textarea) { width:100%; min-width:0; padding:8px 10px; color:#1e3550; background:white; border:1px solid #d7dee8; border-radius:9px; font-size:13px; font-weight:400; text-overflow:ellipsis }
+.ts label :is(input,select) { margin-top:4px }
+.ts .ts-consent { display:flex; align-items:flex-start; gap:8px }
+.ts-consent input { flex:none; accent-color:#ee6100 }
+.ts-fields { display:flex; gap:8px; align-items:end }
+.ts-fields label { flex:1 }
+.ts-upload { border:1px dashed #eeb380; padding:10px; text-align:center; background:#fffaf4; border-radius:12px }
+.ts-upload .ts-link { font-size:13px }
+.ts-upload button { display:flex; color:#a34423; align-items:center }
+.ts-upload small { margin-top:4px }
+.ts-review>div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--line) }
+.ts-review span { flex:none; color:#637289 }
+.ts-review b { text-align:right }
+.ts-total { display:grid; grid-template-columns:1fr 1fr 1.2fr; background:var(--cream); border-radius:12px; padding:13px 3px; text-align:center; font-size:12px }
+.ts-total span+span { border-left:1px solid #ffdfbe }
+.ts-total strong { display:block; font-size:18px; font-variant-numeric:tabular-nums }
+.ts-total span:last-child strong { color:#bc4204 }
+.ts-total small { display:inline }
+.ts-note,.ts-error,.ts-saved { padding:11px 13px; border-radius:10px; font-size:12.5px }
+.ts p.ts-note { background:#f2f6fb; color:#445972 }
+.ts-error { color:#ad2734; background:#fff1f1 }
+.ts-saved { color:#046357; background:#e8faf4; font-weight:600; user-select:text }
+.ts-saved svg { display:inline; vertical-align:middle }
+.ts-saved button { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:5px; user-select:text }
+.ts-saved strong { font-size:17px }
+.ts-pill { display:inline-block; border-radius:20px; background:#eff4fc; color:#26559d; padding:3px 9px; font-size:11.5px; font-weight:650 }
+.ts .KHA_NANG_CAO,.ts .DU_DIEU_KIEN_SO_BO { background:#def7ed; color:#0a7551 }
+.ts .CAN_NHAC,.ts .DANG_RA_SOAT { background:#fff3db; color:#965009 }
+.ts .CAN_BO_SUNG { background:#ffeded; color:#af3139 }
+.ts .DA_TU_VAN { background:#f1edff; color:#6244ac }
+.ts-matches li { padding:10px 0; border-bottom:1px solid var(--line) }
+.ts-matches b { display:block; margin:4px 0 }
+.ts-staff { padding:22px; display:flex; flex-direction:column; gap:16px; min-width:0 }
+.ts-stats,.ts-filter,.ts-columns { display:grid; gap:12px; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.ts-stats button,.ts-columns section { background:white; border:1px solid var(--line); border-radius:14px; padding:15px; min-width:0; text-align:left }
+.ts-stats button { font-size:12px; font-weight:600; display:flex; flex-direction:column; justify-content:space-between; gap:4px }
+.ts-stats strong { font-size:22px }
+.ts-filter { grid-template-columns:2fr 1fr 1fr }
+.ts-filter label { position:relative }
+.ts-filter svg { position:absolute; top:12px; left:12px; color:#708198 }
+.ts .ts-filter input[type=search] { padding-left:36px; margin:0 }
+.ts-columns { grid-template-columns:minmax(310px, .85fr) minmax(0,1.5fr); align-items:start; gap:16px }
+.ts-list>button { margin:12px 0; border-radius:10px; padding:13px; border:1px solid var(--line); width:100%; text-align:left; line-height:1.8 }
+.ts-list>button>span:not(.ts-row) { display:block; color:#52647a }
+.ts-list>button .ts-row { margin-bottom:6px }
+.ts-list>button[aria-pressed=true] { border-color:#ff8739; background:#fff9f2 }
+.ts-list>.ts-row button { padding:6px }
+.ts-staff .ts-detail { padding:20px }
+.ts-grades,.ts-history li { display:flex; gap:6px 16px; flex-wrap:wrap }
+.ts-grades b { margin-left:4px }
+.ts-detail fieldset { padding:15px 0; border-block:1px solid var(--line) }
+.ts-detail fieldset select { width:auto; max-width:100% }
+.ts-detail .ts-row[role=status],.ts-detail [role=status] { color:#117665 }
+.ts-history li { padding:4px 0 10px 14px; border-left:2px solid #ffb471; align-items:center }
+.ts-history p { width:100%; white-space:pre-wrap }
+.ts .ts-thumb { justify-content:start; color:#b34408; font-size:12px }
+.ts-thumb img { width:108px; height:60px; object-fit:contain; border:1px solid var(--line); border-radius:8px }
+.ts-modal { margin:auto; border-radius:12px; padding:12px; max-width:94vw }
+.ts-modal::backdrop { background:#102a50a8 }
+.ts-modal button { float:right; padding:5px }
+.ts-modal img { max-width:88vw; max-height:80dvh; object-fit:contain; clear:both }
+@media(max-width:1150px){.ts-stats { grid-template-columns:repeat(3,minmax(0,1fr)) }}
+@media(max-width:1023px){
+  .ts-columns { grid-template-columns:minmax(0,1fr) }
+  .ts-staff { padding:12px; gap:12px }
+  .ts-filter { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ts-filter label { grid-column:1/-1 }
+  .ts-stats,.ts-filter { gap:7px }
+  .ts-stats button { padding:9px; line-height:1.3 }
+  .ts-staff .ts-detail { padding:13px }
+}
+@media(max-width:370px){
+  .ts-methods { grid-template-columns:minmax(0,1fr) }
+  .ts-actions { padding:9px }
+  .ts-welcome { padding:15px }
+}

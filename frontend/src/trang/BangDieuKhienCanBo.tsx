@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
+  GraduationCap,
   LayoutDashboard,
   MessageSquareMore,
   Ticket,
@@ -39,7 +40,11 @@ const QuanLyChoRaSoatQA = React.lazy(() => import('../thanh_phan/quan_tri/QuanLy
 const LuuDeXuat = React.lazy(() => import('../thanh_phan/quan_tri/SoanDeXuat')
   .then(m => ({default: m.LuuDeXuat})));
 
-type TabQuanTri = 'tong_quan' | 'live_chat' | 'tickets' | 'tai_lieu' | 'cho_ra_soat_qa';
+import { useTuyenSinh } from '../dich_vu/tuyen_sinh';
+const QuanLyHoSoTuyenSinh = React.lazy(() => import('../thanh_phan/QuanLyHoSoTuyenSinh')
+  .then(m => ({ default: m.QuanLyHoSoTuyenSinh })));
+
+type TabQuanTri = 'ho_so' | 'tong_quan' | 'live_chat' | 'tickets' | 'tai_lieu' | 'cho_ra_soat_qa';
 
 const NHAN_TRANG_THAI_PHIEN: Record<string, { nhan: string; mau: string }> = {
   CHO_TIEP_NHAN: { nhan: 'Chờ tiếp nhận', mau: 'bg-amber-100 text-amber-800 border-amber-200' },
@@ -98,6 +103,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
   const chiDuyet = auth?.danh_sach_vai_tro?.includes('KIEM_DUYET_QA') &&
     !auth.danh_sach_vai_tro.some(role => ['QUAN_TRI_VIEN','CAN_BO','CAN_BO_DAO_TAO'].includes(role));
   const jwtToken = chiDuyet ? '' : auth?.ma_truy_cap || '';
+  const ts = useTuyenSinh(!!jwtToken);
   const [qa, setQA] = useState<ThongKeQA>();
   const [luu, setLuu] = useState<{tin: TinNhanLiveChatDto; hoi: TinNhanLiveChatDto[]}>();
   const [reload, setReload] = useState(0);
@@ -513,6 +519,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
                 { id: 'tong_quan', ten: 'Tổng quan', icon: LayoutDashboard },
                 { id: 'live_chat', ten: 'Live Chat', icon: MessageSquareMore, badge: soChoTiepNhan },
                 { id: 'tickets', ten: 'Quản lý Tickets', icon: Ticket },
+                ...(ts ? [{ id: 'ho_so', ten: 'Hồ sơ tuyển sinh', icon: GraduationCap }] : []),
                 { id: 'tai_lieu', ten: 'Kho Tài liệu', icon: BookOpen },
                 ...(qa ? [{id: 'cho_ra_soat_qa', ten: 'Chờ rà soát QA', icon: ShieldCheck, badge: qa.cho_ra_soat}] : []),
               ].filter(item => !chiDuyet || item.id === 'cho_ra_soat_qa').map((item) => {
@@ -594,6 +601,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
               {tab === 'tong_quan' && 'Tổng quan Hỗ trợ Trực tuyến UTT'}
               {tab === 'live_chat' && 'Live Chat Hỗ trợ Người học & Thí sinh'}
               {tab === 'tickets' && 'Quản lý Ticket Hỗ trợ'}
+              {tab === 'ho_so' && 'Hồ sơ tuyển sinh'}
               {tab === 'tai_lieu' && 'Kho Tài liệu & Văn bản Pháp quy UTT'}
               {tab === 'cho_ra_soat_qa' && 'Chờ rà soát QA'}
             </h2>
@@ -610,7 +618,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                if (tab === 'tai_lieu') {
+                if (tab === 'tai_lieu' || tab === 'ho_so') {
                   setReload(n => n + 1);
                   return;
                 }
@@ -647,6 +655,9 @@ export const BangDieuKhienCanBo: React.FC = () => {
         )}
 
         {/* TAB 1: TỔNG QUAN */}
+        {tab === 'ho_so' && ts && <React.Suspense fallback={<p className="p-5">Đang tải hồ sơ…</p>}>
+          <QuanLyHoSoTuyenSinh config={ts} token={jwtToken} rev={reload}/>
+        </React.Suspense>}
         {tab === 'tong_quan' && (
           <div className="p-6 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

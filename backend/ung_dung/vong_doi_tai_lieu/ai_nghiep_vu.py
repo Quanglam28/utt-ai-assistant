@@ -1,4 +1,4 @@
-"""Hai tác vụ tư vấn. Dữ liệu AI không tham gia quyết định phát hành hoặc mở khóa QA."""
+"""Tư vấn D8. Dữ liệu AI không tham gia quyết định phát hành hoặc mở khóa QA."""
 
 import json
 import re
@@ -7,8 +7,9 @@ from typing import Literal, get_args
 from pydantic import BaseModel, ConfigDict, Field
 from rank_bm25 import BM25Plus
 from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
+from ung_dung.tim_kiem.bo_tim_kiem import bo_dau_tieng_viet
 
-from . import ai_adapter, kho
+from . import ai_adapter, kho, nguon_chat
 from .ai_adapter import AiError
 from .goi_y import keywords
 from .kho import require, rows
@@ -17,7 +18,8 @@ Label = Literal["MAU_THUAN_TRUC_TIEP", "CAN_BO_SUNG_PHAM_VI", "KHONG_DOI_RO_RANG
 LABELS = get_args(Label)
 BLOCK = "Chặn gửi tài liệu nội bộ ra API AI bên ngoài"
 PII = re.compile(
-    r"[\w.+-]+@[\w.-]+\.\w+|(?:mssv|mã số sinh viên|mã sinh viên|mã sv|cccd|cmnd)\s*[:#-]?\s*[\w.-]+"
+    r"[\w.+-]+@[\w.-]+\.\w+|(?:mssv|mã số sinh viên|mã sinh viên|mã sv|cccd|cmnd)\s*[:#-]?\s*"
+    r"(?:là\s+)?(?:\d(?:[ .-]?\d){7,}(?!\w)|[\w.-]+)"
     r"|(?<!\w)(?:\+?84[ .-]?)?\d(?:[ .()-]?\d){7,}(?!\w)|\b\d{2}[a-z]{2,6}\d{3,}\b",
     re.I,
 )
@@ -56,6 +58,165 @@ def request_json(provider: ai_adapter.D8AiProvider, task, data, schema, timeout)
         return schema.model_validate_json(provider.generate(prompt, timeout))
     except (ValueError, TypeError):
         raise AiError("JSON của AI không hợp lệ.") from None
+
+
+class ChatAnswer(Strict):
+    du_can_cu: bool
+    cac_y: list[str] = Field(max_length=4)
+
+
+def chat_enabled():
+    cfg = lay_cau_hinh()
+    return (
+        cfg.BAT_QUAN_LY_VONG_DOI_TAI_LIEU
+        and cfg.BAT_D8_AI
+        and cfg.BAT_D8_AI_CHAT_TAI_LIEU
+        and cfg.D8_AI_CHI_GOI_FREE_TIER
+    )
+
+
+def chat_sentences(text):
+    # PDF có thể ngắt dòng giữa câu hoặc đặt tiêu đề ngay trước câu đầu.
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        lines = []
+        for line in sentence.splitlines():
+            if lines and line.lstrip()[:1].isupper():
+                yield " ".join(lines)
+                lines = []
+            lines.extend(line.casefold().split())
+        if lines:
+            yield " ".join(lines)
+
+
+INSUFFICIENT = (
+    "Văn bản chỉ có thông tin liên quan, chưa đủ để trả lời trực tiếp câu hỏi này."
+)
+
+
+def tong_hop_tra_loi_chat_tu_tai_lieu(cau_hoi, doan_trich):
+    """Chỉ nhận các cặp (phiên bản, đoạn) đã qua kiểm tra của bộ điều phối D8."""
+    if not chat_enabled() or not 1 <= len(doan_trich) <= 4:
+        return None
+    try:
+        provider = ai_adapter.provider()
+        excerpts = []
+        for doc, chunk in doan_trich:
+            if (
+                doc["trang_thai"] != "DA_PHAT_HANH"
+                or not doc["dot_id"]
+                or doc["hoan_tac_id"]
+                or doc["ngay_hieu_luc"] > kho.today()
+                or chunk["phien_ban_id"] != doc["id"]
+                or len(chunk["noi_dung"]) > 4000
+                or (
+                    provider.la_dich_vu_ngoai and doc["pham_vi_truy_cap"] != "CONG_KHAI"
+                )
+            ):
+                return None
+            excerpts.append(
+                dict(
+                    so_hieu=clean(doc["so_hieu"], 120),
+                    tieu_de=clean(doc["tieu_de"], 255),
+                    so_trang=chunk["so_trang"],
+                    noi_dung=clean(chunk["noi_dung"], 4000),
+                )
+            )
+        doc = doan_trich[0][0]
+        return edit_chat(
+            cau_hoi, excerpts, f"{doc['tieu_de']} ({doc['so_hieu']})", provider
+        )
+    except AiError:
+        return None
+
+
+def edit_legacy(question, refs):
+    if not chat_enabled() or not refs or any(not r.link or not r.content for r in refs):
+        return None
+    excerpts = [
+        dict(
+            tieu_de=clean(r.title, 255),
+            so_trang=r.page,
+            noi_dung=clean(r.content, 4000),
+        )
+        for r in refs[:4]
+        if len(r.content) <= 4000
+    ]
+    if len(excerpts) != min(4, len(refs)):
+        return None
+    try:
+        return edit_chat(question, excerpts, refs[0].title, ai_adapter.provider())
+    except AiError:
+        return None
+
+
+def edit_chat(cau_hoi, excerpts, title, provider):
+    try:
+        answer = request_json(
+            provider,
+            "Trả lời sinh viên ngắn gọn bằng tiếng Việt tự nhiên, chỉ dựa trên noi_dung "
+            "của các đoạn hoặc QA. Không suy đoán, thêm mức phí, thời gian, ngành học, URL hay nguồn. "
+            "Đặt câu trực tiếp trả lời trọng tâm lên đầu, tiếp đến từng mức hoặc điều kiện, "
+            "cuối cùng là lưu ý nếu có. Máy chủ sẽ định dạng Markdown và gắn nguồn. "
+            "Trong cac_y, chọn và sắp xếp 1–4 câu đầy đủ từ đoạn trích để tổng hợp câu trả lời, "
+            "mỗi phần tử là một câu nguyên văn, chỉ được khôi phục dấu tiếng Việt nếu thiếu. "
+            "Giữ đủ điều kiện áp dụng và lưu ý nếu là dữ liệu minh họa. Không thêm tiêu đề, "
+            "ký hiệu đầu dòng hoặc trích dẫn. Nếu chưa đủ trả lời trực tiếp, đặt du_can_cu=false "
+            "và cac_y=[] để báo chỉ có thông tin liên quan trong văn bản.",
+            {"cau_hoi": clean(cau_hoi, 2000), "doan_trich": excerpts},
+            ChatAnswer,
+            lay_cau_hinh().D8_AI_TIMEOUT_CHAT_GIAY,
+        )
+    except (AiError, OSError):
+        return None
+    if not answer.du_can_cu:
+        return INSUFFICIENT
+
+    # So khớp trọn câu để không cắt mất từ phủ định, điều kiện hoặc đơn vị tính.
+    sentences = {s for excerpt in excerpts for s in chat_sentences(excerpt["noi_dung"])}
+    parts = list(dict.fromkeys(" ".join(s.split()) for s in answer.cac_y))
+    if not parts or sum(map(len, parts)) > 1200:
+        return None
+    for part in parts:
+        key = part.casefold()
+        if not part or "[ẩn]" in key or PII.search(part):
+            return None
+        if key not in sentences and bo_dau_tieng_viet(key) not in sentences:
+            return None
+    return chat_markdown(parts, title)
+
+
+def chat_markdown(parts, title):
+    # Chỉ gắn định dạng sau khi đối chiếu nguyên câu. Model không viết nhãn hay URL.
+    def emphasize(value):
+        return re.sub(
+            r"\b(?:[A-ZĐ]{1,3})?\d+(?:[.,/:-]\d+)*(?:\s*(?:%|đồng|tín chỉ|ngày|tháng|năm))?",
+            r"**\g<0>**",
+            nguon_chat.plain(value),
+        )
+
+    first, *others = parts
+    details, notes = [], []
+    for part in others:
+        if re.search(
+            r"^(?:lưu ý|chú ý|ngoại lệ|phạm vi|trừ |chỉ áp dụng)|minh họa|thử nghiệm|mẫu dùng thử",
+            part,
+            re.I,
+        ):
+            notes.append(nguon_chat.plain(part))
+            continue
+        match = re.match(r"^(.{2,42}?) (?:là |ở |ngày )(.+)$", part)
+        if match and not re.search(r"\d", match[1]):
+            label, value = match.groups()
+        else:
+            label, value = "Chi tiết", part
+        details.append(f"- **{nguon_chat.plain(label)}:** {emphasize(value)}")
+    paragraphs = [emphasize(first)]
+    if details:
+        paragraphs.append("\n".join(details))
+    if notes:
+        paragraphs.append("*" + " ".join(notes) + "*")
+    paragraphs.append("Nguồn: " + nguon_chat.plain(title.rstrip(".")) + ".")
+    return "\n\n".join(paragraphs)
 
 
 def pdf_access(db, sha, declared):

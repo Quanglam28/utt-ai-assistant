@@ -3,6 +3,32 @@ import ReactMarkdown from 'react-markdown';
 import { qaApi } from '../../dich_vu/dich_vu_api';
 import type { XacNhanQA } from '../../kieu_du_lieu/mo_hinh';
 
+function safeSourceUrl(value: string) {
+  if (/[\s\\\u0000-\u001f]/.test(value)) return '';
+  try {
+    const url = new URL(value, window.location.origin);
+    if (value.startsWith('/api/v1/d8/cong-khai/') && url.pathname.startsWith('/api/v1/d8/cong-khai/')) {
+      return url.pathname + url.search + url.hash;
+    }
+    if (/^https?:\/\//i.test(value) && !url.username && !url.password) return url.href;
+  } catch { return ''; }
+  return '';
+}
+
+function TraLoiGon({ text }: { text: string }) {
+  return <div className="space-y-2 leading-relaxed [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_em]:text-slate-600">
+    <ReactMarkdown skipHtml urlTransform={safeSourceUrl}
+      allowedElements={['p', 'strong', 'em', 'ul', 'ol', 'li', 'br', 'a']} unwrapDisallowed
+      components={{
+        a: ({href, children}) => href ? (
+          <a className="text-blue-700 underline underline-offset-2 hover:text-blue-900" href={href}
+             target="_blank" rel="noopener noreferrer">{children}</a>
+        ) : <>{children}</>,
+        p: ({children}) => <p className={typeof children === 'string' && children.startsWith('Nguồn:') ? 'text-xs text-slate-500' : ''}>{children}</p>
+      }}>{text}</ReactMarkdown>
+  </div>;
+}
+
 function NguonCanBo({info, phien}: {info: XacNhanQA; phien?: string}) {
   const [state, setState] = useState<'ready'|'busy'|'done'|'failed'>('ready');
   const date = (iso: string) => new Date(iso).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit', year:'numeric'});
@@ -69,7 +95,13 @@ import { BieuTuongCauUTT } from '../bieu_tuong/LogoUTT';
 
 const KHOA_LUU_LIVE_CHAT = 'utt_live_chat_session_v1';
 
+import type { ThongTinNguoiDung } from './BieuMauChaoMung';
+const ChaoTuyenSinh = React.lazy(() => import('./XetTuyenThu').then(m => ({default: m.ChaoTuyenSinh})));
+const XetTuyenThu = React.lazy(() => import('./XetTuyenThu').then(m => ({default: m.XetTuyenThu})));
+import { useTuyenSinh } from '../../dich_vu/tuyen_sinh';
+
 interface PropsManHinhTroChuyen {
+  lienHe?: ThongTinNguoiDung;
   ten_nguoi_dung?: string;
   doi_tuong_hien_tai?: string;
   onDoiDoiTuong?: (doi_tuong_moi: string) => void;
@@ -88,6 +120,7 @@ const DANH_MUC_DOI_TUONG = [
 ];
 
 export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
+  lienHe,
   ten_nguoi_dung = '',
   doi_tuong_hien_tai = 'SINH_VIEN',
   onDoiDoiTuong,
@@ -428,6 +461,8 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         ma_tin_nhan: phan_hoi.ma_tin_nhan,
         vai_tro: 'tro_ly',
         noi_dung: phan_hoi.noi_dung_cau_tra_loi,
+        nguon_sinh_tra_loi: phan_hoi.nguon_sinh_tra_loi,
+        chat_nguon_gon: phan_hoi.chat_nguon_gon,
         loai_nguon_tra_loi: phan_hoi.loai_nguon_tra_loi,
         phien_ban_d8_id: phan_hoi.phien_ban_d8_id,
         sha256_d8: phan_hoi.sha256_d8,
@@ -578,9 +613,27 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
 
   const thong_tin_hien_tai = DANH_MUC_DOI_TUONG.find((d) => d.ma === doi_tuong) || DANH_MUC_DOI_TUONG[2];
   const IconHienTai = thong_tin_hien_tai.icon;
+  const ts = useTuyenSinh(doi_tuong === 'THI_SINH' && !che_do_live_chat);
+  const [view, setView] = useState<'welcome' | 'chat' | 'wizard'>(
+    lienHe?.doi_tuong === 'THI_SINH' ? 'welcome' : 'chat'
+  );
+  useEffect(() => {
+    if (doi_tuong !== 'THI_SINH' || che_do_live_chat) setView('chat');
+  }, [doi_tuong, che_do_live_chat]);
+  const chat = () => setView('chat');
+  const wizard = () => setView('wizard');
 
   return (
-    <div className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FFF8F1] select-none text-xs">
+    <>
+    <React.Suspense fallback={<p className="m-auto text-sm">Đang tải…</p>}>
+    {ts === undefined && view === 'welcome' && <p className="m-auto text-sm">Đang tải…</p>}
+    {ts && view === 'welcome' && <ChaoTuyenSinh chat={chat} start={wizard}/>}
+    {ts && <div className={view === 'wizard' ? 'ts-host' : 'hidden'}>
+      <XetTuyenThu config={ts} info={lienHe} session={khoa_phien} back={chat} waiting={dang_tai}
+        ask={q => { chat(); void xu_ly_gui_cau_hoi(q); }}/>
+    </div>}
+    </React.Suspense>
+    <div style={ts !== null && view !== 'chat' ? {display:'none'} : undefined} className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FFF8F1] select-none text-xs">
       
       {/* THANH ĐIỀU HƯỚNG PHỤ & BỘ CHỌN ĐỐI TƯỢNG CÁ NHÂN HÓA TRỰC TIẾP (Mục VII) */}
       <div className="px-3.5 py-2 bg-white/95 border-b border-[#E2E8F0] flex items-center justify-between text-[11px] shrink-0 relative z-20">
@@ -750,6 +803,7 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
       )}
 
       {/* 1. KHU VỰC DANH SÁCH TIN NHẮN (Cuộn mượt) */}
+      {ts && <button className="ts-strip" onClick={wizard}><GraduationCap size={16}/> Xét tuyển thử · Bắt đầu →</button>}
       <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
         {che_do_live_chat ? (
           <>
@@ -859,7 +913,12 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                 )}
 
                 {/* Nội dung câu trả lời (hỗ trợ Markdown sạch) */}
-                {la_tro_ly && msg.loai_nguon_tra_loi === 'CAN_BO_XAC_NHAN' && msg.thong_tin_xac_nhan_can_bo ? (
+                {la_tro_ly && msg.chat_nguon_gon ? (
+                  <>
+                    <TraLoiGon text={msg.noi_dung} />
+                    {msg.thong_tin_xac_nhan_can_bo && <NguonCanBo info={msg.thong_tin_xac_nhan_can_bo} phien={msg.khoa_phien} />}
+                  </>
+                ) : la_tro_ly && msg.loai_nguon_tra_loi === 'CAN_BO_XAC_NHAN' && msg.thong_tin_xac_nhan_can_bo ? (
                   <>
                     <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>
                     <NguonCanBo info={msg.thong_tin_xac_nhan_can_bo} phien={msg.khoa_phien} />
@@ -892,7 +951,7 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                 )}
 
                 {/* Danh sách nguồn trích dẫn nếu có */}
-                {la_tro_ly && msg.loai_nguon_tra_loi !== 'CAN_BO_XAC_NHAN' && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
+                {la_tro_ly && !msg.chat_nguon_gon && msg.loai_nguon_tra_loi !== 'CAN_BO_XAC_NHAN' && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
                   <div className="min-w-0 [overflow-wrap:anywhere]">
                     {msg.phien_ban_d8_id && msg.sha256_d8 && msg.danh_sach_trich_dan.every(t => t.da_xac_minh_tep_goc && t.ma_doan) &&
                       <details className="mt-2 text-xs text-emerald-800">
@@ -1033,5 +1092,6 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         </form>
       </div>
     </div>
+    </>
   );
 };

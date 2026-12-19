@@ -15,7 +15,7 @@ BASES = {
     "ollama": "http://localhost:11434/v1",
 }
 FREE = {
-    "gemini": ("gemini-3.8-flash", "gemini-3.5-flash-lite"),
+    "gemini": ("gemini-3.5-flash-lite", "gemini-3.8-flash"),
     "groq": ("openai/gpt-oss-20b", "openai/gpt-oss-120b"),
     "openrouter": ("openrouter/free",),
     "ollama": ("qwen2.5:7b",),

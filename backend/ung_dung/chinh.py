@@ -162,6 +162,10 @@ async def xu_ly_loi_he_thong(request: Request, exc: Exception):
 ung_dung.include_router(dieu_tuyen_v1)
 ung_dung.include_router(live_chat_router)
 
+if cai_dat.BAT_XET_TUYEN_THU:
+    from ung_dung.api.v1 import xet_tuyen_thu
+    ung_dung.include_router(xet_tuyen_thu.router)
+
 if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
         or cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT):
     from ung_dung.api.v1 import de_xuat_qa
@@ -199,6 +203,9 @@ if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
     if cai_dat.BAT_D8_AI:
         from ung_dung.api.v1 import ai_d8
         ung_dung.include_router(ai_d8.router)
+        if cai_dat.BAT_D8_AI_CHAT_TAI_LIEU:
+            from ung_dung.api.v1 import nguon_cong_khai
+            ung_dung.include_router(nguon_cong_khai.router)
     if cai_dat.BAT_OCR_PDF_SCAN:
         from ung_dung.api.v1 import ocr_d8
         ung_dung.include_router(ocr_d8.router)

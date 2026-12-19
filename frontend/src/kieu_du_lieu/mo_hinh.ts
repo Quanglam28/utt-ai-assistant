@@ -71,6 +71,8 @@ export interface XacNhanQA {
   thoi_diem_xuat_ban: string; ngay_het_han: string | null; ma_phan_hoi: string;
 }
 export interface TinNhanDto {
+  nguon_sinh_tra_loi?: 'D8_AI_CHAT' | 'D8_TRICH_DOAN_GOC' | 'D6_AI_CHAT' | 'D7_AI_CHAT' | 'XEM_NGUON' | null;
+  chat_nguon_gon?: boolean;
   phien_ban_d8_id?: string | null;
   sha256_d8?: string | null;
   loai_nguon_tra_loi?: 'QUY_CHE_PDF' | 'CAN_BO_XAC_NHAN' | null;

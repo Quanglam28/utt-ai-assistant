@@ -19,11 +19,13 @@ export const HopThoaiTroLyAo: React.FC<PropsHopThoai> = ({ mac_dinh_mo = true })
       return 'chao_mung';
     }
   });
+  const [lienHe, setLienHe] = useState<ThongTinNguoiDung>();
   const [ten_nguoi_dung, setTenNguoiDung] = useState<string>('');
   const [doi_tuong, setDoiTuong] = useState<string>('SINH_VIEN');
 
   // Xử lý khi người dùng hoàn thành biểu mẫu chào mừng
   const xu_ly_hoan_thanh_bieu_mau = (thong_tin: ThongTinNguoiDung) => {
+    setLienHe(thong_tin);
     setTenNguoiDung(thong_tin.ho_va_ten);
     setDoiTuong(thong_tin.doi_tuong || 'SINH_VIEN');
     setManHinh('tro_chuyen');
@@ -31,6 +33,7 @@ export const HopThoaiTroLyAo: React.FC<PropsHopThoai> = ({ mac_dinh_mo = true })
 
   // Xử lý khi người dùng chọn chế độ khách (bỏ qua biểu mẫu)
   const xu_ly_che_do_khach = (doi_tuong_khach?: string) => {
+    setLienHe(undefined);
     setTenNguoiDung('');
     setDoiTuong(doi_tuong_khach || 'KHAC');
     setManHinh('tro_chuyen');
@@ -89,6 +92,7 @@ export const HopThoaiTroLyAo: React.FC<PropsHopThoai> = ({ mac_dinh_mo = true })
             /* Màn hình hỏi đáp RAG với Trợ lý AI UTT có Cá nhân hóa theo đối tượng */
             <ManHinhTroChuyen
               key={khoa_lam_moi}
+              lienHe={lienHe}
               ten_nguoi_dung={ten_nguoi_dung}
               doi_tuong_hien_tai={doi_tuong}
               onDoiDoiTuong={xu_ly_doi_doi_tuong}
