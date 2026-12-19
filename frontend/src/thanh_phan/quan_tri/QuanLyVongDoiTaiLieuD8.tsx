@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { CauHinhAiD8 } from '../../kieu_du_lieu/mo_hinh';
 import { BookOpenCheck, Clock3, Archive, History, Plus, Search, FileText } from 'lucide-react';
 import { apiD8 } from '../../dich_vu/dich_vu_api';
 import type { TaiLieuD8, DotD8, CauHinhOcrD8 } from '../../kieu_du_lieu/mo_hinh';
@@ -54,6 +55,16 @@ export default function QuanLyVongDoiTaiLieuD8({
   const [loading, load] = useState(true);
   const [locked, freeze] = useState(frozen);
   const [ocrConfig, setOcrConfig] = useState<CauHinhOcrD8 | null>(null);
+  const [aiConfig, setAiConfig] = useState<CauHinhAiD8 | null>(null);
+  const refreshAi = useCallback(() => {
+    apiD8.trangThaiAi().then(setAiConfig).catch(() => setAiConfig(null));
+  }, []);
+  const ai = aiConfig && { config: aiConfig, refresh: refreshAi };
+  useEffect(() => {
+    if (!aiConfig?.han_muc || aiConfig.han_muc.trang_thai === 'HOAT_DONG') return;
+    const timer = window.setTimeout(refreshAi, 15000);
+    return () => window.clearTimeout(timer);
+  }, [aiConfig, refreshAi]);
   const admin = roles.includes('QUAN_TRI_VIEN');
   const review = admin || roles.includes('KIEM_DUYET_TAI_LIEU');
   useEffect(() => {
@@ -63,10 +74,11 @@ export default function QuanLyVongDoiTaiLieuD8({
     let live = true;
     load(true);
     fail('');
-    Promise.all([apiD8.danhSach(), apiD8.lichSu(), apiD8.trangThaiOcr()])
+    Promise.all([apiD8.danhSach(), apiD8.lichSu(), apiD8.tinhNang()])
       .then(([data, e, config]) => {
         if (!live) return;
-        setOcrConfig(config);
+        setOcrConfig(config.ocr);
+        setAiConfig(config.ai);
         setDocs(data.sort((a, b) => (b.tao_luc || '').localeCompare(a.tao_luc || '')));
         setEvents(e);
         if (selected) {
@@ -144,6 +156,7 @@ export default function QuanLyVongDoiTaiLieuD8({
       {error && <Warning>{error}</Warning>}
       {draft ? (
         <WizardTaiLieuD8
+          ai={ai}
           docs={docs}
           ocrConfig={ocrConfig}
           {...draft}
@@ -185,7 +198,7 @@ export default function QuanLyVongDoiTaiLieuD8({
                 >
                   <Icon size={16} />
                   {label}
-                  {i === 1 && (
+                  {i === 1 && docs.some(d => d.trang_thai === 'CHO_RA_SOAT') && (
                     <span className="rounded-full bg-orange-100 text-orange-900 px-2 py-0.5">
                       {docs.filter((d) => d.trang_thai === 'CHO_RA_SOAT').length}
                     </span>
@@ -277,6 +290,7 @@ export default function QuanLyVongDoiTaiLieuD8({
                     ))}
                   </div>
                   <Review
+                    ai={ai}
                     key={chosen.id}
                     ocrConfig={ocrConfig}
                     {...props}

@@ -184,11 +184,15 @@ export interface TaiLieuD8 extends Partial<NhapD8> {
   doi_tuong_d6?: string[]; chu_de_d6?: string[]; xu_ly?: string;
 }
 export interface GoiYD8 extends Pick<NhapD8, 'so_hieu'|'tieu_de'|'don_vi_ban_hanh'|'doi_tuong'|'chu_de'|'pham_vi_truy_cap'> {
+  ly_do_ai?: string;
   id: string; nguon: 'D6'|'D8'; nhan_phien_ban: string|number; trang_thai: string;
   diem_phu_hop: number; ly_do_goi_y: string; cach_khop: 'SO_HIEU'|'BM25';
   tinh_huong_goi_y: Exclude<LoaiD8, 'THEM_MOI'>;
 }
 export interface PdfD8 {
+  nguon_xep_hang?: 'AI_RERANK' | 'BM25_FALLBACK';
+  ghi_chu_ai?: string;
+  model_ai?: string;
   goi_y: GoiYD8[];
   sha256: string; kich_thuoc_bytes: number; tong_so_doan: number;
   trang: {so_trang:number; van_ban:string; canh_bao_scan:boolean}[];
@@ -226,7 +230,28 @@ export interface TrichXuatD8 {
   trang: {so_trang:number; van_ban_tho:string; van_ban_hieu_dinh?:string|null; canh_bao_scan:boolean}[];
   doan: {id:string; thu_tu:number; so_trang:number; noi_dung:string}[];
 }
+export interface CauHinhAiD8 {
+  nha_cung_cap: string; model: string; model_du_phong: string;
+  san_sang: boolean; da_co_key: boolean; chi_free_tier: boolean;
+  la_dich_vu_ngoai: boolean; ghi_chu_ai: string;
+  han_muc: null | {
+    trang_thai: string; rpm_hien_tai: number; rpm_toi_da: number;
+    rpd_hien_tai: number; rpd_toi_da: number; tpm_toi_da: number;
+  };
+}
+export type NhanAiD8 = 'MAU_THUAN_TRUC_TIEP' | 'CAN_BO_SUNG_PHAM_VI' | 'KHONG_DOI_RO_RANG';
+export interface TacDongQaAiD8 {
+  qa_id: string | null; de_xuat_id: string | null;
+  nhan_ai: NhanAiD8; ly_do_ai: string; trich_dan_doan_moi_ai: string;
+  so_trang_doi_chieu_ai: number; do_tin_cay_ai: number;
+  nha_cung_cap_ai: string; model_ai: string; nguoi_yeu_cau_ai_id: string; phan_tich_ai_luc: string;
+}
+export interface KetQuaAiD8 {
+  preview_hash: string; tong_so_qa: number; tac_dong_qa_ai: TacDongQaAiD8[];
+  thong_ke: Record<NhanAiD8, number>;
+}
 export interface TacDongD8 {
+  tac_dong_qa_ai?: TacDongQaAiD8[];
   preview_hash:string; phien_ban:number; qa_ids:string[]; de_xuat_ids:string[];
   so_lien_ket:number; so_lien_ket_d7:number; so_trich_dan:number; trang_scan:number[];
   cau_hoi: Record<string,string>;

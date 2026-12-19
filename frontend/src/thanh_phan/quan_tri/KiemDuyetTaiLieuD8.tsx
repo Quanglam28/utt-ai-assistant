@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { isAxiosError } from 'axios';
+import { PhanTichQaAiD8, type AiD8 } from './PhanTichQaAiD8';
 import { Check, History, Layers, RefreshCw, Undo2 } from 'lucide-react';
 import { apiD8 } from '../../dich_vu/dich_vu_api';
 import { SoiOcrTaiLieuD8, useOcrD8 } from './SoiOcrTaiLieuD8';
@@ -27,6 +28,7 @@ interface Props {
 }
 const time = (x: string) => new Date(x).toLocaleString('vi-VN');
 export function Review({
+  ai,
   ocrConfig,
   doc,
   due,
@@ -39,6 +41,7 @@ export function Review({
   edit,
   done,
 }: Props & {
+  ai: AiD8 | null;
   doc: TaiLieuD8;
   due: boolean;
   review: boolean;
@@ -184,7 +187,12 @@ export function Review({
               Tải lại Preview
             </button>
           </div>
-          {view && !blocked && <Impact view={view} ocr={!!ocrConfig} />}
+          {view && !blocked && (
+            <Impact view={view} ocr={!!ocrConfig}>
+              {ai && <PhanTichQaAiD8 key={view.preview_hash} doc={doc} view={view} ai={ai} frozen={frozen} />}
+            </Impact>
+          )}
+          {!view && frozen && ai && <section><PhanTichQaAiD8 doc={doc} ai={ai} frozen /></section>}
           {pending && author && (
             <Warning>Bạn là người tạo tài liệu. Cần một người khác kiểm duyệt và phát hành.</Warning>
           )}
@@ -261,6 +269,11 @@ export function Review({
             </section>
           )}
         </>
+      )}
+      {!due && doc.kho === 'D8' && doc.trang_thai === 'DA_PHAT_HANH' && ai && (
+        view ? <Impact view={view} ocr={!!ocrConfig}>
+          <PhanTichQaAiD8 key={view.preview_hash} doc={doc} view={view} ai={ai} frozen={frozen} />
+        </Impact> : <button type="button" disabled={busy || frozen} onClick={reload}>Xem tác động QA</button>
       )}
       {err && <Warning>{err}</Warning>}
     </div>

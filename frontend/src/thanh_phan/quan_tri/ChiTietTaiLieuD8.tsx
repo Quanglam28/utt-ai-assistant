@@ -104,7 +104,9 @@ export function Hash({ title, value }: { title: string; value: string }) {
     </div>
   );
 }
-export function Impact({ view, ocr = false }: { view: TacDongD8; ocr?: boolean }) {
+export function Impact({ view, ocr = false, children }: {
+  view: TacDongD8; ocr?: boolean; children?: React.ReactNode;
+}) {
   const ids = [...view.qa_ids, ...view.de_xuat_ids];
   return (
     <section className="space-y-3">
@@ -112,20 +114,17 @@ export function Impact({ view, ocr = false }: { view: TacDongD8; ocr?: boolean }
         <ShieldCheck size={18} />
         Xem trước tác động
       </h3>
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2">
+      <div className="impact-counts">
         {[
           [view.qa_ids.length, 'QA nền D6'],
           [view.de_xuat_ids.length, 'Đề xuất D7'],
           [view.so_lien_ket + view.so_lien_ket_d7, 'Liên kết cần rà soát'],
           [view.so_trich_dan, 'Trích dẫn được giữ'],
-        ].map(([n, l]) => (
-          <div key={l} className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <strong className="block text-xl text-[#102A50]">{n}</strong>
-            <span className="text-xs text-slate-600">{l}</span>
-          </div>
+        ].filter(([n]) => !!n).map(([n, l]) => (
+          <span key={l}><strong>{n}</strong> {l}</span>
         ))}
       </div>
-      {ids.length > 0 ? (
+      {children || (ids.length > 0 ? (
         <details open>
           <summary>Câu hỏi liên quan ({ids.length})</summary>
           <ul className="max-h-48 overflow-y-auto divide-y">
@@ -138,7 +137,7 @@ export function Impact({ view, ocr = false }: { view: TacDongD8; ocr?: boolean }
         </details>
       ) : (
         <p>Không có câu hỏi đang dẫn phiên bản này.</p>
-      )}
+      ))}
       {!ocr && !!view.trang_scan.length && (
         <Warning>
           Trang {view.trang_scan.join(', ')} có dưới 50 ký tự. Hãy kiểm tra PDF gốc trước khi duyệt.

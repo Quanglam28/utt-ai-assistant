@@ -66,6 +66,7 @@ const http = khach_hang_http;
 import type { DotD8, NhapD8, NhatKyD8, PdfD8, PhamViD8, SoSanhD8, TacDongD8, TaiLieuD8, TrichXuatD8 } from '../kieu_du_lieu/mo_hinh';
 
 import type { CauHinhOcrD8, HieuDinhTrangOcrD8, TienDoOcrD8 } from '../kieu_du_lieu/mo_hinh';
+import type { CauHinhAiD8, KetQuaAiD8 } from '../kieu_du_lieu/mo_hinh';
 const khoD8 = '/d8/tai-lieu';
 const khoOcr = (id: string) => '/' + id + '/ocr';
 async function docD8<T>(suffix: string) {
@@ -75,19 +76,29 @@ async function guiD8<T = TaiLieuD8>(suffix: string, data?: unknown) {
   return (await http.post<T>(khoD8 + suffix, data, data instanceof FormData
     ? {headers:{'Content-Type':'multipart/form-data'}, timeout: 120000} : {})).data;
 }
+async function trangThaiD8<T>(path: string) {
+  try {
+    return await docD8<T>(path);
+  } catch (e) {
+    if (axios.isAxiosError(e) && e.response?.status === 404) return null;
+    throw e;
+  }
+}
+const trangThaiAi = () => trangThaiD8<CauHinhAiD8>('/ai/trang-thai');
 export const apiD8 = {
-  async trangThaiOcr() {
-    // FastAPI bỏ hẳn router khi tắt OCR. Tránh yêu cầu 404 trên trình duyệt.
-    const schema = await axios.get<{ paths: Record<string, unknown> }>(dia_chi_api + '/openapi.json', {timeout: 10000});
-    const path = '/ocr/trang-thai';
-    if (!schema.data.paths['/api/v1' + khoD8 + path]) return null;
-    try {
-      return await docD8<CauHinhOcrD8>(path);
-    } catch (e) {
-      if (axios.isAxiosError(e) && e.response?.status === 404) return null;
-      throw e;
-    }
+  trangThaiAi,
+  async tinhNang() {
+    // FastAPI bỏ hẳn router khi tắt tính năng. Không tạo yêu cầu 404 trên trình duyệt.
+    const { data } = await axios.get<{ paths: Record<string, unknown> }>(dia_chi_api + '/openapi.json', {timeout: 10000});
+    const has = (name: string) => !!data.paths['/api/v1' + khoD8 + '/' + name + '/trang-thai'];
+    const [ocr, ai] = await Promise.all([
+      has('ocr') ? trangThaiD8<CauHinhOcrD8>('/ocr/trang-thai') : null,
+      has('ai') ? trangThaiAi().catch(() => null) : null,
+    ]);
+    return { ocr, ai };
   },
+  phanTichQa: (id: string, offset: number) =>
+    guiD8<KetQuaAiD8>('/' + id + '/ai/phan-tich-qa?offset=' + offset),
   chayOcr: (id: string) => guiD8<{ tac_vu_id: string; so_trang: number[] }>(khoOcr(id) + '/chay'),
   tienDoOcr: async (id: string, signal: AbortSignal) =>
     (await http.get<TienDoOcrD8>(khoD8 + khoOcr(id) + '/tien-do', { signal })).data,
@@ -111,8 +122,9 @@ export const apiD8 = {
   trichXuat: (id:string) => docD8<TrichXuatD8>('/'+id+'/trich-xuat'),
   pdf: async (id:string) => (await http.get<Blob>(khoD8+'/'+id+'/pdf',{responseType:'blob'})).data,
   soSanh: (id:string) => docD8<SoSanhD8>('/'+id+'/so-sanh'),
-  kiemTra(file:File) {
+  kiemTra(file:File, access?: NhapD8['pham_vi_truy_cap']) {
     const form = new FormData(); form.append('tep',file);
+    if (access) form.append('pham_vi_truy_cap', access);
     return guiD8<PdfD8>('/kiem-tra-pdf',form);
   },
   taiLen(file:File, info:NhapD8, sha:string) {

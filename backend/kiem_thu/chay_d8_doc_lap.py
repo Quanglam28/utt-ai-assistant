@@ -14,7 +14,9 @@ from psycopg import sql
 
 
 def main():
-    ocr = "--ocr" in sys.argv[1:]
+    ai = "--ai" in sys.argv[1:]
+    ocr = ai or "--ocr" in sys.argv[1:]
+    suite = "test_ai_d8" if ai else "test_ocr_d8" if ocr else "test_vong_doi_tai_lieu_d8"
     binary = Path(
         os.getenv("PG_BIN")
         or Path(shutil.which("pg_ctl") or r"C:\Program Files\PostgreSQL\16\bin\pg_ctl.exe").parent
@@ -86,6 +88,16 @@ def main():
                 CHE_DO_XAC_MINH_TEP_GOC="DB_ONLY",
                 BAT_QUAN_LY_VONG_DOI_TAI_LIEU="True",
                 BAT_OCR_PDF_SCAN=str(ocr),
+                BAT_D8_AI=str(ai),
+                GEMINI_API_KEY="",
+                OPENAI_API_KEY="",
+                OPENROUTER_API_KEY="",
+                GROQ_API_KEY="",
+                D8_AI_NHA_CUNG_CAP="gemini",
+                D8_AI_BASE_URL="",
+                D8_AI_MODEL="",
+                D8_AI_MODEL_DU_PHONG="",
+                D8_AI_CHI_GOI_FREE_TIER="True",
                 BAT_LLM="False",
                 FAISS_ACTIVE="False",
                 PYTHONDONTWRITEBYTECODE="1",
@@ -119,7 +131,7 @@ def main():
                     "--tb=short",
                     "-p",
                     "no:cacheprovider",
-                    "kiem_thu/test_ocr_d8.py" if ocr else "kiem_thu/test_vong_doi_tai_lieu_d8.py",
+                    f"kiem_thu/{suite}.py",
                 ],
                 cwd=Path(__file__).resolve().parents[1],
                 env=env,

@@ -196,6 +196,9 @@ if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
             or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
             or target.port in (None, 5432, 5433, 5435, 5438, 55464)):
         raise RuntimeError("D8 chỉ chạy trên cụm DEV/test riêng.")
+    if cai_dat.BAT_D8_AI:
+        from ung_dung.api.v1 import ai_d8
+        ung_dung.include_router(ai_d8.router)
     if cai_dat.BAT_OCR_PDF_SCAN:
         from ung_dung.api.v1 import ocr_d8
         ung_dung.include_router(ocr_d8.router)

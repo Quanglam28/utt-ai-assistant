@@ -89,6 +89,18 @@ class CauHinhHeThong(BaseSettings):
     # 8. Chế độ đóng băng ghi kho tri thức (Read-Only Knowledge Freeze cho Pha 1)
     BAT_QUAN_LY_VONG_DOI_TAI_LIEU: bool = False
     BAT_OCR_PDF_SCAN: bool = False
+    BAT_D8_AI: bool = False
+    D8_AI_NHA_CUNG_CAP: str = "gemini"
+    D8_AI_CHI_GOI_FREE_TIER: bool = True
+    D8_AI_MODEL: str = ""
+    D8_AI_MODEL_DU_PHONG: str = ""
+    D8_AI_BASE_URL: str = ""
+    GROQ_API_KEY: str = Field("", repr=False)
+    OPENROUTER_API_KEY: str = Field("", repr=False)
+    D8_AI_TIMEOUT_RERANK_GIAY: float = Field(6.0, gt=0, le=60)
+    D8_AI_TIMEOUT_QA_GIAY: float = Field(18.0, gt=0, le=120)
+    D8_AI_MAX_UNG_VIEN: int = Field(8, ge=1, le=8)
+    D8_AI_MAX_QA: int = Field(15, ge=1, le=15)
     OCR_DPI: int = Field(270, ge=150, le=300)
     OCR_MAX_PIXELS: int = Field(12_000_000, ge=100_000, le=20_000_000)
     OCR_MAX_TRANG: int = Field(20, ge=1, le=100)

@@ -123,7 +123,7 @@ def similarities(db, docs, intro):
     }
 
 
-# Tầng 3 tùy chọn chỉ xếp lại ứng viên nội dung. Không cấu hình bộ xếp hạng ngoài.
+# Tầng 3 chỉ xếp lại ứng viên nội dung, không truyền các kết quả khớp số hiệu.
 Rerank = Callable[[str, dict], dict]
 
 
@@ -135,9 +135,15 @@ def suggest(db, pages, docs, rerank: Rerank | None = None):
     matches = references(pages, codes)
     intro = " ".join(p["van_ban"][:1500] for p in pages[:2])[:1500]
     scores = similarities(db, docs, intro)
-    if rerank and scores:
-        updated = rerank(intro, scores.copy())
-        scores = {k: updated.get(k, v) for k, v in scores.items()}
+    cfg = lay_cau_hinh()
+    if rerank and scores and cfg.BAT_D8_AI and cfg.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
+        candidates = {
+            d["id"]: scores[d["id"]]
+            for d in docs
+            if d["id"] in scores and fold(d["so_hieu"]) not in matches
+        }
+        if candidates and (updated := rerank(intro, candidates)):
+            scores = updated
     best = max(scores.values(), default=0)
     result = []
     for d in docs:

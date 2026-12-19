@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, UploadCloud, X } from 'lucide-react';
 import { apiD8 } from '../../dich_vu/dich_vu_api';
+import { PhanTichQaAiD8, unavailable, type AiD8 } from './PhanTichQaAiD8';
 import { SoiOcrTaiLieuD8, useOcrD8 } from './SoiOcrTaiLieuD8';
 import type { CauHinhOcrD8 } from '../../kieu_du_lieu/mo_hinh';
 import type { TaiLieuD8, NhapD8, PhamViD8, PdfD8, LoaiD8, TacDongD8 } from '../../kieu_du_lieu/mo_hinh';
@@ -59,6 +60,7 @@ function categories(docs: TaiLieuD8[], key: 'chu_de' | 'doi_tuong', labels: Reco
 }
 
 type Props = {
+  ai: AiD8 | null;
   ocrConfig: CauHinhOcrD8 | null;
   initial?: TaiLieuD8;
   docs: TaiLieuD8[];
@@ -66,10 +68,13 @@ type Props = {
   close: (id?: string, sent?: boolean) => void;
   frozen: boolean;
 };
-export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig }: Props) {
+export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig, ai }: Props) {
   const [step, setStep] = useState(edit ? 3 : 1);
   const [file, setFile] = useState<File>();
   const [pdf, setPdf] = useState<PdfD8>();
+  const [localPdf, setLocalPdf] = useState<PdfD8>();
+  const [access, setAccess] = useState<NhapD8['pham_vi_truy_cap'] | ''>('');
+  const [ranking, setRanking] = useState(false);
   const [view, setView] = useState<TacDongD8>();
   const [draft, setDraft] = useState<TaiLieuD8>();
   const ocr = useOcrD8(draft?.id, ocrConfig, () => setView(undefined));
@@ -120,7 +125,9 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
   const targetOptions = categories(docs, 'doi_tuong', targets);
   function choose(d: Original, kind: Update) {
     select(d);
-    patch(inherit(d, kind));
+    const fields = inherit(d, kind);
+    if (fields.pham_vi_truy_cap === 'CONG_KHAI' && access) fields.pham_vi_truy_cap = access;
+    patch(fields);
     if (step === 1) go(2);
   }
   function changeType(kind: LoaiD8) {
@@ -131,6 +138,7 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
       doi_tuong: 'TAT_CA', chu_de: 'QUY_CHE', pham_vi_truy_cap: 'CONG_KHAI',
       don_vi_ban_hanh: 'Trường Đại học Công nghệ GTVT',
       ...(old && kind !== 'THEM_MOI' && inherit(old, kind)),
+      ...(access && (kind === 'THEM_MOI' || !old || old.pham_vi_truy_cap === 'CONG_KHAI') && { pham_vi_truy_cap: access }),
     });
   }
   const fix = v.loai === 'DINH_CHINH_PDF';
@@ -161,9 +169,28 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
   async function inspect(f?: File) {
     setFile(f);
     setPdf(undefined);
+    setLocalPdf(undefined);
+    setAccess('');
     if (!f) return;
     await run(async () => {
-      setPdf(await apiD8.kiemTra(f));
+      const result = await apiD8.kiemTra(f);
+      setLocalPdf(result);
+      setPdf(result);
+    });
+  }
+  const restricted = old && old.pham_vi_truy_cap !== 'CONG_KHAI';
+  const scope = restricted ? old.pham_vi_truy_cap : access;
+  const canRank = ai && scope && (!ai.config.la_dich_vu_ngoai || scope === 'CONG_KHAI');
+  async function rerank() {
+    if (!file || !scope || !ai || !canRank) return;
+    await run(async () => {
+      setRanking(true);
+      try {
+        setPdf(await apiD8.kiemTra(file, scope));
+      } finally {
+        setRanking(false);
+        ai.refresh();
+      }
     });
   }
   async function next() {
@@ -264,12 +291,37 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
             </label>
             {pdf && (
               <>
-                <h3>
-                  {pdf.trang.length} trang · {pdf.tong_so_doan} đoạn ·{' '}
-                  {Math.ceil(pdf.kich_thuoc_bytes / 1024)} KB
-                </h3>
+                <div className="ai-toolbar">
+                  <strong>{pdf.trang.length} trang · {pdf.tong_so_doan} đoạn · {Math.ceil(pdf.kich_thuoc_bytes / 1024)} KB</strong>
+                  {ai && <div className="ai-access">
+                    <label>Quyền truy cập
+                      <select value={scope || ''} disabled={!!restricted} onChange={e => {
+                        const value = e.target.value as NhapD8['pham_vi_truy_cap'];
+                        setAccess(value);
+                        patch({ pham_vi_truy_cap: value });
+                        setPdf(localPdf);
+                      }}>
+                        <option disabled value="">Chưa xác nhận</option>
+                        {options(rights)}
+                      </select>
+                    </label>
+                    {canRank && <button type="button" onClick={rerank} disabled={!ai.config.san_sang}
+                      title={unavailable(ai.config) || 'Xếp lại các gợi ý bằng ' + ai.config.model}>
+                      {ranking ? 'Đang xếp hạng…' : 'Làm mới gợi ý'}
+                    </button>}
+                  </div>}
+                </div>
                 <div className="space-y-2">
-                  <h3>Gợi ý văn bản cũ tự động</h3>
+                  <div className="ai-toolbar">
+                    <h3>Gợi ý văn bản cũ tự động</h3>
+                    {ai && <span className="ai-source" role="status"
+                      title={unavailable(ai.config) || (scope && !canRank ? 'Tài liệu nội bộ không gửi ra API AI bên ngoài'
+                        : canRank && pdf === localPdf ? 'Bấm Làm mới gợi ý để xếp hạng bằng AI.' : pdf.ghi_chu_ai)}>
+                      {pdf.nguon_xep_hang === 'AI_RERANK' && canRank
+                        ? 'Xếp hạng AI · ' + (pdf.model_ai || ai.config.model)
+                        : 'Xếp hạng nội bộ (BM25)'}
+                    </span>}
+                  </div>
                   {!pdf.goi_y.length && <p>Chưa có gợi ý phù hợp. Bạn có thể tìm thủ công ở bước 2.</p>}
                   {pdf.goi_y.map((d) => (
                     <div key={d.id} className="candidate">
@@ -277,7 +329,9 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
                         <span className="relation">{d.cach_khop === 'SO_HIEU' ? 'Khớp số hiệu trong PDF' : 'Cùng chủ đề'}</span>
                         <b>{d.so_hieu} · {d.nguon} · v{d.nhan_phien_ban}</b>
                         <div>{d.tieu_de}</div>
-                        <p>{d.ly_do_goi_y}</p>
+                        <p className={ai && d.ly_do_ai ? 'ai-short' : ''} title={ai ? d.ly_do_ai : undefined}>
+                          {(ai && d.ly_do_ai) || d.ly_do_goi_y}
+                        </p>
                         <strong>{types[d.tinh_huong_goi_y]}</strong>
                       </div>
                       <button type="button" onClick={() => choose({ ...d, kho: d.nguon }, d.tinh_huong_goi_y)}>
@@ -408,7 +462,12 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
               </label>
               <label>
                 Quyền truy cập
-                <select disabled={!!edit || (!!old && old.pham_vi_truy_cap !== 'CONG_KHAI')} {...field('pham_vi_truy_cap')}>
+                <select disabled={!!edit || !!restricted} value={v.pham_vi_truy_cap} onChange={e => {
+                  const value = e.target.value as NhapD8['pham_vi_truy_cap'];
+                  patch({ pham_vi_truy_cap: value });
+                  setAccess(value);
+                  setPdf(localPdf);
+                }}>
                   {options(rights)}
                 </select>
               </label>
@@ -456,7 +515,9 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig 
             </section>
             <SoiOcrTaiLieuD8 doc={draft} ocr={ocr} frozen={frozen} editable hasPreview={!!view} />
             {view && !ocr.dirty && !ocr.busy ? (
-              <Impact view={view} ocr={!!ocrConfig} />
+              <Impact view={view} ocr={!!ocrConfig}>
+                {ai && <PhanTichQaAiD8 key={view.preview_hash} doc={draft} view={view} ai={ai} frozen={frozen} />}
+              </Impact>
             ) : (
               <button type="button" disabled={ocr.busy || ocr.dirty} onClick={() => run(next)}>
                 Tải lại Preview

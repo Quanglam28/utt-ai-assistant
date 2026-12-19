@@ -98,16 +98,28 @@ def result(db, key, user, action, reason=""):
 
 
 @router.post("/kiem-tra-pdf")
-def inspect_pdf(db: DB, user: Staff, tep_pdf: UploadFile = File(alias="tep")):
+def inspect_pdf(
+    db: DB,
+    user: Staff,
+    tep_pdf: UploadFile = File(alias="tep"),
+    pham_vi_truy_cap: str | None = Form(None),
+):
     # Chưa tạo phiên bản. Xóa tệp tạm khi kết thúc lần đọc thử.
     with tep.extract(tep_pdf, allow_scan=cfg.BAT_OCR_PDF_SCAN) as (_, sha, size, pages, chunks):
         docs = listing(db, user, chi_dang_hieu_luc=True)
+        metadata = {}
+        rerank = None
+        if cfg.BAT_D8_AI and cfg.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
+            from ung_dung.vong_doi_tai_lieu.ai_nghiep_vu import make_rerank, pdf_access
+
+            rerank = make_rerank(docs, pdf_access(db, sha, pham_vi_truy_cap), metadata)
         return dict(
             sha256=sha,
             kich_thuoc_bytes=size,
             trang=pages,
             tong_so_doan=len(chunks),
-            goi_y=goi_y.suggest(db, pages, docs),
+            goi_y=goi_y.suggest(db, pages, docs, rerank=rerank),
+            **metadata,
         )
 
 
@@ -413,7 +425,12 @@ def reject(key: UUID, body: Reason, db: DB, user: Reviewer):
 @router.post("/{key}/xem-tac-dong")
 def preview(key: UUID, db: DB, user: Staff):
     lock(db, shared=True)
-    data = kho.impact(db, version(db, key))
+    doc = version(db, key)
+    data = kho.impact(db, doc)
+    if cfg.BAT_D8_AI and cfg.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
+        from ung_dung.vong_doi_tai_lieu.ai_nghiep_vu import saved
+
+        data["tac_dong_qa_ai"] = saved(db, doc, data["preview_hash"])
     data["cau_hoi"] = (
         {
             str(r["ma_qa"]): r["cau_hoi"]

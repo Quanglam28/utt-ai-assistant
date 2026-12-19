@@ -268,6 +268,59 @@
   }
 }
 
+.d8 .ai-toolbar, .d8 .ai-access, .d8 .ai-question, .d8 .impact-counts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: space-between;
+}
+.d8 .impact-counts {
+  font-size: 12px;
+  color: #53677f;
+  justify-content: flex-start;
+  gap: 4px 18px;
+}
+.d8 .impact-counts:empty, .d8 .ai-info:empty { display: none; }
+.d8 .ai-access label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.d8 .ai-access select { width: auto; max-width: 100%; margin: 0; }
+.d8 .ai-source, .d8 .ai-label {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 3px 8px;
+  background: #edf3fa;
+  color: #315577;
+  font-size: 12px;
+  font-weight: 600;
+}
+.d8 .ai-label[data-label='MAU_THUAN_TRUC_TIEP'] { color: #a0273c; background: #ffedf0; }
+.d8 .ai-label[data-label='CAN_BO_SUNG_PHAM_VI'] { color: #8a4908; background: #fff2d9; }
+.d8 .ai-qa { border-top: 1px solid #e4eaf1; padding-top: 12px; }
+.d8 .ai-info { font-size: 12px; margin: 8px 0; line-height: 1.7; }
+.d8 .ai-info strong { font-weight: 600; }
+.d8 .ai-qa li { padding: 12px 0; border-bottom: 1px solid #e7ecf3; }
+.d8 .ai-question b { flex: 1 1 260px; font-size: 13px; }
+.d8 .ai-qa small { color: #53677f; }
+.d8 .ai-reason { margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.d8 .ai-qa details { margin: 5px 0 0; padding: 0; background: transparent; }
+.d8 .ai-qa summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #235f98;
+  list-style: none;
+}
+.d8 .ai-qa details[open] svg { transform: rotate(180deg); }
+.d8 .ai-qa blockquote {
+  margin: 7px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid #c4d7eb;
+  color: #334e69;
+}
+.d8 .candidate > div { min-width: 0; }
+.d8 .ai-short { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 .d8 .ocr-strip {
   display: flex;
   align-items: center;
