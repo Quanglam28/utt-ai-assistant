@@ -80,7 +80,8 @@ import {
   UserCheck,
   Wifi,
   WifiOff,
-  Ticket
+  Ticket,
+  Search
 } from 'lucide-react';
 import { dich_vu_api } from '../../dich_vu/dich_vu_api';
 import {
@@ -98,6 +99,7 @@ const KHOA_LUU_LIVE_CHAT = 'utt_live_chat_session_v1';
 import type { ThongTinNguoiDung } from './BieuMauChaoMung';
 const ChaoTuyenSinh = React.lazy(() => import('./XetTuyenThu').then(m => ({default: m.ChaoTuyenSinh})));
 const XetTuyenThu = React.lazy(() => import('./XetTuyenThu').then(m => ({default: m.XetTuyenThu})));
+const TraCuuHoSo = React.lazy(() => import('./TraCuuHoSo').then(m => ({default: m.TraCuuHoSo})));
 import { useTuyenSinh } from '../../dich_vu/tuyen_sinh';
 
 interface PropsManHinhTroChuyen {
@@ -118,6 +120,10 @@ const DANH_MUC_DOI_TUONG = [
   { ma: 'CAN_BO', ten: 'Cán bộ nhà trường', icon: Building2 },
   { ma: 'KHAC', ten: 'Khách vãng lai', icon: Users },
 ];
+
+// Nhóm vai trò tuyển sinh được hiển thị màn chào mừng & Xét tuyển thử
+const VAI_TRO_TUYEN_SINH = new Set(['HOC_SINH_THPT', 'THI_SINH']);
+const la_vai_tro_tuyen_sinh = (ma?: string) => Boolean(ma && VAI_TRO_TUYEN_SINH.has(ma));
 
 export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   lienHe,
@@ -328,7 +334,11 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   // Khi thay đổi đối tượng từ ngoài hoặc từ menu
   useEffect(() => {
     if (doi_tuong_hien_tai && doi_tuong_hien_tai !== doi_tuong) {
+      const tu_khong_ts_sang_ts = !la_vai_tro_tuyen_sinh(doi_tuong) && la_vai_tro_tuyen_sinh(doi_tuong_hien_tai);
       setDoiTuong(doi_tuong_hien_tai);
+      if (tu_khong_ts_sang_ts && !che_do_live_chat) {
+        setView('welcome');
+      }
     }
   }, [doi_tuong_hien_tai]);
 
@@ -497,10 +507,14 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   };
 
   const xu_ly_chuyen_doi_tuong = (ma_moi: string) => {
+    const tu_khong_ts_sang_ts = !la_vai_tro_tuyen_sinh(doi_tuong) && la_vai_tro_tuyen_sinh(ma_moi);
     setDoiTuong(ma_moi);
     setMoMenuDoiTuong(false);
     if (onDoiDoiTuong) {
       onDoiDoiTuong(ma_moi);
+    }
+    if (tu_khong_ts_sang_ts && !che_do_live_chat) {
+      setView('welcome');
     }
 
     // Bổ sung tin nhắn thông báo chuyển đổi vai trò
@@ -613,23 +627,44 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
 
   const thong_tin_hien_tai = DANH_MUC_DOI_TUONG.find((d) => d.ma === doi_tuong) || DANH_MUC_DOI_TUONG[2];
   const IconHienTai = thong_tin_hien_tai.icon;
-  const ts = useTuyenSinh(doi_tuong === 'THI_SINH' && !che_do_live_chat);
-  const [view, setView] = useState<'welcome' | 'chat' | 'wizard'>(
-    lienHe?.doi_tuong === 'THI_SINH' ? 'welcome' : 'chat'
+  const la_tuyen_sinh = la_vai_tro_tuyen_sinh(doi_tuong);
+  const ts = useTuyenSinh(la_tuyen_sinh && !che_do_live_chat);
+  const [view, setView] = useState<'welcome' | 'chat' | 'wizard' | 'lookup'>(
+    la_vai_tro_tuyen_sinh(doi_tuong_hien_tai) ? 'welcome' : 'chat'
   );
+  const [lookupCode, setLookupCode] = useState<string>('');
   useEffect(() => {
-    if (doi_tuong !== 'THI_SINH' || che_do_live_chat) setView('chat');
-  }, [doi_tuong, che_do_live_chat]);
+    if (!la_tuyen_sinh || che_do_live_chat) setView('chat');
+  }, [la_tuyen_sinh, che_do_live_chat]);
   const chat = () => setView('chat');
   const wizard = () => setView('wizard');
+  const openLookup = (code?: string) => {
+    if (typeof code === 'string') setLookupCode(code);
+    setView('lookup');
+  };
 
   return (
     <>
     <React.Suspense fallback={<p className="m-auto text-sm">Đang tải…</p>}>
     {ts === undefined && view === 'welcome' && <p className="m-auto text-sm">Đang tải…</p>}
-    {ts && view === 'welcome' && <ChaoTuyenSinh chat={chat} start={wizard}/>}
+    {ts && view === 'welcome' && <ChaoTuyenSinh chat={chat} start={wizard} lookup={() => openLookup('')}/>}
+    {ts && view === 'lookup' && (
+      <div className="ts-host">
+        <TraCuuHoSo
+          config={ts}
+          initialCode={lookupCode}
+          initialPhone={lienHe?.so_dien_thoai || ''}
+          back={chat}
+          onLiveChat={() => {
+            chat();
+            void xu_ly_bat_dau_live_chat();
+          }}
+        />
+      </div>
+    )}
     {ts && <div className={view === 'wizard' ? 'ts-host' : 'hidden'}>
       <XetTuyenThu config={ts} info={lienHe} session={khoa_phien} back={chat} waiting={dang_tai}
+        onLookup={c => openLookup(c)}
         ask={q => { chat(); void xu_ly_gui_cau_hoi(q); }}/>
     </div>}
     </React.Suspense>
@@ -803,7 +838,16 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
       )}
 
       {/* 1. KHU VỰC DANH SÁCH TIN NHẮN (Cuộn mượt) */}
-      {ts && <button className="ts-strip" onClick={wizard}><GraduationCap size={16}/> Xét tuyển thử · Bắt đầu →</button>}
+      {ts && (
+        <div className="ts-strip-bar">
+          <button type="button" className="ts-strip" onClick={wizard}>
+            <GraduationCap size={15}/> Xét tuyển thử
+          </button>
+          <button type="button" className="ts-strip" onClick={() => openLookup('')}>
+            <Search size={14}/> Tra cứu hồ sơ
+          </button>
+        </div>
+      )}
       <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
         {che_do_live_chat ? (
           <>
@@ -875,7 +919,10 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         ) : (
           danh_sach_tin_nhan.map((msg) => {
           const la_tro_ly = msg.vai_tro === 'tro_ly';
-          const la_thieu_can_cu = msg.co_trang_thai === 'THIEU_CAN_CU';
+          const la_tra_cuu_ho_so = msg.nguon_sinh_tra_loi === 'TRA_CUU_HO_SO';
+          const la_tu_van_tuyen_sinh = msg.nguon_sinh_tra_loi === 'TU_VAN_TUYEN_SINH';
+          const la_thieu_can_cu =
+            msg.co_trang_thai === 'THIEU_CAN_CU' && !la_tra_cuu_ho_so && !la_tu_van_tuyen_sinh;
           const la_loi_dich_vu = msg.co_trang_thai === 'LOI_DICH_VU';
 
           return (
@@ -931,9 +978,9 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                   <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>
                 )}
 
-                {/* Nút mở nhanh Live Chat khi thiếu căn cứ */}
-                {la_thieu_can_cu && (
-                  <div className="mt-2.5">
+                {/* Nút mở nhanh Live Chat khi thiếu căn cứ hoặc tư vấn tuyển sinh mềm */}
+                {(la_thieu_can_cu || la_tu_van_tuyen_sinh) && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={xu_ly_bat_dau_live_chat}
@@ -946,6 +993,23 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                         <Headset className="w-3.5 h-3.5" />
                       )}
                       <span>Liên hệ Cán bộ tư vấn (Live Chat)</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Nút mở nhanh màn hình Tra cứu hồ sơ sau khi nhắn mã HS-UTT-... */}
+                {la_tra_cuu_ho_so && ts && (
+                  <div className="mt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const m = msg.noi_dung.match(/\bHS-UTT-\d{4}-[A-Z0-9]{4,8}\b/i);
+                        openLookup(m ? m[0].toUpperCase() : '');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#C2410C] text-[11px] font-semibold transition-colors cursor-pointer"
+                    >
+                      <Search className="w-3.5 h-3.5" />
+                      <span>Tra cứu hồ sơ (nhập SĐT xem điểm)</span>
                     </button>
                   </div>
                 )}

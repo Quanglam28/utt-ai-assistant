@@ -14,7 +14,20 @@
 .ts .ts-outline,.ts .ts-link { color:#bd4503 }
 .ts .ts-outline { border:1px solid #ffc591 }
 .ts .ts-outline:hover, .ts-strip:hover { background:#ffedd8 }
+.ts-strip-bar { flex:none; display:flex; background:white; border-bottom:1px solid #faddc4 }
+.ts-strip-bar .ts-strip { flex:1; border-bottom:0; padding:8px 6px }
+.ts-strip-bar .ts-strip+.ts-strip { border-left:1px solid #faddc4 }
 .ts-strip { flex:none; background:white; width:100%; border-bottom:1px solid #faddc4; padding:8px; font-size:12px; color:#bf4805 }
+.ts-welcome-lookup { margin-top:12px; width:100% }
+.ts-lookup-card { border:1px solid var(--line); border-radius:14px; padding:14px; background:white }
+.ts-timeline { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:10px 8px; border-radius:11px; background:#fff9f2; border:1px solid #ffe0c2 }
+.ts-timeline li { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; font-size:11px; color:#6b7c93; font-weight:600; line-height:1.25 }
+.ts-timeline li.done { color:#bf4805 }
+.ts-timeline .ts-dot { display:flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:999px; background:#eef2f7; color:#7c8da3 }
+.ts-timeline li.done .ts-dot { background:#ffe8d2; color:#d84d04 }
+.ts-staff-note { padding:11px 12px; border-radius:11px; background:#fff6ec; border-left:3px solid #f26409; color:#152e50 }
+.ts-staff-note b { font-size:12.5px; color:#b84304 }
+.ts-staff-note p { margin-top:4px; color:#152e50; white-space:pre-wrap }
 .ts-row,.ts-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
 .ts-welcome,.ts-host,.ts-wizard { flex:1; min-height:0; display:flex; flex-direction:column; background:white }
 .ts-welcome { text-align:center; overflow:auto; background:linear-gradient(#fff6eb,#fff 54%); padding:24px }

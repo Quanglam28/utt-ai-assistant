@@ -94,6 +94,7 @@ def test_disabled(monkeypatch):
         ("POST", BASE + "cham-thu"),
         ("POST", BASE + "ocr-bang-diem"),
         ("POST", SUBMIT),
+        ("GET", SUBMIT + "/tra-cuu?ma_ho_so=HS-UTT-2026-ABCD"),
         ("GET", STAFF),
         ("GET", STAFF + "/1"),
         ("PATCH", STAFF + "/1"),
@@ -414,3 +415,142 @@ def test_rollback(client, monkeypatch):
         assert client.post(SUBMIT, json=dict(FORM, ma_tep_tam=token)).status_code == 503
     assert client.post(SUBMIT, json=dict(FORM, ma_tep_tam=token)).status_code == 201
     assert client.get(STAFF, headers=auth("boss")).json()["tong"] == 1
+
+
+def test_public_lookup_and_pii_masking(client, monkeypatch):
+    monkeypatch.setattr(ocr, "binary", lambda: None)
+    token = upload(client).json()["ma_tep_tam"]
+    payload = dict(
+        FORM,
+        ho_ten="Nguyễn Văn An",
+        so_dien_thoai="0912345678",
+        email="an.private@example.test",
+        nhom_nganh_quan_tam="Công nghệ thông tin",
+        ma_tep_tam=token,
+    )
+    created = client.post(SUBMIT, json=payload)
+    assert created.status_code == 201
+    code = created.json()["ma_ho_so"]
+
+    staff = auth("author")
+    hs_id = client.get(STAFF, params={"tu_khoa": code}, headers=staff).json()["danh_sach"][0]["id"]
+    note = "Đã tiếp nhận hồ sơ, đang đối chiếu bảng quy đổi."
+    assert (
+        client.patch(
+            f"{STAFF}/{hs_id}",
+            json={"trang_thai": "DANG_RA_SOAT", "ghi_chu_can_bo": note},
+            headers=staff,
+        ).status_code
+        == 200
+    )
+
+    # 1. Tra cứu chỉ với mã hồ sơ (viết thường + khoảng trắng) -> che toàn bộ PII
+    r_no_phone = client.get(SUBMIT + "/tra-cuu", params={"ma_ho_so": f"  {code.lower()}  "})
+    assert r_no_phone.status_code == 200
+    body = r_no_phone.json()
+    assert body["ma_ho_so"] == code
+    assert body["trang_thai"] == "DANG_RA_SOAT"
+    assert body["nhan_trang_thai"] == "Đang rà soát"
+    assert body["ghi_chu_can_bo"] == note
+    assert body["da_xac_thuc_sdt"] is False
+    assert len(body["lich_su"]) == 2
+    for forbidden in ("email", "so_dien_thoai", "ho_ten", "ho_ten_che", "tong_diem", "ten_tep_minh_chung", "can_bo_phu_trach"):
+        assert forbidden not in body
+    for item in body["lich_su"]:
+        assert "nguoi_thuc_hien" not in item
+    raw = json.dumps(body, ensure_ascii=False)
+    for secret in ("0912345678", "an.private@example.test", "Nguyễn Văn An", "author"):
+        assert secret not in raw
+
+    # 2. Sai SĐT -> vẫn không trả điểm hay tên
+    r_wrong = client.get(SUBMIT + "/tra-cuu", params={"ma_ho_so": code, "so_dien_thoai": "0988888888"})
+    assert r_wrong.status_code == 200 and r_wrong.json()["da_xac_thuc_sdt"] is False
+    assert "tong_diem" not in r_wrong.json()
+
+    # 3. Đúng SĐT (chuẩn hóa +84 / khoảng trắng / gạch ngang) -> trả điểm + họ tên che, vẫn chặn email/SĐT gốc
+    r_ok = client.get(SUBMIT + "/tra-cuu", params={"ma_ho_so": code, "so_dien_thoai": "+84 912-345-678"})
+    assert r_ok.status_code == 200
+    ok_body = r_ok.json()
+    assert ok_body["da_xac_thuc_sdt"] is True
+    assert ok_body["ho_ten_che"] == "Nguyễn *** An"
+    assert ok_body["tong_diem"] == 24
+    assert ok_body["to_hop_mon"] == "A01"
+    assert ok_body["co_anh_minh_chung"] is True
+    assert "email" not in ok_body and "so_dien_thoai" not in ok_body
+
+    # 4. Mã không tồn tại -> 404
+    assert client.get(SUBMIT + "/tra-cuu", params={"ma_ho_so": "HS-UTT-2026-ZZZZ"}).status_code == 404
+
+
+def test_chat_lookup_and_soft_admission_advising(client, monkeypatch):
+    monkeypatch.setattr(ocr, "binary", lambda: None)
+    created = client.post(
+        SUBMIT,
+        json=dict(
+            FORM,
+            ho_ten="Trần Minh Khôi",
+            so_dien_thoai="0933333333",
+            email="khoi@example.test",
+            nhom_nganh_quan_tam="Công nghệ thông tin",
+        ),
+    )
+    assert created.status_code == 201
+    code = created.json()["ma_ho_so"]
+    staff = auth("author")
+    hs_id = client.get(STAFF, params={"tu_khoa": code}, headers=staff).json()["danh_sach"][0]["id"]
+    client.patch(
+        f"{STAFF}/{hs_id}",
+        json={"trang_thai": "DANG_RA_SOAT", "ghi_chu_can_bo": "Cán bộ đang kiểm tra nguyện vọng CNTT."},
+        headers=staff,
+    )
+
+    # 1. Nhắn trực tiếp mã hồ sơ thật vào khung chat (0 HTTP/Gemini)
+    r_hit = client.post(
+        "/api/v1/cau-hoi",
+        json={"cau_hoi": f"Kiểm tra giúp em hồ sơ {code.lower()}", "doi_tuong": "HOC_SINH_THPT"},
+    )
+    assert r_hit.status_code == 200
+    j_hit = r_hit.json()
+    assert j_hit["co_trang_thai"] == "DA_TRA_LOI"
+    assert j_hit["nguon_sinh_tra_loi"] == "TRA_CUU_HO_SO"
+    ans = j_hit["noi_dung_cau_tra_loi"]
+    assert code in ans and "Đang rà soát" in ans and "Cán bộ đang kiểm tra nguyện vọng CNTT." in ans
+    for pii in ("0933333333", "khoi@example.test", "Trần Minh Khôi", "author"):
+        assert pii not in ans
+
+    # 2. Nhắn mã hồ sơ không tồn tại
+    r_miss = client.post(
+        "/api/v1/cau-hoi",
+        json={"cau_hoi": "Tra cứu HS-UTT-2026-9999 giúp mình", "doi_tuong": "THI_SINH"},
+    )
+    assert r_miss.status_code == 200
+    j_miss = r_miss.json()
+    assert j_miss["co_trang_thai"] == "DA_TRA_LOI"
+    assert j_miss["nguon_sinh_tra_loi"] == "TRA_CUU_HO_SO"
+    assert "HS-UTT-2026-9999" in j_miss["noi_dung_cau_tra_loi"]
+
+    # 3. Nhắn câu tư vấn điểm SPT/CNTT khi chưa có điểm chuẩn riêng
+    r_adv = client.post(
+        "/api/v1/cau-hoi",
+        json={
+            "cau_hoi": "Với 26,0/30 điểm theo phương thức Đánh giá năng lực SPT, UTT có thể tư vấn giúp tôi về nhóm ngành Công nghệ thông tin không?",
+            "doi_tuong": "HOC_SINH_THPT",
+        },
+    )
+    assert r_adv.status_code == 200
+    j_adv = r_adv.json()
+    assert j_adv["co_trang_thai"] == "DA_TRA_LOI"
+    assert j_adv["nguon_sinh_tra_loi"] == "TU_VAN_TUYEN_SINH"
+    adv_text = j_adv["noi_dung_cau_tra_loi"]
+    assert "26,0/30" in adv_text and "SPT" in adv_text and "Công nghệ thông tin" in adv_text
+    assert "Không tìm thấy đoạn văn bản căn cứ nào" not in adv_text
+    assert "chưa cập nhật bảng điểm chuẩn chính thức" in adv_text.lower()
+
+    # 4. Câu hỏi quy chế không liên quan tuyển sinh vẫn giữ THIEU_CAN_CU như cũ
+    r_other = client.post(
+        "/api/v1/cau-hoi",
+        json={"cau_hoi": "Lịch thi cuối kỳ môn Vũ trụ học năm 2099 là ngày nào?", "doi_tuong": "SINH_VIEN"},
+    )
+    assert r_other.status_code == 200
+    assert r_other.json()["co_trang_thai"] == "THIEU_CAN_CU"
+    assert r_other.json().get("nguon_sinh_tra_loi") != "TU_VAN_TUYEN_SINH"

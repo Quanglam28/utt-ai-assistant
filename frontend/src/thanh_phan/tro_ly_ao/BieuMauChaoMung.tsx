@@ -10,6 +10,8 @@ export interface ThongTinNguoiDung {
 }
 
 interface PropsBieuMauChaoMung {
+  thong_tin_cu?: ThongTinNguoiDung;
+  doi_tuong_cu?: string;
   onHoanThanh: (thong_tin: ThongTinNguoiDung) => void;
   onCheDoKhach: (doi_tuong?: string) => void;
 }
@@ -22,14 +24,18 @@ interface PropsBieuMauChaoMung {
  * 3. Họa tiết chân trang: Đường lượn sóng mềm mại kết hợp biểu tượng Tàu cao tốc & Cầu dây văng
  */
 export const BieuMauChaoMung: React.FC<PropsBieuMauChaoMung> = ({
+  thong_tin_cu,
+  doi_tuong_cu,
   onHoanThanh,
   onCheDoKhach,
 }) => {
-  const [ho_va_ten, setHoVaTen] = useState('');
-  const [so_dien_thoai, setSoDienThoai] = useState('');
-  const [doi_tuong, setDoiTuong] = useState('SINH_VIEN');
-  const [email, setEmail] = useState('');
-  const [dong_y_dieu_khoan, setDongYDieuKhoan] = useState(false);
+  const [ho_va_ten, setHoVaTen] = useState(
+    thong_tin_cu?.ho_va_ten && thong_tin_cu.ho_va_ten !== 'Bạn' ? thong_tin_cu.ho_va_ten : ''
+  );
+  const [so_dien_thoai, setSoDienThoai] = useState(thong_tin_cu?.so_dien_thoai || '');
+  const [doi_tuong, setDoiTuong] = useState(thong_tin_cu?.doi_tuong || doi_tuong_cu || 'SINH_VIEN');
+  const [email, setEmail] = useState(thong_tin_cu?.email || '');
+  const [dong_y_dieu_khoan, setDongYDieuKhoan] = useState(Boolean(thong_tin_cu));
   const [thong_bao_loi, setThongBaoLoi] = useState<string | null>(null);
 
   // 7 Nhóm đối tượng chuẩn hóa phục vụ RAG cá nhân hóa

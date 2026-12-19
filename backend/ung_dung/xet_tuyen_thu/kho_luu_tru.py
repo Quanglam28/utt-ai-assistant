@@ -1,6 +1,7 @@
 """Lưu trạng thái và nhật ký trong cùng giao dịch. Không ghi thông tin thí sinh ra log."""
 
 import json
+import re
 import secrets
 from typing import get_args
 
@@ -10,6 +11,30 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from . import nghiep_vu as nv
 from . import ocr_bang_diem as ocr
+
+NHAN_TRANG_THAI = {
+    "MOI_GUI": "Mới gửi",
+    "DANG_RA_SOAT": "Đang rà soát",
+    "DU_DIEU_KIEN_SO_BO": "Đủ điều kiện sơ bộ",
+    "CAN_BO_SUNG": "Cần bổ sung",
+    "DA_TU_VAN": "Đã tư vấn",
+}
+
+
+def _chuan_hoa_sdt(sdt: str | None) -> str:
+    digits = re.sub(r"\D+", "", sdt or "")
+    if digits.startswith("84") and len(digits) >= 10:
+        digits = "0" + digits[2:]
+    return digits
+
+
+def _che_ho_ten(ho_ten: str | None) -> str:
+    parts = [p for p in (ho_ten or "").strip().split() if p]
+    if len(parts) >= 3:
+        return f"{parts[0]} *** {parts[-1]}"
+    if len(parts) == 2:
+        return f"{parts[0]} ***"
+    return "***"
 
 
 def query(db, sql, **args):
@@ -160,3 +185,59 @@ def update(db, key, change, staff):
     result = detail(db, key)
     db.commit()
     return result
+
+
+def lookup(db, ma_ho_so: str, so_dien_thoai: str | None = None):
+    code = (ma_ho_so or "").strip().upper()
+    if not code:
+        raise HTTPException(404, "Không tìm thấy hồ sơ tuyển sinh phù hợp.")
+    row = query(
+        db,
+        """SELECT id, ma_ho_so, ho_ten, so_dien_thoai, phuong_thuc, to_hop_mon,
+                  diem_goc, diem_uu_tien, tong_diem, nhom_nganh_quan_tam,
+                  trang_thai, ghi_chu_can_bo, ten_tep_minh_chung, tao_luc, cap_nhat_luc
+           FROM public.ho_so_tuyen_sinh
+           WHERE upper(ma_ho_so) = :code""",
+        code=code,
+    ).first()
+    if not row:
+        raise HTTPException(
+            404,
+            f"Không tìm thấy hồ sơ tuyển sinh có mã {code}. Vui lòng kiểm tra lại mã hồ sơ.",
+        )
+    logs = [
+        dict(r)
+        for r in query(
+            db,
+            """SELECT trang_thai_cu, trang_thai_moi, ghi_chu, thoi_gian
+               FROM public.lich_su_ho_so_tuyen_sinh
+               WHERE ho_so_id = :k
+               ORDER BY id""",
+            k=row["id"],
+        )
+    ]
+    sdt_nhap = _chuan_hoa_sdt(so_dien_thoai)
+    da_xac_thuc = bool(sdt_nhap and sdt_nhap == _chuan_hoa_sdt(row["so_dien_thoai"]))
+    res = {
+        "ma_ho_so": row["ma_ho_so"],
+        "trang_thai": row["trang_thai"],
+        "nhan_trang_thai": NHAN_TRANG_THAI.get(row["trang_thai"], row["trang_thai"]),
+        "phuong_thuc": row["phuong_thuc"],
+        "nhom_nganh_quan_tam": row["nhom_nganh_quan_tam"],
+        "ghi_chu_can_bo": row["ghi_chu_can_bo"],
+        "tao_luc": row["tao_luc"],
+        "cap_nhat_luc": row["cap_nhat_luc"],
+        "lich_su": logs,
+        "da_xac_thuc_sdt": da_xac_thuc,
+    }
+    if da_xac_thuc:
+        res.update(
+            ho_ten_che=_che_ho_ten(row["ho_ten"]),
+            to_hop_mon=row["to_hop_mon"],
+            tong_diem=float(row["tong_diem"]),
+            diem_goc=float(row["diem_goc"]),
+            diem_uu_tien=float(row["diem_uu_tien"]),
+            thang_diem=nv.THANG.get(row["phuong_thuc"], 30),
+            co_anh_minh_chung=bool(row["ten_tep_minh_chung"]),
+        )
+    return res

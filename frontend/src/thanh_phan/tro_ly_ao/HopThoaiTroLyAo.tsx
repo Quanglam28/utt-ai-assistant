@@ -28,6 +28,7 @@ export const HopThoaiTroLyAo: React.FC<PropsHopThoai> = ({ mac_dinh_mo = true })
     setLienHe(thong_tin);
     setTenNguoiDung(thong_tin.ho_va_ten);
     setDoiTuong(thong_tin.doi_tuong || 'SINH_VIEN');
+    setKhoaLamMoi((k) => k + 1);
     setManHinh('tro_chuyen');
   };
 
@@ -85,6 +86,8 @@ export const HopThoaiTroLyAo: React.FC<PropsHopThoai> = ({ mac_dinh_mo = true })
           {/* B. THÂN CHATBOX: CHUYỂN ĐỔI GIỮA CHÀO MỪNG VÀ HỘI THOẠI */}
           {man_hinh === 'chao_mung' ? (
             <BieuMauChaoMung
+              thong_tin_cu={lienHe}
+              doi_tuong_cu={doi_tuong}
               onHoanThanh={xu_ly_hoan_thanh_bieu_mau}
               onCheDoKhach={xu_ly_che_do_khach}
             />

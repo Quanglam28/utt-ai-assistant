@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, CircleCheck, ClipboardList,
-  Copy, FileImage, GraduationCap, Layers, MessageCircle, Sparkles, X } from 'lucide-react';
+  Copy, FileImage, GraduationCap, Layers, MessageCircle, Search, Sparkles, X } from 'lucide-react';
 import type { ThongTinNguoiDung } from './BieuMauChaoMung';
 import { BieuTuongCauUTT } from '../bieu_tuong/LogoUTT';
 import { DoiChieu, so, ten, TongDiem } from '../tuyen_sinh/TomTat';
@@ -24,9 +24,18 @@ interface Props {
   back: () => void;
   ask: (q: string) => void;
   waiting: boolean;
+  onLookup?: (code: string) => void;
 }
 
-export function ChaoTuyenSinh({ chat, start }: { chat: () => void; start: () => void }) {
+export function ChaoTuyenSinh({
+  chat,
+  start,
+  lookup,
+}: {
+  chat: () => void;
+  start: () => void;
+  lookup?: () => void;
+}) {
   return <section className="ts ts-welcome">
     <div>
       <BieuTuongCauUTT className="mx-auto h-14 w-16" mau_sac="#ed6109" />
@@ -39,11 +48,16 @@ export function ChaoTuyenSinh({ chat, start }: { chat: () => void; start: () => 
         <button className="ts-link" onClick={start}>Bắt đầu <ArrowRight size={16}/></button>
         <GraduationCap aria-hidden="true" size={100}/>
       </article>
+      {lookup && (
+        <button type="button" className="ts-outline ts-welcome-lookup" onClick={lookup}>
+          <Search size={15}/> Tra cứu tiến trình hồ sơ
+        </button>
+      )}
     </div>
   </section>;
 }
 
-export function XetTuyenThu({ config: c, info, session, back, ask, waiting }: Props) {
+export function XetTuyenThu({ config: c, info, session, back, ask, waiting, onLookup }: Props) {
   const [step, setStep] = useState(0);
   const [method, choose] = useState('');
   const [combo, setCombo] = useState('');
@@ -214,6 +228,9 @@ export function XetTuyenThu({ config: c, info, session, back, ask, waiting }: Pr
               try { await navigator.clipboard.writeText(code); setCopied(true); }
               catch { setError('Hãy chọn mã hồ sơ để sao chép thủ công.'); }
             }}><strong>{code}</strong><Copy size={14}/>{copied ? 'Đã chép' : 'Sao chép mã'}</button>
+            {onLookup && <button type="button" className="ts-link" onClick={() => onLookup(code)}>
+              <Search size={14}/> Xem tiến trình hồ sơ <ArrowRight size={14}/>
+            </button>}
           </div>}
           <h3>{ten(pt)} {combo && '· ' + combo}</h3>
           <TongDiem data={result} max={pt.thang_diem}/>

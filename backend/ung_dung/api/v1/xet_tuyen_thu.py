@@ -93,6 +93,15 @@ def submit(body: nv.HoSo, db: DB):
     return store.create(db, body, nv.cham(body, nv.danh_muc(db)))
 
 
+@router.get("/tuyen-sinh/ho-so/tra-cuu")
+def lookup(
+    db: DB,
+    ma_ho_so: str = Query(..., min_length=6, max_length=40),
+    so_dien_thoai: str | None = Query(None, max_length=30),
+):
+    return store.lookup(db, ma_ho_so, so_dien_thoai)
+
+
 @router.get(STAFF)
 def listing(
     db: DB,

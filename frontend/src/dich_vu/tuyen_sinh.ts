@@ -64,6 +64,31 @@ export interface ChiTiet extends Dong, Diem, Omit<BangDiem, 'bang_diem'> {
   lich_su: { id: number; trang_thai_cu: TrangThai | null; trang_thai_moi: TrangThai;
     ghi_chu: string | null; nguoi_thuc_hien: string; thoi_gian: string }[];
 }
+export interface LichSuCongKhai {
+  trang_thai_cu: TrangThai | null;
+  trang_thai_moi: TrangThai;
+  ghi_chu: string | null;
+  thoi_gian: string;
+}
+export interface TraCuuHoSo {
+  ma_ho_so: string;
+  trang_thai: TrangThai;
+  nhan_trang_thai: string;
+  phuong_thuc: string;
+  nhom_nganh_quan_tam: string | null;
+  ghi_chu_can_bo: string | null;
+  tao_luc: string;
+  cap_nhat_luc: string;
+  lich_su: LichSuCongKhai[];
+  da_xac_thuc_sdt: boolean;
+  ho_ten_che?: string;
+  to_hop_mon?: string | null;
+  tong_diem?: number;
+  diem_goc?: number;
+  diem_uu_tien?: number;
+  thang_diem?: number;
+  co_anh_minh_chung?: boolean;
+}
 
 // Router bị loại khỏi OpenAPI khi tắt. Dùng chung yêu cầu khi React StrictMode dựng lại component.
 let pending: Promise<CauHinh | null> | undefined;
@@ -107,6 +132,11 @@ export const tuyenSinh = {
   },
   async gui(data: BangDiem & LienHe & { dong_y_lien_he: true; ma_tep_tam?: string; phien_chat_id?: string }) {
     return (await api.post<{ma_ho_so: string}>('/tuyen-sinh/ho-so', data)).data;
+  },
+  async traCuu(ma_ho_so: string, so_dien_thoai?: string) {
+    const params: Record<string, string> = { ma_ho_so: ma_ho_so.trim().toUpperCase() };
+    if (so_dien_thoai?.trim()) params.so_dien_thoai = so_dien_thoai.trim();
+    return (await api.get<TraCuuHoSo>('/tuyen-sinh/ho-so/tra-cuu', { params })).data;
   },
   async danhSach(token: string, params: Record<string, string | number>, signal: AbortSignal) {
     return (await api.get<DanhSach>(canBo, { headers: auth(token), params, signal })).data;

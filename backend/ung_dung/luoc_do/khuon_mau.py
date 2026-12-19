@@ -288,7 +288,17 @@ class PhanHoiCoNguon(PhanHoiCauTraLoi):
 
 
 class PhanHoiD8(PhanHoiCoNguon):
-    nguon_sinh_tra_loi: Optional[Literal["D8_AI_CHAT", "D8_TRICH_DOAN_GOC", "D6_AI_CHAT", "D7_AI_CHAT", "XEM_NGUON"]] = None
+    nguon_sinh_tra_loi: Optional[
+        Literal[
+            "D8_AI_CHAT",
+            "D8_TRICH_DOAN_GOC",
+            "D6_AI_CHAT",
+            "D7_AI_CHAT",
+            "XEM_NGUON",
+            "TRA_CUU_HO_SO",
+            "TU_VAN_TUYEN_SINH",
+        ]
+    ] = None
     chat_nguon_gon: bool = False
     phien_ban_d8_id: Optional[UUID] = None
     sha256_d8: Optional[str] = None

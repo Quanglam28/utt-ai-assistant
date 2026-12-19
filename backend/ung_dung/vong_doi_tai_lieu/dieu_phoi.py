@@ -20,7 +20,7 @@ from ung_dung.tien_ich.bao_mat import (
 from . import ai_nghiep_vu, chi_muc, kho, nguon_chat, tep
 
 
-def respond(db, req, hit=None, summary=None, *, source_reply=None):
+def respond(db, req, hit=None, summary=None, *, source_reply=None, custom_reply=None):
     target = req.doi_tuong or "KHAC"
     session = (
         db.query(PhienHoiThoai).filter_by(khoa_phien=req.khoa_phien).first()
@@ -37,8 +37,13 @@ def respond(db, req, hit=None, summary=None, *, source_reply=None):
     db.add(TinNhan(**common, vai_tro="nguoi_dung", noi_dung=req.cau_hoi))
     db.flush()
     refs, extra = [], {}
-    if source_reply:
+    intent_tag = None
+    if custom_reply:
+        body, status, intent_tag = custom_reply
+        extra["nguon_sinh_tra_loi"] = intent_tag
+    elif source_reply:
         body, status = source_reply, "DA_TRA_LOI"
+        intent_tag = "XEM_NGUON"
         extra["nguon_sinh_tra_loi"] = "XEM_NGUON"
     elif hit:
         coverage, _, doc, chunk = hit
@@ -53,7 +58,7 @@ def respond(db, req, hit=None, summary=None, *, source_reply=None):
         vai_tro="tro_ly",
         noi_dung=body,
         co_trang_thai=status,
-        y_dinh_truy_van="XEM_NGUON" if source_reply else None,
+        y_dinh_truy_van=intent_tag,
         thoi_gian_tao=datetime.now(timezone.utc),
     )
     db.add(msg)
@@ -101,7 +106,7 @@ def respond(db, req, hit=None, summary=None, *, source_reply=None):
         noi_dung_cau_tra_loi=body,
         co_trang_thai=status,
         danh_sach_trich_dan=refs,
-        chat_nguon_gon=ai_nghiep_vu.chat_enabled(),
+        chat_nguon_gon=bool(custom_reply) or ai_nghiep_vu.chat_enabled(),
         thoi_gian_xu_ly_ms=0,
         thoi_gian_tao=datetime.now(timezone.utc),
         **extra,
@@ -209,6 +214,14 @@ def question(
     allowed = xac_dinh_quyen_truy_cap_tai_lieu(user)["pham_vi_cho_phep"]
     if chat and nguon_chat.asks_source(yeu_cau.cau_hoi):
         return respond(db, yeu_cau, source_reply=nguon_chat.latest(db, yeu_cau.khoa_phien, allowed))
+    if lay_cau_hinh().BAT_XET_TUYEN_THU:
+        from ung_dung.xet_tuyen_thu import tro_ly_chat
+
+        lookup_reply = tro_ly_chat.tra_loi_tra_cuu_ho_so(db, yeu_cau.cau_hoi)
+        if lookup_reply:
+            return respond(
+                db, yeu_cau, custom_reply=(lookup_reply, "DA_TRA_LOI", "TRA_CUU_HO_SO")
+            )
     try:
         index = chi_muc.current(db)
         hit, ambiguous = index.find(yeu_cau.cau_hoi, ctx, allowed)
@@ -277,7 +290,48 @@ def question(
         if denied:
             tentative.rollback()
     if denied:
+        if lay_cau_hinh().BAT_XET_TUYEN_THU and not fallback:
+            from ung_dung.xet_tuyen_thu import tro_ly_chat
+
+            soft_reply = tro_ly_chat.tra_loi_tu_van_tuyen_sinh_mem(
+                db, yeu_cau.cau_hoi, yeu_cau.doi_tuong
+            )
+            if soft_reply:
+                return respond(
+                    db, yeu_cau, custom_reply=(soft_reply, "DA_TRA_LOI", "TU_VAN_TUYEN_SINH")
+                )
         return respond(db, yeu_cau, fallback, summary)
+    if (
+        out.co_trang_thai == "THIEU_CAN_CU"
+        and lay_cau_hinh().BAT_XET_TUYEN_THU
+    ):
+        from ung_dung.xet_tuyen_thu import tro_ly_chat
+
+        soft_reply = tro_ly_chat.tra_loi_tu_van_tuyen_sinh_mem(
+            db, yeu_cau.cau_hoi, yeu_cau.doi_tuong
+        )
+        if soft_reply:
+            kho.rows(
+                db,
+                """UPDATE public.tin_nhan SET noi_dung=:body,
+                      co_trang_thai='DA_TRA_LOI',
+                      y_dinh_truy_van='TU_VAN_TUYEN_SINH'
+                      WHERE ma_tin_nhan=:m AND vai_tro='tro_ly'""",
+                body=soft_reply,
+                m=out.ma_tin_nhan,
+            )
+            out = PhanHoiD8(
+                **{
+                    **out.model_dump(),
+                    "noi_dung_cau_tra_loi": soft_reply,
+                    "co_trang_thai": "DA_TRA_LOI",
+                    "danh_sach_trich_dan": [],
+                    "nguon_sinh_tra_loi": "TU_VAN_TUYEN_SINH",
+                    "chat_nguon_gon": True,
+                }
+            )
+            db.commit()
+            return out
     if chat:
         out = legacy_answer(db, yeu_cau, out, allowed)
     db.commit()
