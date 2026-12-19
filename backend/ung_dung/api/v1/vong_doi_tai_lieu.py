@@ -100,7 +100,7 @@ def result(db, key, user, action, reason=""):
 @router.post("/kiem-tra-pdf")
 def inspect_pdf(db: DB, user: Staff, tep_pdf: UploadFile = File(alias="tep")):
     # Chưa tạo phiên bản. Xóa tệp tạm khi kết thúc lần đọc thử.
-    with tep.extract(tep_pdf) as (_, sha, size, pages, chunks):
+    with tep.extract(tep_pdf, allow_scan=cfg.BAT_OCR_PDF_SCAN) as (_, sha, size, pages, chunks):
         docs = listing(db, user, chi_dang_hieu_luc=True)
         return dict(
             sha256=sha,
@@ -126,7 +126,7 @@ def upload(
     data = body.model_dump()
     data.update(u=actor(user), cu=body.phien_ban_cu_id, goc=None, d6=None, d8=None)
     require((body.loai == kho.NEW) == (data["cu"] is None), "Cần chọn đúng bản đích.", 422)
-    with tep.extract(tep_pdf) as (path, sha, size, pages, chunks):
+    with tep.extract(tep_pdf, allow_scan=cfg.BAT_OCR_PDF_SCAN) as (path, sha, size, pages, chunks):
         require(sha256_da_xem is None or sha256_da_xem == sha, "Tệp đã đổi. Hãy kiểm tra lại PDF.")
         lock(db)
         require(
@@ -203,11 +203,12 @@ def upload(
                    VALUES(:v,:so_trang,:van_ban,:canh_bao_scan)"""),
             [dict(p, v=data["v"]) for p in pages],
         )
-        db.execute(
-            text("""INSERT INTO d8.doan(phien_ban_id,so_trang,thu_tu,noi_dung,dieu_khoan)
-                   VALUES(:v,:so_trang,:thu_tu_doan,:noi_dung,:duong_dan_tieu_de)"""),
-            [dict(c, v=data["v"]) for c in chunks],
-        )
+        if chunks:
+            db.execute(
+                text("""INSERT INTO d8.doan(phien_ban_id,so_trang,thu_tu,noi_dung,dieu_khoan)
+                       VALUES(:v,:so_trang,:thu_tu_doan,:noi_dung,:duong_dan_tieu_de)"""),
+                [dict(c, v=data["v"]) for c in chunks],
+            )
         scan = any(p["canh_bao_scan"] for p in pages)
         rows(
             db,
@@ -331,7 +332,7 @@ def compare(key: UUID, db: DB, user: Staff):
     new = kho.content(db, key)
     diff = {}
     for kind, number, field in (("trang", "so_trang", "van_ban_tho"), ("doan", "thu_tu", "noi_dung")):
-        a, b = [{r[number]: r[field] for r in doc[kind]} for doc in (old, new)]
+        a, b = [{r[number]: r.get("van_ban_hieu_dinh") or r[field] for r in doc[kind]} for doc in (old, new)]
         diff[kind] = [
             {number: i, "cu": a.get(i), "moi": b.get(i)}
             for i in sorted(a.keys() | b.keys())
@@ -386,6 +387,10 @@ def edit(key: UUID, body: Edit, db: DB, user: Staff):
 
 def transition(key, body, db, user, status):
     checked(db, key, body, user, status != "CHO_RA_SOAT")
+    if cfg.BAT_OCR_PDF_SCAN:
+        from ung_dung.vong_doi_tai_lieu.xu_ly_ocr import ensure_idle
+
+        ensure_idle(db, key)
     rows(db, "UPDATE d8.phien_ban SET trang_thai=:s,phien_ban=phien_ban+1 WHERE id=:v", s=status, v=key)
     return result(db, key, user, status, getattr(body, "ly_do", ""))
 
@@ -469,13 +474,19 @@ def activate(db, key, user, action, reason, event):
 @router.post("/{key}/duyet-phat-hanh")
 def publish(key: UUID, body: Publish, db: DB, user: Reviewer):
     doc = checked(db, key, body, user, True)
+    if cfg.BAT_OCR_PDF_SCAN:
+        from ung_dung.vong_doi_tai_lieu.xu_ly_ocr import pending
+
+        pages = pending(db, key)
+        require(not pages, "Các trang chưa soát OCR: " + ", ".join(map(str, pages)))
     kho.check_target(db, doc)
     impact = kho.impact(db, doc)
     require(
         hmac.compare_digest(impact["preview_hash"], body.preview_hash),
         "Tác động đã thay đổi. Vui lòng xem lại.",
     )
-    require(not impact["trang_scan"] or body.da_ra_soat_scan, "Cần xác nhận các trang scan.", 422)
+    if not cfg.BAT_OCR_PDF_SCAN:
+        require(not impact["trang_scan"] or body.da_ra_soat_scan, "Cần xác nhận các trang scan.", 422)
     with tep.promote(doc):
         return publish_verified(db, key, user, body, doc, impact)
 

@@ -50,7 +50,7 @@ def verify(doc, public=True):
 
 
 @contextmanager
-def extract(upload):
+def extract(upload, *, allow_scan=False):
     name = upload.filename or ""
     if (
         not name.lower().endswith(".pdf")
@@ -74,7 +74,9 @@ def extract(upload):
             chunks = ChiaDoanTaiLieu.chia_doan_theo_dieu_khoan(pages)
         except Exception as exc:
             raise HTTPException(422, "PDF hỏng hoặc không thể đọc.") from exc
-        if not chunks or any("\x00" in p["van_ban"] for p in pages):
+        if not chunks and not (allow_scan and any(p["canh_bao_scan"] for p in pages)):
+            raise HTTPException(422, "Không trích được văn bản. Hãy OCR hoặc kiểm tra PDF.")
+        if any("\x00" in p["van_ban"] for p in pages):
             raise HTTPException(422, "Không trích được văn bản. Hãy OCR hoặc kiểm tra PDF.")
         yield path, sha, size, pages, chunks
     finally:

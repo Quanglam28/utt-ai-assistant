@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpenCheck, Clock3, Archive, History, Plus, Search, FileText } from 'lucide-react';
 import { apiD8 } from '../../dich_vu/dich_vu_api';
-import type { TaiLieuD8, DotD8 } from '../../kieu_du_lieu/mo_hinh';
+import type { TaiLieuD8, DotD8, CauHinhOcrD8 } from '../../kieu_du_lieu/mo_hinh';
 import {
   Badge,
   formatDay,
@@ -53,6 +53,7 @@ export default function QuanLyVongDoiTaiLieuD8({
   const [reload, refresh] = useState(0);
   const [loading, load] = useState(true);
   const [locked, freeze] = useState(frozen);
+  const [ocrConfig, setOcrConfig] = useState<CauHinhOcrD8 | null>(null);
   const admin = roles.includes('QUAN_TRI_VIEN');
   const review = admin || roles.includes('KIEM_DUYET_TAI_LIEU');
   useEffect(() => {
@@ -62,9 +63,10 @@ export default function QuanLyVongDoiTaiLieuD8({
     let live = true;
     load(true);
     fail('');
-    Promise.all([apiD8.danhSach(), apiD8.lichSu()])
-      .then(([data, e]) => {
+    Promise.all([apiD8.danhSach(), apiD8.lichSu(), apiD8.trangThaiOcr()])
+      .then(([data, e, config]) => {
         if (!live) return;
+        setOcrConfig(config);
         setDocs(data.sort((a, b) => (b.tao_luc || '').localeCompare(a.tao_luc || '')));
         setEvents(e);
         if (selected) {
@@ -123,10 +125,17 @@ export default function QuanLyVongDoiTaiLieuD8({
       successor && 'Bị thay bởi ' + successor,
       status(d) === 'CHO_NGAY_HIEU_LUC' && 'Chờ hiệu lực từ ' + formatDay(d.ngay_hieu_luc),
     ];
-    return labels.map((label) => label && <span className="relation" key={label}>{label}</span>);
+    return labels.map(
+      (label) =>
+        label && (
+          <span className="relation" key={label}>
+            {label}
+          </span>
+        ),
+    );
   }
   return (
-    <div className="d8 mx-auto max-w-[1520px] space-y-4 p-3 sm:p-5 lg:p-6">
+    <div className="d8 mx-auto max-w-[1520px] space-y-3 p-3 sm:p-5 lg:px-6 lg:py-4">
       {locked && (
         <Warning>
           Kho tri thức đang đóng băng. Bạn có thể xem tài liệu. Tải lên, duyệt và hoàn tác đang bị khóa.
@@ -136,6 +145,7 @@ export default function QuanLyVongDoiTaiLieuD8({
       {draft ? (
         <WizardTaiLieuD8
           docs={docs}
+          ocrConfig={ocrConfig}
           {...draft}
           frozen={locked}
           close={(id, sent) => done(sent ? 'Đã gửi kiểm duyệt.' : id ? 'Đã lưu bản nháp.' : '', id)}
@@ -198,49 +208,36 @@ export default function QuanLyVongDoiTaiLieuD8({
             <Releases {...props} events={events} />
           ) : (
             <>
-              <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-2">
-                <label className="col-span-2 lg:col-span-1">
-                  Tìm văn bản
-                  <div className="relative">
-                    <Search size={15} className="absolute left-3 top-4 text-slate-400" />
-                    <input
-                      type="search"
-                      style={{ paddingLeft: '2rem' }}
-                      placeholder="Số hiệu hoặc tiêu đề…"
-                      {...ctl('q')}
-                    />
-                  </div>
-                </label>
-                <label>
-                  Khóa
-                  <select {...ctl('year')}>
-                    <option value="">Tất cả</option>
-                    {['K73', 'K74', 'K75', 'K76', 'K76+'].map((k) => (
-                      <option key={k}>{k}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Hệ đào tạo
-                  <select {...ctl('system')}>
-                    <option value="">Tất cả</option>
-                    {options(systems).slice(1)}
-                  </select>
-                </label>
-                <label>
-                  Đối tượng
-                  <select {...ctl('target')}>
-                    <option value="">Tất cả</option>
-                    {options(targets).slice(1)}
-                  </select>
-                </label>
-                <label>
-                  Chủ đề
-                  <select {...ctl('topic')}>
-                    <option value="">Tất cả</option>
-                    {options(topics)}
-                  </select>
-                </label>
+              <div className="doc-filters" role="search" aria-label="Lọc văn bản">
+                <div className="relative">
+                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="search"
+                    aria-label="Tìm văn bản"
+                    placeholder="Số hiệu hoặc tiêu đề…"
+                    {...ctl('q')}
+                  />
+                </div>
+                <select aria-label="Khóa" {...ctl('year')}>
+                  <option value="">Khóa: Tất cả</option>
+                  {['K73', 'K74', 'K75', 'K76', 'K76+'].map((k) => (
+                    <option key={k} value={k}>
+                      Khóa: {k}
+                    </option>
+                  ))}
+                </select>
+                <select aria-label="Hệ đào tạo" {...ctl('system')}>
+                  <option value="">Hệ: Tất cả</option>
+                  {options(systems).slice(1)}
+                </select>
+                <select aria-label="Đối tượng" {...ctl('target')}>
+                  <option value="">Đối tượng: Tất cả</option>
+                  {options(targets).slice(1)}
+                </select>
+                <select aria-label="Chủ đề" {...ctl('topic')}>
+                  <option value="">Chủ đề: Tất cả</option>
+                  {options(topics)}
+                </select>
               </div>
               {!chosen ? (
                 <section className="text-center py-10">
@@ -251,43 +248,47 @@ export default function QuanLyVongDoiTaiLieuD8({
                 </section>
               ) : (
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] items-start">
-                  <div className="space-y-2 lg:sticky lg:top-3 max-h-[38vh] lg:max-h-[75vh] overflow-y-auto pr-1">
+                  <div className="doc-list" aria-label="Danh sách văn bản" role="group">
                     {items.map((d) => (
-                      <div key={d.id} className="doc-row" data-selected={chosen.id === d.id}>
-                        <button
-                          className="doc"
-                          aria-current={chosen.id === d.id}
-                          onClick={() => {
-                            select(d.id);
-                            notify('');
-                          }}
-                        >
-                          <div className="flex flex-wrap items-center gap-2 justify-between">
-                            <strong>{d.so_hieu}</strong>
-                            <Badge doc={d} />
-                          </div>
-                          <div className="text-sm mt-2 font-semibold">{d.tieu_de}</div>
-                          {relationships(d)}
-                          <div className="mt-2 text-xs font-normal text-slate-600">
-                            <b>{d.kho}</b> · v{d.nhan_phien_ban} · {formatDay(d.ngay_hieu_luc)}
+                      <button
+                        key={d.id}
+                        className="doc"
+                        aria-current={chosen.id === d.id}
+                        onClick={() => {
+                          select(d.id);
+                          notify('');
+                        }}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <strong>{d.so_hieu}</strong>
+                          {tab !== 0 && <Badge doc={d} />}
+                        </span>
+                        <span className="doc-title" title={d.tieu_de}>
+                          {d.tieu_de}
+                        </span>
+                        <span className="doc-caption">
+                          <span>
+                            {d.kho} · v{d.nhan_phien_ban} · {formatDay(d.ngay_hieu_luc)}
                             {d.cua_toi ? ' · Của tôi' : ''}
-                          </div>
-                        </button>
-                        {tab === 0 && status(d) === 'DA_XAC_MINH_HIEU_LUC' && !locked && (
-                          <button className="quick" onClick={() => wizard({ initial: d })}>
-                            Cập nhật / Thay thế
-                          </button>
-                        )}
-                      </div>
+                          </span>
+                          {relationships(d)}
+                        </span>
+                      </button>
                     ))}
                   </div>
                   <Review
                     key={chosen.id}
+                    ocrConfig={ocrConfig}
                     {...props}
                     doc={chosen}
                     due={tab === 1}
                     review={review}
-                    edit={() => wizard({edit:chosen})}
+                    update={
+                      tab === 0 && status(chosen) === 'DA_XAC_MINH_HIEU_LUC'
+                        ? () => wizard({ initial: chosen })
+                        : undefined
+                    }
+                    edit={(phien_ban) => wizard({ edit: { ...chosen, phien_ban } })}
                   />
                 </div>
               )}

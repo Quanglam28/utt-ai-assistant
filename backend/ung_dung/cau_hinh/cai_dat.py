@@ -88,6 +88,13 @@ class CauHinhHeThong(BaseSettings):
 
     # 8. Chế độ đóng băng ghi kho tri thức (Read-Only Knowledge Freeze cho Pha 1)
     BAT_QUAN_LY_VONG_DOI_TAI_LIEU: bool = False
+    BAT_OCR_PDF_SCAN: bool = False
+    OCR_DPI: int = Field(270, ge=150, le=300)
+    OCR_MAX_PIXELS: int = Field(12_000_000, ge=100_000, le=20_000_000)
+    OCR_MAX_TRANG: int = Field(20, ge=1, le=100)
+    OCR_TIMEOUT_TRANG: int = Field(45, ge=1, le=180)
+    OCR_TIMEOUT_TAC_VU: int = Field(300, ge=1, le=1800)
+    OCR_NGUONG_TIN_CAY: int = Field(70, ge=0, le=100)
     DONG_BANG_KHO_TRI_THUC: bool = Field(
         default=True,
         description="Bật chế độ đóng băng ghi kho tri thức (chặn 8 API ghi Admin CMS bằng HTTP 503 trước khi ghi đĩa/DB)"

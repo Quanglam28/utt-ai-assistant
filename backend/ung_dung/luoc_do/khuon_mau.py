@@ -9,6 +9,13 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
+class HieuDinhTrangOcr(BaseModel):
+    model_config = {"extra": "forbid"}
+    van_ban_hieu_dinh: Optional[str] = Field(None, min_length=1, max_length=100_000)
+    da_soat: Optional[bool] = None
+    phien_ban: Optional[int] = Field(None, ge=1)
+
+
 # -----------------------------------------------------------------------------
 # 1. KIỂM TRA HỆ THỐNG
 # -----------------------------------------------------------------------------

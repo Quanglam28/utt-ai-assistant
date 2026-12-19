@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, UploadCloud, X } from 'lucide-react';
 import { apiD8 } from '../../dich_vu/dich_vu_api';
+import { SoiOcrTaiLieuD8, useOcrD8 } from './SoiOcrTaiLieuD8';
+import type { CauHinhOcrD8 } from '../../kieu_du_lieu/mo_hinh';
 import type { TaiLieuD8, NhapD8, PhamViD8, PdfD8, LoaiD8, TacDongD8 } from '../../kieu_du_lieu/mo_hinh';
 import {
   types,
@@ -57,18 +59,20 @@ function categories(docs: TaiLieuD8[], key: 'chu_de' | 'doi_tuong', labels: Reco
 }
 
 type Props = {
+  ocrConfig: CauHinhOcrD8 | null;
   initial?: TaiLieuD8;
   docs: TaiLieuD8[];
   edit?: TaiLieuD8;
   close: (id?: string, sent?: boolean) => void;
   frozen: boolean;
 };
-export function WizardTaiLieuD8({ docs, edit, initial, close, frozen }: Props) {
+export function WizardTaiLieuD8({ docs, edit, initial, close, frozen, ocrConfig }: Props) {
   const [step, setStep] = useState(edit ? 3 : 1);
   const [file, setFile] = useState<File>();
   const [pdf, setPdf] = useState<PdfD8>();
   const [view, setView] = useState<TacDongD8>();
   const [draft, setDraft] = useState<TaiLieuD8>();
+  const ocr = useOcrD8(draft?.id, ocrConfig, () => setView(undefined));
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [v, set] = useState<NhapD8>({
@@ -165,9 +169,12 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen }: Props) {
   async function next() {
     if (searching && !old) throw new Error('Hãy chọn văn bản cũ đang hiệu lực.');
     if (step < 3) return go(step + 1);
-    if (step === 4 && draft && view) {
-      await apiD8.gui(draft.id, view.phien_ban);
-      close(draft.id, true);
+    if (step === 4 && draft) {
+      if (ocr.busy || ocr.dirty) return;
+      if (view) {
+        await apiD8.gui(draft.id, view.phien_ban);
+        close(draft.id, true);
+      } else setView(await apiD8.tacDong(draft.id));
       return;
     }
     if (v.khoa_tu && v.khoa_den && v.khoa_tu > v.khoa_den)
@@ -194,7 +201,7 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen }: Props) {
   return (
     <form
       id="d8-wizard"
-      className="mx-auto max-w-4xl space-y-4"
+      className={'mx-auto space-y-4 ' + (step === 4 && ocr.pages.length ? 'max-w-6xl' : 'max-w-4xl')}
       onSubmit={(e) => {
         e.preventDefault();
         run(next);
@@ -287,7 +294,7 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen }: Props) {
                       .filter((t) => t.canh_bao_scan)
                       .map((t) => t.so_trang)
                       .join(', ')}{' '}
-                    có dưới 50 ký tự. Người duyệt cần đối chiếu bản scan.
+                    có dưới 50 ký tự. {ocrConfig ? 'Lưu nháp ở bước 3 để chạy OCR và soát từng trang.' : 'Người duyệt cần đối chiếu bản scan.'}
                   </Warning>
                 )}
                 <div className="max-h-72 overflow-auto">
@@ -447,14 +454,15 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen }: Props) {
               </h3>
               <p>{draft.tieu_de}</p>
             </section>
-            {view ? (
-              <Impact view={view} />
+            <SoiOcrTaiLieuD8 doc={draft} ocr={ocr} frozen={frozen} editable hasPreview={!!view} />
+            {view && !ocr.dirty && !ocr.busy ? (
+              <Impact view={view} ocr={!!ocrConfig} />
             ) : (
-              <button type="button" onClick={() => run(next)}>
+              <button type="button" disabled={ocr.busy || ocr.dirty} onClick={() => run(next)}>
                 Tải lại Preview
               </button>
             )}
-            {draft.cu && <Comparison id={draft.id} />}
+            {draft.cu && <Comparison key={ocr.data?.phien_ban} id={draft.id} />}
           </>
         )}
       </fieldset>
@@ -470,7 +478,7 @@ export function WizardTaiLieuD8({ docs, edit, initial, close, frozen }: Props) {
         )}
         <button
           className="primary"
-          disabled={busy || frozen || (step === 1 && !pdf) || (searching && !old) || (step === 4 && !view)}
+          disabled={busy || frozen || (step === 1 && !pdf) || (searching && !old) || (step === 4 && (!view || ocr.busy || ocr.dirty))}
         >
           {busy
             ? 'Đang xử lý…'

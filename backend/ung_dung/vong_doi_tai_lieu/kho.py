@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
 from sqlalchemy import text
+from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 
 from . import tep
 
@@ -185,6 +186,10 @@ def content(db, key, d6=False):
         )
     else:
         pages = "SELECT so_trang,van_ban_tho,canh_bao_scan FROM d8.trang"
+        if lay_cau_hinh().BAT_OCR_PDF_SCAN:
+            pages = """SELECT so_trang,van_ban_tho,canh_bao_scan,nguon_trich_xuat,trang_thai_ocr,
+                van_ban_ocr_tho,van_ban_hieu_dinh,lech_so_hieu,nguoi_soat_ocr_id,thoi_gian_soat_ocr
+                FROM d8.trang"""
         chunks = "SELECT id,thu_tu,so_trang,noi_dung FROM d8.doan"
     return {
         k: [dict(r) for r in rows(db, sql + " WHERE phien_ban_id=:v ORDER BY " + order, v=key)]

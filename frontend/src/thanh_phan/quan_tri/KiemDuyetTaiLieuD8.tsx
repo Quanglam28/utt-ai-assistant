@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { isAxiosError } from 'axios';
-import { Check, History, RefreshCw, Undo2 } from 'lucide-react';
+import { Check, History, Layers, RefreshCw, Undo2 } from 'lucide-react';
 import { apiD8 } from '../../dich_vu/dich_vu_api';
+import { SoiOcrTaiLieuD8, useOcrD8 } from './SoiOcrTaiLieuD8';
+import type { CauHinhOcrD8 } from '../../kieu_du_lieu/mo_hinh';
 import type { TaiLieuD8, TacDongD8, DotD8, NhatKyD8 } from '../../kieu_du_lieu/mo_hinh';
 import {
   Badge,
@@ -11,9 +13,7 @@ import {
   Comparison,
   Extract,
   Warning,
-  systems,
-  targets,
-  topics,
+  DocumentHeader,
   status,
   message,
 } from './ChiTietTaiLieuD8';
@@ -27,6 +27,7 @@ interface Props {
 }
 const time = (x: string) => new Date(x).toLocaleString('vi-VN');
 export function Review({
+  ocrConfig,
   doc,
   due,
   docs,
@@ -34,13 +35,16 @@ export function Review({
   lock,
   admin,
   review,
+  update,
   edit,
   done,
 }: Props & {
   doc: TaiLieuD8;
   due: boolean;
   review: boolean;
-  edit: () => void;
+  update?: () => void;
+  edit: (version?: number) => void;
+  ocrConfig: CauHinhOcrD8 | null;
 }) {
   const [view, setView] = useState<TacDongD8>();
   const [checked, check] = useState(false);
@@ -54,6 +58,14 @@ export function Review({
   const old = docs.find((d) => d.id === doc.cu);
   const pending = doc.trang_thai === 'CHO_RA_SOAT';
   const editable = doc.trang_thai === 'BAN_NHAP' || doc.trang_thai === 'YEU_CAU_CHINH_SUA';
+  const ocr = useOcrD8(doc.kho === 'D8' ? doc.id : undefined, ocrConfig, () => {
+    seq.current++;
+    setView(undefined);
+    setBusy(false);
+    check(false);
+  });
+  const version = ocr.data?.phien_ban ?? doc.phien_ban;
+  const blocked = ocr.busy || ocr.dirty;
   function report(e: unknown) {
     if (isAxiosError(e) && e.response?.status === 503) lock();
     if (isAxiosError(e) && e.response?.status === 409) {
@@ -107,58 +119,21 @@ export function Review({
   }
   return (
     <div className="min-w-0 space-y-3">
-      <section className="space-y-3">
-        <div className="flex flex-wrap justify-between items-center gap-2">
-          <span className="font-bold text-blue-800">
-            {doc.kho} · {doc.so_hieu} · v{doc.nhan_phien_ban}
-          </span>
-          <Badge doc={doc} />
-        </div>
-        <h2>{doc.tieu_de}</h2>
-        <p>
-          {doc.loai ? types[doc.loai] : 'Tài liệu nền'}
-          {old ? ' · Bản gốc ' + old.so_hieu + ' v' + old.nhan_phien_ban : ''}
-        </p>
-        <dl className="grid grid-cols-2 gap-3 text-xs">
-          {Object.entries({
-            'Bắt đầu áp dụng': formatDay(doc.ngay_hieu_luc),
-            'Ngày ban hành': formatDay(doc.ngay_ban_hanh),
-            Khóa:
-              doc.khoa_tu || doc.khoa_den
-                ? [doc.khoa_tu ? 'Từ K' + doc.khoa_tu : '', doc.khoa_den ? 'đến K' + doc.khoa_den : ''].join(
-                    ' ',
-                  )
-                : doc.kho === 'D6'
-                  ? 'Theo văn bản'
-                  : 'Tất cả',
-            'Hệ đào tạo': doc.he_dao_tao ? systems[doc.he_dao_tao] : 'Theo văn bản',
-            'Chủ đề':
-              (doc.chu_de ? [doc.chu_de] : doc.chu_de_d6 || []).map((x) => topics[x] || x).join(', ') ||
-              'Chưa phân loại',
-            'Đối tượng':
-              (doc.doi_tuong ? [doc.doi_tuong] : doc.doi_tuong_d6 || [])
-                .map((x) => targets[x] || x)
-                .join(', ') || 'Theo văn bản',
-            'Quyền truy cập':
-              doc.pham_vi_truy_cap === 'CONG_KHAI'
-                ? 'Công khai'
-                : doc.pham_vi_truy_cap === 'NOI_BO_CAN_BO'
-                  ? 'Nội bộ cán bộ'
-                  : 'Nội bộ giảng viên',
-            ...(doc.dieu_khoan ? { 'Sửa đổi': doc.dieu_khoan } : {}),
-            ...(doc.don_vi_ban_hanh ? { 'Đơn vị ban hành': doc.don_vi_ban_hanh } : {}),
-          }).map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-slate-500">{k}</dt>
-              <dd className="mt-1 font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="flex flex-wrap gap-2">
+      <section className="doc-header">
+        <DocumentHeader doc={doc} old={old}>
+          {update && (
+            <button className="primary" disabled={frozen || busy} onClick={update}>
+              <RefreshCw size={14} />
+              Cập nhật / Thay thế
+            </button>
+          )}
           <button
             disabled={busy}
-            onClick={() => run(async () => setVersions(versions ? undefined : await apiD8.phienBan(doc.id)))}
+            onClick={() =>
+              run(async () => setVersions(versions ? undefined : await apiD8.phienBan(doc.id)))
+            }
           >
+            <Layers size={15} />
             Các phiên bản
           </button>
           {admin && doc.kho === 'D8' && (
@@ -171,11 +146,11 @@ export function Review({
             </button>
           )}
           {editable && author && (
-            <button onClick={edit} disabled={busy || frozen}>
+            <button onClick={() => edit(version)} disabled={busy || frozen || blocked}>
               Sửa nháp
             </button>
           )}
-        </div>
+        </DocumentHeader>
         {versions?.map((d) => (
           <p key={d.id}>
             {d.kho} · {d.so_hieu} · v{d.nhan_phien_ban} <Badge doc={d} />
@@ -187,25 +162,36 @@ export function Review({
           </p>
         ))}
       </section>
-      {doc.kho === 'D8' && <Extract doc={doc} />}
-      {doc.cu && <Comparison id={doc.id} />}
+      {doc.kho === 'D8' && (
+        <>
+          <SoiOcrTaiLieuD8
+            doc={doc}
+            ocr={ocr}
+            frozen={frozen || busy}
+            editable={editable && !!author}
+            hasPreview={!!view}
+          />
+          <Extract doc={{ ...doc, phien_ban: version }} />
+        </>
+      )}
+      {doc.cu && <Comparison key={version} id={doc.id} />}
       {due && doc.kho === 'D8' && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <strong>{busy ? 'Đang kiểm tra…' : 'Đối chiếu trước khi duyệt'}</strong>
-            <button disabled={busy || frozen} onClick={reload}>
+            <button disabled={busy || frozen || blocked} onClick={reload}>
               <RefreshCw size={14} />
               Tải lại Preview
             </button>
           </div>
-          {view && <Impact view={view} />}
+          {view && !blocked && <Impact view={view} ocr={!!ocrConfig} />}
           {pending && author && (
             <Warning>Bạn là người tạo tài liệu. Cần một người khác kiểm duyệt và phát hành.</Warning>
           )}
           {editable && author && (
             <button
               className="primary"
-              disabled={!view || frozen || busy}
+              disabled={!view || frozen || busy || blocked}
               onClick={() =>
                 run(async () => {
                   await apiD8.gui(doc.id, view!.phien_ban);
@@ -219,15 +205,22 @@ export function Review({
           {pending && !author && review && (
             <section className="space-y-3">
               <h3>Quyết định kiểm duyệt</h3>
-              {!!view?.trang_scan.length && (
+              {!ocrConfig && !!view?.trang_scan.length && (
                 <label>
-                  <input type="checkbox" checked={checked} onChange={(e) => check(e.target.checked)} /> Tôi đã
-                  rà soát các trang scan trên PDF gốc
+                  <input type="checkbox" checked={checked} onChange={(e) => check(e.target.checked)} /> Tôi
+                  đã rà soát các trang scan trên PDF gốc
                 </label>
               )}
               <button
                 className="primary w-full"
-                disabled={busy || frozen || !view || (!!view.trang_scan.length && !checked)}
+                disabled={
+                  busy ||
+                  frozen ||
+                  !view ||
+                  blocked ||
+                  !!ocr.pending.length ||
+                  (!ocrConfig && !!view.trang_scan.length && !checked)
+                }
                 onClick={() =>
                   run(async () => {
                     const d = await apiD8.duyet(doc.id, view!, checked);
@@ -346,8 +339,8 @@ export function Releases({ events, docs, frozen, admin, done, lock }: Props & { 
         </h2>
         {deps.length ? (
           <Warning>
-            Còn đợt phụ thuộc. Hãy hoàn tác {deps.map((d) => d.so_hieu + ' v' + d.nhan_phien_ban).join(', ')}{' '}
-            trước.
+            Còn đợt phụ thuộc. Hãy hoàn tác{' '}
+            {deps.map((d) => d.so_hieu + ' v' + d.nhan_phien_ban).join(', ')} trước.
           </Warning>
         ) : (
           <p>Hệ thống sẽ khôi phục quy tắc áp dụng trước đợt này và tạo thêm một dòng lịch sử.</p>

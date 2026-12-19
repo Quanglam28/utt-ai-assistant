@@ -193,8 +193,37 @@ export interface PdfD8 {
   sha256: string; kich_thuoc_bytes: number; tong_so_doan: number;
   trang: {so_trang:number; van_ban:string; canh_bao_scan:boolean}[];
 }
+export interface CauHinhOcrD8 {
+  tesseract_san_sang: boolean; goi_vie: boolean; pymupdf: boolean; pillow: boolean;
+  dpi: number; max_pixels: number; max_trang: number; timeout_trang: number;
+  timeout_tac_vu: number; nguong_tin_cay: number;
+}
+export type CanhBaoOcrD8 = { bat_dau: number; ket_thuc: number } & (
+  | { nhan: 'SO_HIEU' | 'SO_TIEN' | 'NGAY_THANG' | 'DIEM_TIN_CHI' | 'MA_KHOA'; gia_tri: string }
+  | { nhan: 'TIN_CAY_THAP'; dong: number; diem: number }
+);
+export interface TrangOcrD8 {
+  so_trang: number; canh_bao_scan: boolean; nguon_trich_xuat: 'TEXT_PDF' | 'OCR';
+  trang_thai_ocr: 'KHONG_CAN' | 'CHO_OCR' | 'DANG_OCR' | 'CAN_SOAT' | 'DA_SOAT' | 'LOI_OCR';
+  diem_tin_cay_ocr: number | null;
+  van_ban_ocr_tho: string | null; van_ban_hieu_dinh: string | null;
+  canh_bao_thuc_the: CanhBaoOcrD8[]; lech_so_hieu: boolean; loi_ocr: string | null;
+  nguoi_soat_ocr_id: string | null; thoi_gian_soat_ocr: string | null;
+}
+export interface TienDoOcrD8 {
+  phien_ban: number; lech_so_hieu: boolean; trang: TrangOcrD8[];
+  tac_vu: null | {
+    id: string; stt: number; phien_ban_id: string; nguoi_chay_id: string;
+    trang_thai: 'DANG_OCR' | 'HOAN_TAT' | 'LOI_OCR';
+    tong_so_trang: number; so_trang_xong: number; so_trang_loi: number;
+    bat_dau: string; han_chot: string; ket_thuc: string | null; loi: string | null; qua_han: boolean;
+  };
+}
+export interface HieuDinhTrangOcrD8 {
+  van_ban_hieu_dinh?: string; da_soat?: boolean; phien_ban?: number;
+}
 export interface TrichXuatD8 {
-  trang: {so_trang:number; van_ban_tho:string; canh_bao_scan:boolean}[];
+  trang: {so_trang:number; van_ban_tho:string; van_ban_hieu_dinh?:string|null; canh_bao_scan:boolean}[];
   doan: {id:string; thu_tu:number; so_trang:number; noi_dung:string}[];
 }
 export interface TacDongD8 {

@@ -14,6 +14,7 @@ from psycopg import sql
 
 
 def main():
+    ocr = "--ocr" in sys.argv[1:]
     binary = Path(
         os.getenv("PG_BIN")
         or Path(shutil.which("pg_ctl") or r"C:\Program Files\PostgreSQL\16\bin\pg_ctl.exe").parent
@@ -84,6 +85,7 @@ def main():
                 KHOA_BI_MAT_JWT=secrets.token_hex(32),
                 CHE_DO_XAC_MINH_TEP_GOC="DB_ONLY",
                 BAT_QUAN_LY_VONG_DOI_TAI_LIEU="True",
+                BAT_OCR_PDF_SCAN=str(ocr),
                 BAT_LLM="False",
                 FAISS_ACTIVE="False",
                 PYTHONDONTWRITEBYTECODE="1",
@@ -96,7 +98,8 @@ def main():
                     "-c",
                     "import sys; from ung_dung.chinh import ung_dung as app; "
                     "assert not any(r.path.startswith('/api/v1/d8') for r in app.routes); "
-                    "assert 'ung_dung.vong_doi_tai_lieu.chi_muc' not in sys.modules",
+                    "assert 'ung_dung.vong_doi_tai_lieu.chi_muc' not in sys.modules; "
+                    "assert 'ung_dung.vong_doi_tai_lieu.ocr' not in sys.modules",
                 ],
                 cwd=Path(__file__).resolve().parents[1],
                 check=True,
@@ -116,7 +119,7 @@ def main():
                     "--tb=short",
                     "-p",
                     "no:cacheprovider",
-                    "kiem_thu/test_vong_doi_tai_lieu_d8.py",
+                    "kiem_thu/test_ocr_d8.py" if ocr else "kiem_thu/test_vong_doi_tai_lieu_d8.py",
                 ],
                 cwd=Path(__file__).resolve().parents[1],
                 env=env,

@@ -5,6 +5,7 @@ from collections.abc import Callable
 from unicodedata import normalize
 
 from rank_bm25 import BM25Plus
+from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 from ung_dung.tim_kiem.bo_tim_kiem import bo_dau_tieng_viet
 
 from . import kho
@@ -97,6 +98,19 @@ def similarities(db, docs, intro):
                 ids=ids,
             ):
                 snippets[r["phien_ban_id"]] = r["intro"]
+        if ids and source == "D8" and lay_cau_hinh().BAT_OCR_PDF_SCAN:
+            # Trang OCR có thể nằm sau phần mở đầu điện tử của PDF hỗn hợp.
+            for r in kho.rows(
+                db,
+                """SELECT d.phien_ban_id, left(d.noi_dung, 1200) AS intro
+                FROM d8.doan d JOIN d8.trang t USING(phien_ban_id,so_trang)
+                WHERE d.phien_ban_id=ANY(:ids) AND t.trang_thai_ocr='DA_SOAT'
+                ORDER BY d.phien_ban_id,d.thu_tu""",
+                ids=ids,
+            ):
+                key = r["phien_ban_id"]
+                if r["intro"] not in snippets[key]:
+                    snippets[key] += " " + r["intro"]
     corpus = [keywords(d["tieu_de"]) * 2 + keywords(snippets.get(d["id"], "")) for d in docs]
     if not any(corpus):
         return {}

@@ -65,7 +65,9 @@ const qa = '/de-xuat-qa';
 const http = khach_hang_http;
 import type { DotD8, NhapD8, NhatKyD8, PdfD8, PhamViD8, SoSanhD8, TacDongD8, TaiLieuD8, TrichXuatD8 } from '../kieu_du_lieu/mo_hinh';
 
+import type { CauHinhOcrD8, HieuDinhTrangOcrD8, TienDoOcrD8 } from '../kieu_du_lieu/mo_hinh';
 const khoD8 = '/d8/tai-lieu';
+const khoOcr = (id: string) => '/' + id + '/ocr';
 async function docD8<T>(suffix: string) {
   return (await http.get<T>(khoD8 + suffix)).data;
 }
@@ -74,6 +76,33 @@ async function guiD8<T = TaiLieuD8>(suffix: string, data?: unknown) {
     ? {headers:{'Content-Type':'multipart/form-data'}, timeout: 120000} : {})).data;
 }
 export const apiD8 = {
+  async trangThaiOcr() {
+    // FastAPI bỏ hẳn router khi tắt OCR. Tránh yêu cầu 404 trên trình duyệt.
+    const schema = await axios.get<{ paths: Record<string, unknown> }>(dia_chi_api + '/openapi.json', {timeout: 10000});
+    const path = '/ocr/trang-thai';
+    if (!schema.data.paths['/api/v1' + khoD8 + path]) return null;
+    try {
+      return await docD8<CauHinhOcrD8>(path);
+    } catch (e) {
+      if (axios.isAxiosError(e) && e.response?.status === 404) return null;
+      throw e;
+    }
+  },
+  chayOcr: (id: string) => guiD8<{ tac_vu_id: string; so_trang: number[] }>(khoOcr(id) + '/chay'),
+  tienDoOcr: async (id: string, signal: AbortSignal) =>
+    (await http.get<TienDoOcrD8>(khoD8 + khoOcr(id) + '/tien-do', { signal })).data,
+  async anhOcr(id: string, page: number, signal: AbortSignal): Promise<Blob> {
+    const token = JSON.parse(localStorage.getItem('utt_can_bo_auth_v1') || 'null')?.ma_truy_cap;
+    if (!token) throw new Error('Hãy đăng nhập lại để xem ảnh.');
+    const url = http.getUri({ url: khoD8 + khoOcr(id) + '/trang/' + page + '/anh' });
+    const response = await fetch(url, {
+      headers: { Authorization: 'Bearer ' + token }, signal, cache: 'no-store',
+    });
+    if (!response.ok) throw new Error('Không thể tải ảnh trang gốc (HTTP ' + response.status + ').');
+    return response.blob();
+  },
+  hieuDinhOcr: async (id: string, page: number, body: HieuDinhTrangOcrD8) =>
+    (await http.patch<TienDoOcrD8>(khoD8 + khoOcr(id) + '/trang/' + page, body)).data,
   cauHinh: async () => (await axios.get<{d8?:boolean; dong_bang?:boolean}>(dia_chi_api + '/', {timeout:10000})).data,
   danhSach: (loc?: {q: string; chu_de: string; doi_tuong: string; chi_dang_hieu_luc: 'true'}) =>
     docD8<TaiLieuD8[]>(loc ? '/?' + new URLSearchParams(loc).toString() : '/'),

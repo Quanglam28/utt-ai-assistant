@@ -104,7 +104,7 @@ export function Hash({ title, value }: { title: string; value: string }) {
     </div>
   );
 }
-export function Impact({ view }: { view: TacDongD8 }) {
+export function Impact({ view, ocr = false }: { view: TacDongD8; ocr?: boolean }) {
   const ids = [...view.qa_ids, ...view.de_xuat_ids];
   return (
     <section className="space-y-3">
@@ -139,7 +139,7 @@ export function Impact({ view }: { view: TacDongD8 }) {
       ) : (
         <p>Không có câu hỏi đang dẫn phiên bản này.</p>
       )}
-      {!!view.trang_scan.length && (
+      {!ocr && !!view.trang_scan.length && (
         <Warning>
           Trang {view.trang_scan.join(', ')} có dưới 50 ký tự. Hãy kiểm tra PDF gốc trước khi duyệt.
         </Warning>
@@ -206,6 +206,96 @@ export function Comparison({ id }: { id: string }) {
   );
 }
 
+export function DocumentHeader({
+  doc,
+  old,
+  children,
+}: {
+  doc: TaiLieuD8;
+  old?: TaiLieuD8;
+  children: React.ReactNode;
+}) {
+  const [err, setErr] = useState('');
+  async function openPdf() {
+    setErr('');
+    try {
+      const url = URL.createObjectURL(await apiD8.pdf(doc.id));
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 120000);
+    } catch (e) {
+      setErr(message(e));
+    }
+  }
+  return (
+    <>
+      <div className="flex flex-wrap justify-between items-center gap-2">
+        <span className="font-bold text-blue-800">
+          {doc.kho} · {doc.so_hieu} · v{doc.nhan_phien_ban}
+        </span>
+        <Badge doc={doc} />
+      </div>
+      <h2>{doc.tieu_de}</h2>
+      <p>
+        {doc.loai ? types[doc.loai] : 'Tài liệu nền'}
+        {old ? ' · Bản gốc ' + old.so_hieu + ' v' + old.nhan_phien_ban : ''}
+      </p>
+      <div className="doc-actions">
+        {children}
+        {doc.kho === 'D8' && (
+          <button type="button" onClick={openPdf}>
+            <FileCheck2 size={15} />
+            Xem PDF gốc
+          </button>
+        )}
+      </div>
+      {err && <Warning>{err}</Warning>}
+      <dl className="doc-metadata">
+        {Object.entries({
+          'Bắt đầu áp dụng': formatDay(doc.ngay_hieu_luc),
+          'Ngày ban hành': formatDay(doc.ngay_ban_hanh),
+          Khóa:
+            doc.khoa_tu || doc.khoa_den
+              ? [doc.khoa_tu ? 'Từ K' + doc.khoa_tu : '', doc.khoa_den ? 'đến K' + doc.khoa_den : ''].join(
+                  ' ',
+                )
+              : doc.kho === 'D6'
+                ? 'Theo văn bản'
+                : 'Tất cả',
+          'Hệ đào tạo': doc.he_dao_tao ? systems[doc.he_dao_tao] : 'Theo văn bản',
+          'Chủ đề':
+            (doc.chu_de ? [doc.chu_de] : doc.chu_de_d6 || []).map((x) => topics[x] || x).join(', ') ||
+            'Chưa phân loại',
+          'Đối tượng':
+            (doc.doi_tuong ? [doc.doi_tuong] : doc.doi_tuong_d6 || [])
+              .map((x) => targets[x] || x)
+              .join(', ') || 'Theo văn bản',
+          'Quyền truy cập':
+            doc.pham_vi_truy_cap === 'CONG_KHAI'
+              ? 'Công khai'
+              : doc.pham_vi_truy_cap === 'NOI_BO_CAN_BO'
+                ? 'Nội bộ cán bộ'
+                : 'Nội bộ giảng viên',
+          'Đơn vị ban hành': doc.don_vi_ban_hanh || 'Theo văn bản',
+        }).map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {doc.dieu_khoan && (
+        <p>
+          <b>Sửa đổi</b> · {doc.dieu_khoan}
+        </p>
+      )}
+    </>
+  );
+}
+
 export function Extract({ doc }: { doc: TaiLieuD8 }) {
   const [data, setData] = useState<TrichXuatD8>();
   const [err, setErr] = useState('');
@@ -222,20 +312,7 @@ export function Extract({ doc }: { doc: TaiLieuD8 }) {
     return () => {
       live = false;
     };
-  }, [doc.id]);
-  async function openPdf() {
-    try {
-      const url = URL.createObjectURL(await apiD8.pdf(doc.id));
-      const a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 120000);
-    } catch (e) {
-      setErr(message(e));
-    }
-  }
+  }, [doc.id, doc.phien_ban]);
   return (
     <section className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -243,10 +320,6 @@ export function Extract({ doc }: { doc: TaiLieuD8 }) {
           <FileText size={17} />
           Nội dung trích xuất
         </h3>
-        <button type="button" onClick={openPdf}>
-          <FileCheck2 size={15} />
-          Xem PDF gốc
-        </button>
       </div>
       {err && <Warning>{err}</Warning>}
       {data && (
@@ -257,7 +330,7 @@ export function Extract({ doc }: { doc: TaiLieuD8 }) {
               <p key={t.so_trang}>
                 <b>Trang {t.so_trang}</b> {t.canh_bao_scan && ' · Cần rà soát'}
                 <br />
-                {t.van_ban_tho || 'Không có văn bản'}
+                {t.van_ban_hieu_dinh ?? (t.van_ban_tho || 'Không có văn bản')}
               </p>
             ))}
           </details>
