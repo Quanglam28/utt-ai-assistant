@@ -135,16 +135,24 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   const [doi_tuong, setDoiTuong] = useState<string>(doi_tuong_hien_tai);
   const [mo_menu_doi_tuong, setMoMenuDoiTuong] = useState<boolean>(false);
 
+  const chuan_hoa_ten_hien_thi = (ten?: string): string => {
+    const sach = (ten || '').normalize('NFC').trim();
+    if (!sach || sach.toLowerCase() === 'bạn') return '';
+    const so_chu_cai = (sach.match(/\p{L}/gu) || []).length;
+    return so_chu_cai >= 2 ? sach : '';
+  };
+
   // Sinh lời chào ban đầu theo từng nhóm đối tượng (Mục I & Mục VII)
   const lay_loi_chao = (dt: string, ten?: string) => {
-    const xungho = ten ? ` ${ten}` : '';
+    const tenHienThi = chuan_hoa_ten_hien_thi(ten);
+    const xungho = tenHienThi ? ` ${tenHienThi}` : '';
     switch (dt) {
       case 'HOC_SINH_THPT':
         return `Xin chào${xungho}! Tôi là Trợ lý AI UTT. Rất vui được đồng hành cùng em khám phá các ngành đào tạo, tổ hợp môn xét tuyển, cơ hội học bổng và môi trường năng động tại UTT. Em đang quan tâm đến ngành học nào?`;
       case 'THI_SINH':
-        return `Xin chào thí sinh${xungho}! Tôi là Trợ lý Tuyển sinh UTT. Tôi có thể hỗ trợ bạn tra cứu chỉ tiêu 2026, điểm chuẩn các năm, phương thức xét tuyển và hướng dẫn làm hồ sơ nhập học. Bạn cần hỗ trợ thông tin gì?`;
+        return `Xin chào thí sinh${xungho}! Tôi là Trợ lý AI UTT. Tôi có thể hỗ trợ bạn dùng Xét tuyển thử, Tra cứu hồ sơ (HS-UTT-...), tra cứu quy chế đào tạo, chính sách miễn giảm học phí, học bổng khuyến khích học tập, chuẩn đầu ra hoặc kết nối Live Chat với cán bộ tư vấn. Bạn cần hỗ trợ thông tin gì?`;
       case 'PHU_HUYNH':
-        return `Kính chào Quý phụ huynh${xungho}! Tôi là Trợ lý thông tin UTT. Tôi sẵn sàng cung cấp thông tin chi tiết về học phí, học bổng hỗ trợ, chỗ ở Ký túc xá và cơ hội việc làm của sinh viên sau khi tốt nghiệp. Quý phụ huynh cần tra cứu thông tin nào?`;
+        return `Kính chào Quý phụ huynh${xungho}! Tôi là Trợ lý thông tin UTT. Tôi sẵn sàng hỗ trợ tra cứu các văn bản xác minh về quy chế đào tạo, chính sách miễn giảm học phí và hỗ trợ chi phí học tập, học bổng khuyến khích học tập, chuẩn đầu ra hoặc kết nối Live Chat trực tiếp với cán bộ tư vấn của Nhà trường. Quý phụ huynh cần tra cứu thông tin nào?`;
       case 'GIANG_VIEN':
         return `Kính chào Quý Thầy/Cô${xungho}! Tôi là Trợ lý quy chế UTT, hỗ trợ tra cứu nhanh quy định đào tạo theo tín chỉ, quy chế khảo thí, giờ chuẩn giảng dạy và các văn bản hướng dẫn chuyên môn của Nhà trường.`;
       case 'CAN_BO':
@@ -342,72 +350,54 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
     }
   }, [doi_tuong_hien_tai]);
 
-  // Bộ 6 câu hỏi gợi ý chuẩn nghiệp vụ theo 7 nhóm đối tượng (Mục II & Mục VII)
+  // Bộ câu hỏi gợi ý chuẩn hóa khớp 100% với 7 văn bản đã xác minh trong DB theo từng nhóm đối tượng
   const danh_sach_goi_y = useMemo(() => {
     switch (doi_tuong) {
       case 'HOC_SINH_THPT':
-        return [
-          { ten: 'Ngành đào tạo', icon: GraduationCap, cau_hoi: 'Trường UTT có những ngành đào tạo nào nổi bật?' },
-          { ten: 'Phương thức xét tuyển', icon: BookOpen, cau_hoi: 'Các phương thức xét tuyển đại học của UTT năm 2026?' },
-          { ten: 'Tổ hợp môn xét tuyển', icon: ClipboardList, cau_hoi: 'Tổ hợp môn xét tuyển vào các ngành công nghệ và kinh tế của UTT?' },
-          { ten: 'Định hướng nghề nghiệp', icon: Briefcase, cau_hoi: 'Cơ hội việc làm và định hướng nghề nghiệp sau khi tốt nghiệp UTT?' },
-          { ten: 'Môi trường & CLB', icon: HeartHandshake, cau_hoi: 'Môi trường học tập và các hoạt động câu lạc bộ sinh viên tại UTT?' },
-          { ten: 'Địa chỉ các cơ sở', icon: Building2, cau_hoi: 'Địa chỉ và quy mô các cơ sở đào tạo của trường UTT ở Hà Nội, Vĩnh Phúc, Thái Nguyên?' },
-        ];
       case 'THI_SINH':
         return [
-          { ten: 'Chỉ tiêu tuyển sinh', icon: FileCheck, cau_hoi: 'Chỉ tiêu tuyển sinh đại học chính quy UTT năm 2026?' },
-          { ten: 'Điểm chuẩn các năm', icon: ClipboardList, cau_hoi: 'Thông tin điểm chuẩn trúng tuyển các ngành của UTT các năm gần đây?' },
-          { ten: 'Điều kiện xét tuyển', icon: BookOpen, cau_hoi: 'Điều kiện và quy trình xét tuyển học bạ hoặc điểm thi tốt nghiệp THPT vào UTT?' },
-          { ten: 'Hồ sơ đăng ký', icon: FileText, cau_hoi: 'Hồ sơ đăng ký xét tuyển đại học gồm những giấy tờ gì và nộp ở đâu?' },
-          { ten: 'Thời gian nhập học', icon: Calendar, cau_hoi: 'Mốc thời gian nộp hồ sơ và thời gian nhập học đợt 1 năm 2026?' },
-          { ten: 'Học phí năm đầu', icon: Gift, cau_hoi: 'Quy định mức học phí năm học đầu tiên cho tân sinh viên UTT?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Chính sách miễn, giảm học phí UTT theo Nghị định 238/2025' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện xét học bổng khuyến khích học tập UTT' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Chuẩn đầu ra CNTT & Ngoại ngữ của UTT' },
+          { ten: 'Đào tạo từ xa', icon: BookOpen, cau_hoi: 'Quy định đào tạo từ xa trình độ đại học (QĐ 1545)' },
         ];
       case 'PHU_HUYNH':
         return [
-          { ten: 'Mức học phí', icon: Gift, cau_hoi: 'Mức học phí và lộ trình thu học phí từng học kỳ tại UTT?' },
-          { ten: 'Học bổng & Miễn giảm', icon: BadgePercent, cau_hoi: 'Chính sách miễn giảm học phí và học bổng khuyến khích học tập tại UTT?' },
-          { ten: 'Ký túc xá', icon: Building2, cau_hoi: 'Điều kiện đăng ký và chi phí ở Ký túc xá UTT cho sinh viên xa nhà?' },
-          { ten: 'Môi trường đào tạo', icon: School, cau_hoi: 'Môi trường rèn luyện đạo đức và kỷ luật sinh viên tại UTT ra sao?' },
-          { ten: 'Cơ hội việc làm', icon: Briefcase, cau_hoi: 'Tỷ lệ sinh viên có việc làm sau khi tốt nghiệp trường UTT là bao nhiêu?' },
-          { ten: 'Thông tin liên hệ', icon: HeartHandshake, cau_hoi: 'Kênh liên lạc chính thức giữa Nhà trường và gia đình sinh viên?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Đối tượng được miễn, giảm học phí và hỗ trợ chi phí học tập' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện nhận học bổng khuyến khích học tập tại UTT' },
+          { ten: 'Quy chế đào tạo', icon: FileCheck, cau_hoi: 'Quy chế đào tạo trình độ đại học tín chỉ (QĐ 1710)' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Chuẩn đầu ra tốt nghiệp Ngoại ngữ & CNTT' },
         ];
       case 'GIANG_VIEN':
         return [
-          { ten: 'Quy chế đào tạo', icon: FileCheck, cau_hoi: 'Điều kiện xét cảnh báo học tập và xét tốt nghiệp theo quy chế đào tạo UTT?' },
-          { ten: 'Quy chế khảo thí', icon: ClipboardList, cau_hoi: 'Quy chế chấm thi, đánh giá học phần và thời hạn nộp bảng điểm của giảng viên?' },
-          { ten: 'Định mức giờ giảng', icon: Briefcase, cau_hoi: 'Quy định về khối lượng giảng dạy và định mức giờ chuẩn của giảng viên UTT?' },
-          { ten: 'Nghiên cứu khoa học', icon: Sparkles, cau_hoi: 'Quy định đăng ký và nghiệm thu đề tài Nghiên cứu khoa học các cấp tại UTT?' },
-          { ten: 'Hỗ trợ bài báo', icon: BookOpen, cau_hoi: 'Chính sách khen thưởng và hỗ trợ công bố bài báo khoa học quốc tế Scopus/WoS tại UTT?' },
-          { ten: 'Hợp tác quốc tế', icon: HeartHandshake, cau_hoi: 'Các chương trình hợp tác quốc tế và trao đổi học thuật dành cho giảng viên UTT?' },
+          { ten: 'Quy chế đào tạo 1710', icon: FileCheck, cau_hoi: 'Điều kiện dự thi kết thúc học phần và xét cảnh báo học tập theo QĐ 1710?' },
+          { ten: 'Đánh giá & tính điểm', icon: ClipboardList, cau_hoi: 'Quy định đánh giá học phần và tính điểm trung bình tích lũy theo QĐ 1710?' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Quy định chuẩn đầu ra Ngoại ngữ (QĐ 6500) và CNTT (QĐ 6868) cho sinh viên?' },
+          { ten: 'Đào tạo từ xa', icon: BookOpen, cau_hoi: 'Quy chế đào tạo từ xa trình độ đại học theo QĐ 1545?' },
         ];
       case 'CAN_BO':
         return [
-          { ten: 'Thủ tục học vụ', icon: FileCheck, cau_hoi: 'Quy trình giải quyết thủ tục học vụ một cửa cho sinh viên UTT?' },
-          { ten: 'Quy trình cấp văn bằng', icon: FileText, cau_hoi: 'Quy định về cấp phát văn bằng, chứng chỉ và bản sao bảng điểm tốt nghiệp?' },
-          { ten: 'Văn bản quản lý', icon: Building2, cau_hoi: 'Quy trình thẩm định tính pháp lý và ban hành văn bản quản lý nội bộ UTT?' },
-          { ten: 'Bảo mật dữ liệu', icon: Briefcase, cau_hoi: 'Quy định về bảo vệ bí mật thông tin và dữ liệu cá nhân sinh viên tại UTT?' },
-          { ten: 'Chi tiêu nội bộ', icon: Gift, cau_hoi: 'Quy định thanh quyết toán kinh phí hoạt động và quy chế chi tiêu nội bộ UTT?' },
-          { ten: 'Kỷ luật người học', icon: AlertTriangle, cau_hoi: 'Quy định xử lý kỷ luật đối với sinh viên vi phạm quy chế học vụ UTT?' },
+          { ten: 'Quy chế đào tạo 1710', icon: FileCheck, cau_hoi: 'Quy định cảnh báo kết quả học tập và buộc thôi học theo QĐ 1710?' },
+          { ten: 'Miễn, giảm học phí', icon: FileText, cau_hoi: 'Hồ sơ và quy trình thực hiện miễn, giảm học phí theo QĐ 2754 và NĐ 238/2025?' },
+          { ten: 'Xét học bổng KKHT', icon: Gift, cau_hoi: 'Tiêu chuẩn và phương thức xét cấp học bổng khuyến khích học tập theo QĐ 4030?' },
+          { ten: 'Kỷ luật người học', icon: AlertTriangle, cau_hoi: 'Quy định xử lý vi phạm học vụ và kỷ luật sinh viên theo Điều 20 QĐ 1710?' },
         ];
       case 'KHAC':
         return [
-          { ten: 'Lịch sử truyền thống', icon: School, cau_hoi: 'Giới thiệu lịch sử hình thành và phát triển của Trường ĐH Công nghệ GTVT?' },
-          { ten: 'Địa chỉ các cơ sở', icon: Building2, cau_hoi: 'Địa chỉ và thông tin liên hệ các cơ sở đào tạo của trường UTT?' },
-          { ten: 'Cơ cấu tổ chức', icon: Users, cau_hoi: 'Cơ cấu tổ chức và ban giám hiệu Trường ĐH Công nghệ Giao thông vận tải?' },
-          { ten: 'Hợp tác doanh nghiệp', icon: HeartHandshake, cau_hoi: 'Các đối tác doanh nghiệp lớn hợp tác đào tạo và tuyển dụng với UTT?' },
-          { ten: 'Sau đại học', icon: GraduationCap, cau_hoi: 'Các chương trình đào tạo Thạc sĩ và Tiến sĩ tại trường UTT?' },
-          { ten: 'Tin tức & Hoạt động', icon: BookOpen, cau_hoi: 'Các hoạt động nổi bật và sự kiện hợp tác gần đây của UTT?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Chính sách miễn, giảm học phí và hỗ trợ chi phí học tập theo NĐ 238/2025?' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện xét học bổng khuyến khích học tập tại UTT theo QĐ 4030?' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Quy định chuẩn đầu ra Ngoại ngữ (QĐ 6500) và CNTT (QĐ 6868) của UTT?' },
+          { ten: 'Đào tạo từ xa', icon: BookOpen, cau_hoi: 'Quy định đào tạo từ xa trình độ đại học của UTT (QĐ 1545)?' },
         ];
       case 'SINH_VIEN':
       default:
         return [
-          { ten: 'Đăng ký học phần', icon: ClipboardList, cau_hoi: 'Quy định và thủ tục đăng ký học phần tín chỉ cho sinh viên UTT?' },
-          { ten: 'Quy chế đào tạo', icon: FileCheck, cau_hoi: 'Điều kiện xét cảnh báo học tập và xét tốt nghiệp theo quy chế đào tạo UTT?' },
-          { ten: 'Học phí & học bổng', icon: Gift, cau_hoi: 'Quy định mức học phí và chính sách học bổng khuyến khích của UTT?' },
-          { ten: 'Học lại & cải thiện', icon: BookOpen, cau_hoi: 'Quy định về việc học lại, học cải thiện điểm và hủy học phần tại UTT?' },
-          { ten: 'Điểm rèn luyện', icon: HeartHandshake, cau_hoi: 'Quy định đánh giá điểm rèn luyện và quyền lợi của sinh viên UTT?' },
-          { ten: 'Dịch vụ sinh viên', icon: Building2, cau_hoi: 'Các dịch vụ sinh viên, chế độ chính sách và ký túc xá tại UTT?' },
+          { ten: 'Đăng ký học phần', icon: ClipboardList, cau_hoi: 'Quy định về khối lượng tín chỉ đăng ký học phần theo QĐ 1710?' },
+          { ten: 'Cảnh báo & Tốt nghiệp', icon: FileCheck, cau_hoi: 'Điều kiện xét cảnh báo học tập và công nhận tốt nghiệp theo QĐ 1710?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Đối tượng được miễn, giảm học phí theo Nghị định 238/2025 và QĐ 2754?' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện xét học bổng khuyến khích học tập theo QĐ 4030?' },
+          { ten: 'Học lại & cải thiện', icon: BookOpen, cau_hoi: 'Quy định về học lại, học cải thiện điểm và rút bớt học phần theo QĐ 1710?' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Chuẩn đầu ra CNTT (QĐ 6868) và Ngoại ngữ (QĐ 6500) để xét tốt nghiệp?' },
         ];
     }
   }, [doi_tuong]);
@@ -560,7 +550,7 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(khoa_phien);
 
       const res = await dich_vu_api.taoPhienLiveChat({
-        ten_nguoi_yeu_cau: ten_nguoi_dung || 'Sinh viên / Khách UTT',
+        ten_nguoi_yeu_cau: chuan_hoa_ten_hien_thi(ten_nguoi_dung) || 'Sinh viên / Khách UTT',
         doi_tuong,
         chu_de_ho_tro: 'Yêu cầu hỗ trợ trực tiếp từ chatbot UTT',
         phien_hoi_thoai_id: la_uuid ? khoa_phien : null,
@@ -921,8 +911,12 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
           const la_tro_ly = msg.vai_tro === 'tro_ly';
           const la_tra_cuu_ho_so = msg.nguon_sinh_tra_loi === 'TRA_CUU_HO_SO';
           const la_tu_van_tuyen_sinh = msg.nguon_sinh_tra_loi === 'TU_VAN_TUYEN_SINH';
+          const la_lam_ro_cau_hoi = msg.nguon_sinh_tra_loi === 'LAM_RO_CAU_HOI';
           const la_thieu_can_cu =
-            msg.co_trang_thai === 'THIEU_CAN_CU' && !la_tra_cuu_ho_so && !la_tu_van_tuyen_sinh;
+            msg.co_trang_thai === 'THIEU_CAN_CU' &&
+            !la_tra_cuu_ho_so &&
+            !la_tu_van_tuyen_sinh &&
+            !la_lam_ro_cau_hoi;
           const la_loi_dich_vu = msg.co_trang_thai === 'LOI_DICH_VU';
 
           return (
@@ -978,8 +972,8 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                   <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>
                 )}
 
-                {/* Nút mở nhanh Live Chat khi thiếu căn cứ hoặc tư vấn tuyển sinh mềm */}
-                {(la_thieu_can_cu || la_tu_van_tuyen_sinh) && (
+                {/* Nút mở nhanh Live Chat khi thiếu căn cứ, tư vấn tuyển sinh mềm hoặc làm rõ câu hỏi */}
+                {(la_thieu_can_cu || la_tu_van_tuyen_sinh || la_lam_ro_cau_hoi) && (
                   <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     <button
                       type="button"

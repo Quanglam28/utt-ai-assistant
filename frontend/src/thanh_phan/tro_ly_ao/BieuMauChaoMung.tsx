@@ -52,6 +52,15 @@ export const BieuMauChaoMung: React.FC<PropsBieuMauChaoMung> = ({
   const xu_ly_gui = (e: React.FormEvent) => {
     e.preventDefault();
 
+    const ten_sach = ho_va_ten.normalize('NFC').trim();
+    if (ten_sach) {
+      const so_chu_cai = (ten_sach.match(/\p{L}/gu) || []).length;
+      if (so_chu_cai < 2) {
+        setThongBaoLoi('Họ và tên cần có tối thiểu 2 ký tự chữ cái (hoặc bạn có thể để trống).');
+        return;
+      }
+    }
+
     if (so_dien_thoai.trim()) {
       const sdt_chuan = so_dien_thoai.replace(/\s+/g, '');
       if (!/(84|0[3|5|7|8|9])+([0-9]{8})\b/.test(sdt_chuan) && sdt_chuan.length < 9) {
@@ -72,7 +81,7 @@ export const BieuMauChaoMung: React.FC<PropsBieuMauChaoMung> = ({
 
     setThongBaoLoi(null);
     onHoanThanh({
-      ho_va_ten: ho_va_ten.trim() || 'Bạn',
+      ho_va_ten: ten_sach,
       so_dien_thoai: so_dien_thoai.trim(),
       doi_tuong,
       email: email.trim(),

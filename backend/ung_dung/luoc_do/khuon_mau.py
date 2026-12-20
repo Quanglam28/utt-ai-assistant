@@ -297,6 +297,7 @@ class PhanHoiD8(PhanHoiCoNguon):
             "XEM_NGUON",
             "TRA_CUU_HO_SO",
             "TU_VAN_TUYEN_SINH",
+            "LAM_RO_CAU_HOI",
         ]
     ] = None
     chat_nguon_gon: bool = False

@@ -17,7 +17,7 @@ from ung_dung.tien_ich.bao_mat import (
     xac_dinh_quyen_truy_cap_tai_lieu,
 )
 
-from . import ai_nghiep_vu, chi_muc, kho, nguon_chat, tep
+from . import ai_nghiep_vu, chi_muc, hoi_thoai, kho, nguon_chat, tep
 
 
 def respond(db, req, hit=None, summary=None, *, source_reply=None, custom_reply=None):
@@ -40,7 +40,8 @@ def respond(db, req, hit=None, summary=None, *, source_reply=None, custom_reply=
     intent_tag = None
     if custom_reply:
         body, status, intent_tag = custom_reply
-        extra["nguon_sinh_tra_loi"] = intent_tag
+        if intent_tag is not None:
+            extra["nguon_sinh_tra_loi"] = intent_tag
     elif source_reply:
         body, status = source_reply, "DA_TRA_LOI"
         intent_tag = "XEM_NGUON"
@@ -186,7 +187,13 @@ def legacy_answer(db, req, out, allowed):
     if not refs:
         return result
     summary = ai_nghiep_vu.edit_legacy(req.cau_hoi, refs)
-    if summary and summary != ai_nghiep_vu.INSUFFICIENT:
+    if summary == ai_nghiep_vu.INSUFFICIENT:
+        result.co_trang_thai = "THIEU_CAN_CU"
+        result.noi_dung_cau_tra_loi = hoi_thoai.THONG_BAO_CHUA_CO_CAN_CU_TRUC_TIEP
+        result.danh_sach_trich_dan = []
+        result.nguon_sinh_tra_loi = None
+        return result
+    if summary:
         result.noi_dung_cau_tra_loi = summary
         result.nguon_sinh_tra_loi = "D7_AI_CHAT" if info else "D6_AI_CHAT"
     if tag or result.nguon_sinh_tra_loi:
@@ -202,13 +209,37 @@ def legacy_answer(db, req, out, allowed):
     return result
 
 
+def _restore_original_question(db, out, original_q: str, expanded_q: str):
+    if original_q == expanded_q:
+        return out
+    kho.rows(
+        db,
+        """UPDATE public.tin_nhan
+           SET noi_dung = :orig
+           WHERE ma_tin_nhan = (
+             SELECT m.ma_tin_nhan
+             FROM public.tin_nhan m
+             JOIN public.phien_hoi_thoai s ON s.ma_phien = m.phien_id
+             WHERE s.khoa_phien = :session
+               AND m.vai_tro = 'nguoi_dung'
+               AND m.noi_dung = :expanded
+             ORDER BY m.thoi_gian_tao DESC, m.ma_tin_nhan DESC
+             LIMIT 1
+           )""",
+        orig=original_q,
+        session=out.khoa_phien,
+        expanded=expanded_q,
+    )
+    out.noi_dung_cau_hoi = original_q
+    return out
+
+
 def question(
     yeu_cau: CauHoiD8,
     db: Session = Depends(lay_phien_csdl),
     user: dict | None = Depends(lay_nguoi_dung_hien_tai_tuy_chon),
 ):
     kho.lock(db, shared=True)
-    ctx = chi_muc.Context(yeu_cau)
     summary = None
     chat = ai_nghiep_vu.chat_enabled()
     allowed = xac_dinh_quyen_truy_cap_tai_lieu(user)["pham_vi_cho_phep"]
@@ -222,9 +253,24 @@ def question(
             return respond(
                 db, yeu_cau, custom_reply=(lookup_reply, "DA_TRA_LOI", "TRA_CUU_HO_SO")
             )
+    effective_q = hoi_thoai.mo_rong_ngu_canh_phien(db, yeu_cau.khoa_phien, yeu_cau.cau_hoi)
+    effective_req = (
+        yeu_cau
+        if effective_q == yeu_cau.cau_hoi
+        else yeu_cau.model_copy(update={"cau_hoi": effective_q})
+    )
+    ctx = chi_muc.Context(effective_req)
     try:
         index = chi_muc.current(db)
-        hit, ambiguous = index.find(yeu_cau.cau_hoi, ctx, allowed)
+        clarify = hoi_thoai.lam_ro_cau_hoi_rong(db, effective_q, yeu_cau.doi_tuong, index, allowed)
+        if clarify:
+            return respond(db, yeu_cau, custom_reply=(clarify, "DA_TRA_LOI", "LAM_RO_CAU_HOI"))
+        payment_block = hoi_thoai.chan_cau_hoi_thanh_toan_chua_xac_minh(
+            db, effective_q, index, allowed
+        )
+        if payment_block:
+            return respond(db, yeu_cau, custom_reply=(payment_block, "THIEU_CAN_CU", None))
+        hit, ambiguous = index.find(effective_q, ctx, allowed)
         if chat and hit and wrong_scope(ctx, *hit[2:]):
             hit = None
         if hit:
@@ -234,11 +280,11 @@ def question(
                 doc, chunk = hit[2:]
                 db.commit()  # Nhả khóa đọc trước khi đợi HTTP.
                 summary = ai_nghiep_vu.tong_hop_tra_loi_chat_tu_tai_lieu(
-                    yeu_cau.cau_hoi, [(doc, chunk)]
+                    effective_q, [(doc, chunk)]
                 )
                 kho.lock(db, shared=True)
                 index = chi_muc.current(db)
-                hit, ambiguous = index.find(yeu_cau.cau_hoi, ctx, allowed)
+                hit, ambiguous = index.find(effective_q, ctx, allowed)
                 if hit:
                     tep.verify(hit[2])
                     if hit[2:] != (doc, chunk):
@@ -250,6 +296,9 @@ def question(
         return respond(db, yeu_cau, hit, summary)
 
     docs, chunks, qa, proposals = exclusions(db, index.docs.values(), ctx)
+    qa = qa | hoi_thoai.lay_qa_hep_can_loai_tru(db, effective_q)
+    off_topic = False
+    tuition_34b = False
     with db.begin_nested() as tentative:
         with Session(bind=db.connection(), join_transaction_mode="create_savepoint") as inner:
             if qa:
@@ -263,7 +312,7 @@ def question(
                             )
                         )
 
-            out = xu_ly_cau_hoi_sinh_vien(yeu_cau, db=inner, nguoi_dung_xac_thuc=user)
+            out = xu_ly_cau_hoi_sinh_vien(effective_req, db=inner, nguoi_dung_xac_thuc=user)
             denied = any(
                 ref.ma_doan in chunks or (not ref.ma_doan and ref.so_hieu_tai_lieu in docs)
                 for ref in out.danh_sach_trich_dan
@@ -282,33 +331,59 @@ def question(
             if not denied and lay_cau_hinh().BAT_XUAT_BAN_QA_LIVE_CHAT:
                 from ung_dung.live_chat.kho_de_xuat import answer
 
-                out = answer(inner, yeu_cau, out)
+                out = answer(inner, effective_req, out)
                 info = getattr(out, "thong_tin_xac_nhan_can_bo", None)
                 denied = bool(info and info.ma_de_xuat in proposals)
         if fallback and out.co_trang_thai != "DA_TRA_LOI":
             denied = True
-        if denied:
+        if not denied and out.co_trang_thai == "THIEU_CAN_CU":
+            if hoi_thoai.la_phan_hoi_nhanh_34b_hoc_phi(out.noi_dung_cau_tra_loi):
+                tuition_34b = True
+        if not denied and not tuition_34b and out.co_trang_thai == "DA_TRA_LOI":
+            if not hoi_thoai.hau_kiem_khop_co_dau(db, effective_q, out):
+                off_topic = True
+            elif chat:
+                out = legacy_answer(db, effective_req, out, allowed)
+                if out.co_trang_thai == "THIEU_CAN_CU":
+                    off_topic = True
+        if denied or off_topic or tuition_34b:
             tentative.rollback()
+        else:
+            out = hoi_thoai.chuan_hoa_tieu_de_fallback_thi_sinh(db, out)
+            out = _restore_original_question(db, out, yeu_cau.cau_hoi, effective_q)
+    if tuition_34b:
+        return respond(
+            db,
+            yeu_cau,
+            custom_reply=(
+                hoi_thoai.tra_loi_lam_ro_hoc_phi(db, index, allowed),
+                "DA_TRA_LOI",
+                "LAM_RO_CAU_HOI",
+            ),
+        )
+    if off_topic:
+        return respond(
+            db,
+            yeu_cau,
+            custom_reply=(hoi_thoai.THONG_BAO_CHUA_CO_CAN_CU_TRUC_TIEP, "THIEU_CAN_CU", None),
+        )
     if denied:
         if lay_cau_hinh().BAT_XET_TUYEN_THU and not fallback:
             from ung_dung.xet_tuyen_thu import tro_ly_chat
 
             soft_reply = tro_ly_chat.tra_loi_tu_van_tuyen_sinh_mem(
-                db, yeu_cau.cau_hoi, yeu_cau.doi_tuong
+                db, effective_q, yeu_cau.doi_tuong
             )
             if soft_reply:
                 return respond(
                     db, yeu_cau, custom_reply=(soft_reply, "DA_TRA_LOI", "TU_VAN_TUYEN_SINH")
                 )
         return respond(db, yeu_cau, fallback, summary)
-    if (
-        out.co_trang_thai == "THIEU_CAN_CU"
-        and lay_cau_hinh().BAT_XET_TUYEN_THU
-    ):
+    if out.co_trang_thai == "THIEU_CAN_CU" and lay_cau_hinh().BAT_XET_TUYEN_THU:
         from ung_dung.xet_tuyen_thu import tro_ly_chat
 
         soft_reply = tro_ly_chat.tra_loi_tu_van_tuyen_sinh_mem(
-            db, yeu_cau.cau_hoi, yeu_cau.doi_tuong
+            db, effective_q, yeu_cau.doi_tuong
         )
         if soft_reply:
             kho.rows(
@@ -332,7 +407,7 @@ def question(
             )
             db.commit()
             return out
-    if chat:
-        out = legacy_answer(db, yeu_cau, out, allowed)
+    if chat and not isinstance(out, PhanHoiD8):
+        out = PhanHoiD8(**out.model_dump(), chat_nguon_gon=True)
     db.commit()
     return out
