@@ -1,9 +1,15 @@
 BEGIN;
 DO $$
 BEGIN
-    IF current_database() !~ '^utt_d7_(test|dev)(_[a-z0-9_]+)?$'
-       OR inet_server_port() IN (5432,5433,5435,5438)
-       OR inet_server_port() IS NULL THEN
+    IF NOT (
+        current_database() = 'utt_ai_assistant_staging'
+        AND inet_server_port() = 5435
+        AND current_setting('app.allow_staging_5435', true) = 'on'
+    ) AND (
+        current_database() !~ '^utt_d7_(test|dev)(_[a-z0-9_]+)?$'
+        OR inet_server_port() IN (5432,5433,5435,5438)
+        OR inet_server_port() IS NULL
+    ) THEN
         RAISE EXCEPTION 'D7 requires a separate utt_d7_test or utt_d7_dev database';
     END IF;
 END $$;

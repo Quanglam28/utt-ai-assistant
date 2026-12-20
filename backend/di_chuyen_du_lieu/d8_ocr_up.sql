@@ -1,8 +1,14 @@
 BEGIN;
 DO $$
 BEGIN
- IF current_database() !~ '^utt_d[78]_(dev|test)(_[a-z0-9_]+)?$'
+ IF NOT (
+    current_database() = 'utt_ai_assistant_staging'
+    AND inet_server_port() = 5435
+    AND current_setting('app.allow_staging_5435', true) = 'on'
+ ) AND (
+    current_database() !~ '^utt_d[78]_(dev|test)(_[a-z0-9_]+)?$'
     OR inet_server_port() IS NULL OR inet_server_port() IN (5432,5433,5435,5438,55464)
+ )
  THEN RAISE EXCEPTION 'OCR requires a separate D8 DEV/test cluster'; END IF;
 END $$;
 SET LOCAL search_path = pg_catalog;

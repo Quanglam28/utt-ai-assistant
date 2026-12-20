@@ -166,6 +166,17 @@ if cai_dat.BAT_XET_TUYEN_THU:
     from ung_dung.api.v1 import xet_tuyen_thu
     ung_dung.include_router(xet_tuyen_thu.router)
 
+def _cho_phep_staging_5435(target) -> bool:
+    return bool(
+        cai_dat.CHO_PHEP_NANG_CAP_STAGING_5435
+        and target.host in ("127.0.0.1", "localhost")
+        and not target.query
+        and target.username == "utt_app_runtime"
+        and target.port == 5435
+        and target.database == "utt_ai_assistant_staging"
+    )
+
+
 if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
         or cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT):
     from ung_dung.api.v1 import de_xuat_qa
@@ -174,8 +185,10 @@ if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
     import re
 
     target = make_url(cai_dat.URL_CSDL)
-    if (not re.fullmatch(r"utt_d7_(test|dev)(_[a-z0-9_]+)?", target.database or "")
-            or target.port in (None, 5432, 5433, 5435, 5438)):
+    if not _cho_phep_staging_5435(target) and (
+        not re.fullmatch(r"utt_d7_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+        or target.port in (None, 5432, 5433, 5435, 5438)
+    ):
         raise RuntimeError("D7 chỉ chạy trên CSDL dev/test riêng.")
 
     ung_dung.include_router(de_xuat_qa.router)
@@ -196,9 +209,11 @@ if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
     from ung_dung.luoc_do.khuon_mau import PhanHoiD8
 
     target = make_url(cai_dat.URL_CSDL)
-    if (target.host != "127.0.0.1" or target.query or target.username != "utt_app_runtime"
-            or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
-            or target.port in (None, 5432, 5433, 5435, 5438, 55464)):
+    if not _cho_phep_staging_5435(target) and (
+        target.host != "127.0.0.1" or target.query or target.username != "utt_app_runtime"
+        or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+        or target.port in (None, 5432, 5433, 5435, 5438, 55464)
+    ):
         raise RuntimeError("D8 chỉ chạy trên cụm DEV/test riêng.")
     if cai_dat.BAT_D8_AI:
         from ung_dung.api.v1 import ai_d8
