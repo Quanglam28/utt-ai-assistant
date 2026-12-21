@@ -1,5 +1,9 @@
 {
   "rewrites": [
+    {
+      "source": "/api/v1/d8/cong-khai/:path*",
+      "destination": "https://utt-ai-assistant-api.onrender.com/api/v1/d8/cong-khai/:path*"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { apiD8, dich_vu_api } from '../dich_vu/dich_vu_api';
+import { apiD8, dich_vu_api, chuanHoaDuongDanNguonApi } from '../dich_vu/dich_vu_api';
 import {
   TaiLieuDto,
   PhanHoiXemTruocTaiLieuDto,
@@ -681,9 +681,9 @@ const KhoD6: React.FC = () => {
                     </td>
                     <td className="p-3 font-medium text-slate-800 max-w-xs">
                       <div>{tl.tieu_de}</div>
-                      {tl.url_nguon && (
+                      {tl.url_nguon && chuanHoaDuongDanNguonApi(tl.url_nguon) && (
                         <a
-                          href={tl.url_nguon}
+                          href={chuanHoaDuongDanNguonApi(tl.url_nguon)}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-[10px] text-sky-600 hover:underline mt-0.5"
