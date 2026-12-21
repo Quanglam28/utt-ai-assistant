@@ -1,23 +1,82 @@
 """Bọc tuyến câu hỏi. Commit nội bộ của D6/D7 chỉ kết thúc savepoint."""
 
+import math
 import re
+import unicodedata
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from fastapi import Depends, HTTPException
 from sqlalchemy import event
 from sqlalchemy.orm import Session, with_loader_criteria
+from ung_dung.api.v1 import dieu_tuyen as _dieu_tuyen
 from ung_dung.api.v1.dieu_tuyen import xu_ly_cau_hoi_sinh_vien
 from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 from ung_dung.co_so_du_lieu.ket_noi import lay_phien_csdl
 from ung_dung.luoc_do.khuon_mau import CauHoiD8, PhanHoiD8, ThongTinTrichDan
 from ung_dung.mo_hinh.csdl import KhoHoiDap, PhienHoiThoai, TinNhan
+from ung_dung.tao_cau_tra_loi.bo_danh_gia_can_cu import (
+    MAU_BAC_HOC_KHONG_PHU_HOP,
+    MAU_CAN_THIEP_HOAC_XIN_PHEP_GIAN_LAN,
+    MAU_HANH_DONG_DAI_HOC,
+    MAU_HOI_CHE_TAI_KY_LUAT,
+    MAU_TIEN_DE_GIA_MAO,
+    BoDanhGiaCanCu,
+)
+from ung_dung.tao_cau_tra_loi.ung_vien_rag import chuan_hoa_ung_vien_qa
+from ung_dung.tien_ich import guard_1545
 from ung_dung.tien_ich.bao_mat import (
     lay_nguoi_dung_hien_tai_tuy_chon,
     xac_dinh_quyen_truy_cap_tai_lieu,
 )
+from ung_dung.tien_ich.phan_dinh_khoa import nhan_dien_khoa_tuyen_sinh
+from ung_dung.tien_ich.tu_dien import chuan_hoa_cau_hoi
+from ung_dung.tim_kiem.bo_tim_kiem import bo_dau_tieng_viet
 
 from . import ai_nghiep_vu, chi_muc, hoi_thoai, kho, nguon_chat, tep
+
+_NFC_FILLER = {
+    "là", "và", "hoặc", "hay", "của", "với", "về", "tại", "ở", "từ", "đến", "để",
+    "thì", "mà", "nếu", "vì", "do", "nên", "nhưng", "vậy", "thế", "nào", "sao",
+    "gì", "đâu", "khi", "những", "các", "nhé", "nha", "ạ", "ơi", "em", "ad",
+    "cho", "hỏi", "xin", "muốn", "biết", "được", "bị", "theo", "gồm", "hiện", "nay", "utt",
+}
+_D8_STOP = {
+    "em", "ad", "oi", "nhieu", "nhung", "cac", "cua", "voi", "nhe", "nha", "vay", "gom", "neu",
+    "cho", "hoi", "xin", "muon", "biet", "va", "hoac", "hay", "tu", "den", "trong",
+    "nhu", "nao", "duoc", "theo", "hien", "nay", "khi", "gi", "utt",
+}
+_RBAC_STOP = _D8_STOP | {"noi", "bo", "a"}
+
+
+def _trich_tu_khoa_cot_loi(q: str, extra_stop: set[str] | None = None) -> list[str]:
+    s_clean = re.sub(
+        r"\b(?:có thể|co the|như thế nào|nhu the nao|thế nào|the nao|là gì|la gi|bao nhiêu|bao nhieu|ở đâu|o dau|cho hỏi|cho hoi|xin hỏi|xin hoi|muốn biết|muon biet|đối với|doi voi|về việc|ve viec|theo quy định|theo qđ|theo tb)\b",
+        " ",
+        q.lower(),
+    )
+    s_clean = re.sub(r"^\s*(?:cách|cach|hướng dẫn|huong dan|làm sao để|lam sao de|làm sao|lam sao)\s+", " ", s_clean)
+    nfc = unicodedata.normalize("NFC", s_clean)
+    has_diacritics = bo_dau_tieng_viet(nfc) != nfc
+    stop = _D8_STOP | (extra_stop or set())
+    kept = []
+    for w in re.findall(r"[a-zà-ỹ0-9]+", nfc):
+        if has_diacritics and w in _NFC_FILLER:
+            continue
+        kept.append(bo_dau_tieng_viet(w))
+    s_kd = " ".join(kept)
+    if not extra_stop:
+        s_kd = re.sub(
+            r"\b(?:k|khoa)\s*\d\d\b|\bhe\s+(?:chinh\s+quy|tu\s+xa|vua\s+lam\s+vua\s+hoc|vlvh|lien\s+thong)\b|\b(?:he|chinh\s+quy)\b",
+            " ",
+            s_kd,
+        )
+    return [t for t in re.findall(r"[a-z0-9]+", s_kd) if len(t) >= 2 and t not in stop]
+_THONG_BAO_TU_CHOI_RBAC = (
+    "Thông tin này thuộc phạm vi tài liệu nghiệp vụ nội bộ của Nhà trường. "
+    "Theo quy định phân quyền bảo mật, nội dung này chỉ cung cấp cho Cán bộ quản lý / Cán bộ đào tạo "
+    "có thẩm quyền sau khi xác thực danh tính."
+)
 
 
 def respond(db, req, hit=None, summary=None, *, source_reply=None, custom_reply=None):
@@ -234,6 +293,340 @@ def _restore_original_question(db, out, original_q: str, expanded_q: str):
     return out
 
 
+def _doc_base_nums(so_hieu: str | None) -> set[str]:
+    if not so_hieu:
+        return set()
+    nums = set()
+    for part in re.findall(r"\b(\d{3,4})\b", so_hieu):
+        if not (2000 <= int(part) <= 2099):
+            nums.add(part)
+    return nums
+
+
+def _d6_doc_numbers(db: Session) -> set[str]:
+    nums = set()
+    for row in kho.rows(db, "SELECT DISTINCT so_hieu FROM public.tai_lieu WHERE NOT da_xoa"):
+        nums.update(_doc_base_nums(row["so_hieu"]))
+    return nums
+
+
+def _matches_internal_rbac(db: Session, index, effective_q: str, ctx, allowed) -> bool:
+    if "NOI_BO_CAN_BO" in allowed:
+        return False
+    q_kd = " ".join(re.findall(r"[a-z0-9/]+", bo_dau_tieng_viet(effective_q.lower())))
+    q_no_year = re.sub(r"\b\d{1,4}/20\d{2}\b", " ", q_kd)
+    q_toks = _trich_tu_khoa_cot_loi(effective_q, _RBAC_STOP)
+    q_tok_set = set(q_toks)
+    q_bgs = [f"{q_toks[i]} {q_toks[i + 1]}" for i in range(len(q_toks) - 1)]
+
+    # 1. Tín hiệu động từ tài liệu D8 nội bộ (nếu có) trước khi lọc quyền
+    if index and any(d["pham_vi_truy_cap"] not in allowed for d in index.docs.values()):
+        all_scopes = list(dict.fromkeys([*allowed, "NOI_BO_CAN_BO", "NOI_BO_GIANG_VIEN"]))
+        hit_all, _ = index.find(effective_q, ctx, all_scopes)
+        if hit_all and hit_all[2]["pham_vi_truy_cap"] not in allowed:
+            return True
+
+    # 2. Tín hiệu động từ tài liệu & Q&A ngoài phạm vi được phép trong DB (public)
+    all_docs = list(
+        kho.rows(
+            db,
+            """SELECT ma_tai_lieu, so_hieu, tieu_de, pham_vi_truy_cap
+               FROM public.tai_lieu
+               WHERE NOT da_xoa""",
+        )
+    )
+    allowed_set = set(allowed)
+    restricted_meta = [r for r in all_docs if r["pham_vi_truy_cap"] not in allowed_set]
+    internal_qas_all = list(
+        kho.rows(
+            db,
+            """SELECT q.pham_vi_truy_cap, q.cau_hoi, b.cau_hoi_bien_the
+               FROM public.kho_hoi_dap q
+               LEFT JOIN public.bien_the_cau_hoi b ON b.qa_id = q.ma_qa""",
+        )
+    )
+    internal_qas = [r for r in internal_qas_all if r["pham_vi_truy_cap"] not in allowed_set]
+    if not restricted_meta and not internal_qas:
+        return False
+
+    internal_docs = []
+    if restricted_meta:
+        restricted_ids = [r["ma_tai_lieu"] for r in restricted_meta]
+        chunk_by_doc: dict = {}
+        for row in kho.rows(
+            db,
+            """SELECT p.tai_lieu_id, d.noi_dung
+               FROM public.phien_ban_tai_lieu p
+               JOIN public.doan_tai_lieu d ON d.phien_ban_id = p.ma_phien_ban
+               WHERE p.tai_lieu_id = ANY(:ids)""",
+            ids=restricted_ids,
+        ):
+            chunk_by_doc.setdefault(row["tai_lieu_id"], []).append(row["noi_dung"] or "")
+        for r in restricted_meta:
+            bodies = chunk_by_doc.get(r["ma_tai_lieu"]) or [""]
+            for body in bodies:
+                internal_docs.append(
+                    {"so_hieu": r["so_hieu"], "tieu_de": r["tieu_de"], "noi_dung": body}
+                )
+
+    internal_nums = set()
+    public_nums = {
+        n
+        for row in all_docs
+        if row["pham_vi_truy_cap"] in allowed_set
+        for n in _doc_base_nums(row["so_hieu"])
+    } | {
+        n
+        for d in (index.docs.values() if index else ())
+        if d["pham_vi_truy_cap"] in allowed_set
+        for n in _doc_base_nums(d.get("so_hieu"))
+    }
+    for row in internal_docs:
+        internal_nums.update(_doc_base_nums(row["so_hieu"]))
+        sh_kd = bo_dau_tieng_viet((row["so_hieu"] or "").lower())
+        if sh_kd and sh_kd in q_kd:
+            return True
+    if any(re.search(rf"\b{re.escape(n)}\b", q_no_year) for n in internal_nums):
+        return True
+
+    # Nếu câu hỏi nêu đích danh một số hiệu được phép truy cập (vd 4696) thì không chặn nhầm theo từ khóa chung
+    if any(re.search(rf"\b{re.escape(n)}\b", q_no_year) for n in public_nums - internal_nums):
+        return False
+    if len(q_toks) >= 2:
+        for row in internal_qas:
+            for txt in (row["cau_hoi"], row["cau_hoi_bien_the"]):
+                if not txt:
+                    continue
+                qa_words = re.findall(r"[a-z0-9]+", bo_dau_tieng_viet(txt.lower()))
+                qa_bgs = {f"{qa_words[i]} {qa_words[i + 1]}" for i in range(len(qa_words) - 1)}
+                qa_toks = {t for t in qa_words if len(t) >= 2 and t not in _RBAC_STOP}
+                if not qa_toks:
+                    continue
+                common = q_tok_set & qa_toks
+                cov = len(common) / min(len(q_tok_set), len(qa_toks))
+                bg_hit = (not q_bgs) or any(bg in qa_bgs for bg in q_bgs)
+                if len(common) >= 3 and cov >= 0.60 and bg_hit:
+                    return True
+
+        public_title_bg = max(
+            (
+                sum(
+                    1
+                    for bg in q_bgs
+                    if bg
+                    in {
+                        f"{tw[i]} {tw[i + 1]}"
+                        for tw in [
+                            re.findall(
+                                r"[a-z0-9]+",
+                                bo_dau_tieng_viet((d.get("tieu_de") or "").lower()),
+                            )
+                        ]
+                        for i in range(len(tw) - 1)
+                    }
+                )
+                for d in (index.docs.values() if index else ())
+                if d["pham_vi_truy_cap"] in allowed
+            ),
+            default=0,
+        )
+        internal_title_bg = max(
+            (
+                sum(
+                    1
+                    for bg in q_bgs
+                    if bg
+                    in {
+                        f"{tw[i]} {tw[i + 1]}"
+                        for tw in [
+                            re.findall(
+                                r"[a-z0-9]+",
+                                bo_dau_tieng_viet((r["tieu_de"] or "").lower()),
+                            )
+                        ]
+                        for i in range(len(tw) - 1)
+                    }
+                )
+                for r in internal_docs
+            ),
+            default=0,
+        )
+        if public_title_bg >= 2 and public_title_bg > internal_title_bg:
+            return False
+
+        for row in internal_docs:
+            doc_words = re.findall(
+                r"[a-z0-9]+",
+                bo_dau_tieng_viet(f"{row['tieu_de'] or ''} {row['noi_dung'] or ''}".lower()),
+            )
+            doc_toks = set(doc_words)
+            doc_bgs = {f"{doc_words[i]} {doc_words[i + 1]}" for i in range(len(doc_words) - 1)}
+            common = q_tok_set & doc_toks
+            bg_hits = sum(1 for bg in q_bgs if bg in doc_bgs)
+            if len(common) >= 3 and (len(common) / len(q_tok_set)) >= 0.55 and bg_hits >= 2:
+                return True
+    return False
+
+
+_INST_STOP = {
+    "sinh", "vien", "truong", "nha", "utt", "dhcngtvt", "quy", "dinh", "che",
+    "thong", "bao", "thu", "tuc", "ho", "so", "nam", "tai",
+}
+
+
+def _d8_hit_hop_le(db: Session, index, q: str, doc: dict, chunk: dict) -> bool:
+    q_kd = bo_dau_tieng_viet(q.lower())
+    sh = (doc.get("so_hieu") or "").upper()
+    title_kd = bo_dau_tieng_viet((doc.get("tieu_de") or "").lower())
+    chunk_no_url = re.sub(r"https?://[^\s/]+/[^\s)]+", " ", chunk.get("noi_dung", ""))
+    ev_kd = " ".join(
+        re.findall(
+            r"[a-z0-9]+",
+            bo_dau_tieng_viet(f"{doc.get('tieu_de', '')} {doc.get('so_hieu', '')} {chunk_no_url}".lower()),
+        )
+    )
+
+    # 1. Lệch năm học (2024/2025 vs 2026, hoặc năm tương lai xa không có trong văn bản)
+    q_no_doc = re.sub(r"\b\d{1,4}/20\d{2}\b", " ", q_kd)
+    if ("2024" in q_no_doc or "2025" in q_no_doc) and "2026" not in q_no_doc:
+        if "2026" in sh or "2026" in title_kd or "606/" in sh or "6627/" in sh:
+            return False
+    for yr in re.findall(r"\b(20(?:2[7-9]|3\d))\b", q_no_doc):
+        if yr not in sh and yr not in ev_kd:
+            return False
+
+    # 2. Lệch số hiệu văn bản (đối chiếu động với DB + index)
+    d8_nums = {n for d in index.docs.values() for n in _doc_base_nums(d.get("so_hieu"))}
+    d6_only_nums = _d6_doc_numbers(db) - d8_nums
+    cited_d8 = [n for n in d8_nums if re.search(rf"\b{re.escape(n)}\b", q_no_doc)]
+    if cited_d8 and not any(n in sh for n in cited_d8):
+        return False
+    if not cited_d8 and any(re.search(rf"\b{re.escape(n)}\b", q_no_doc) for n in d6_only_nums):
+        return False
+
+    # 3. Lệch mã cơ sở / địa bàn (GTA / GTP / GTV, Thái Nguyên / Vĩnh Phúc / Phú Thọ / Hà Nội)
+    for code in re.findall(r"\b(gt[a-z])\b", q_kd):
+        if code.upper() not in sh and code not in ev_kd:
+            return False
+    if "thai nguyen" in q_kd and "thai nguyen" not in ev_kd:
+        return False
+    if "vinh phuc" in q_kd and "vinh phuc" not in ev_kd:
+        return False
+    if "phu tho" in q_kd and "phu tho" not in ev_kd:
+        return False
+    if "ha noi" in q_kd and "GTP" in sh and "ha noi" not in ev_kd:
+        return False
+
+    # 4. Chủ đề ngoài D8 hoặc không có trong đoạn trả về
+    for anchor in (
+        "ky tuc xa", "ktx", "thu vien", "gui xe", "ve xe", "cang tin", "com trua",
+        "xe buyt", "tuyen dung", "thoi khoa bieu", "gio chuan", "nghien cuu sinh",
+        "isi", "scopus", "e-office", "hoi dong truong", "thu khoa", "a khoa", "bao ve cong",
+        "thuong binh", "benh binh", "dan toc thieu so", "ho ngheo",
+    ):
+        pat = rf"\b{re.escape(anchor)}\b"
+        if re.search(pat, q_kd) and not re.search(pat, ev_kd):
+            return False
+
+    # 5. Độ phủ từ đặc trưng + bigram/trigram liên tiếp (kèm kiểm tra cụm ngắn tránh trùng từ đơn/sai dấu)
+    toks = _trich_tu_khoa_cot_loi(q)
+    uniq_toks = list(dict.fromkeys(toks))
+    if len(uniq_toks) >= 2:
+        ev_words = ev_kd.split()
+        ev_set = set(ev_words)
+        ev_bgs = {f"{ev_words[i]} {ev_words[i + 1]}" for i in range(len(ev_words) - 1)}
+        cov = sum(1 for t in uniq_toks if t in ev_set) / len(uniq_toks)
+        bgs = list(dict.fromkeys(f"{toks[i]} {toks[i + 1]}" for i in range(len(toks) - 1)))
+        bg_hits = sum(1 for bg in bgs if bg in ev_bgs)
+        bg_cov = (bg_hits / len(bgs)) if bgs else 1.0
+        title_matched = bool(cited_d8 and any(n in sh for n in cited_d8))
+        subst_toks = [t for t in uniq_toks if t not in _INST_STOP]
+        subst_bgs = list(
+            dict.fromkeys(
+                f"{toks[i]} {toks[i + 1]}"
+                for i in range(len(toks) - 1)
+                if toks[i] not in _INST_STOP and toks[i + 1] not in _INST_STOP
+            )
+        )
+        if index and index.total_docs and len(subst_toks) >= 2:
+            idf_w = {
+                t: math.log((index.total_docs + 1.0) / (index.df_counts.get(t, 0) + 1.0)) + 1.0
+                for t in subst_toks
+            }
+            idf_total = sum(idf_w.values()) or 1.0
+            idf_cov = sum(idf_w[t] for t in subst_toks if t in ev_set) / idf_total
+            min_idf_cov = 0.50 if title_matched else 0.64
+            if len(subst_toks) >= 3 and idf_cov < min_idf_cov:
+                return False
+            oov_missing = sum(
+                1 for t in subst_toks
+                if t not in index.corpus_words and t not in ev_set and not t.isdigit()
+            )
+            if not title_matched and len(subst_toks) >= 4 and oov_missing >= 2:
+                return False
+        subst_bg_hits = sum(1 for bg in subst_bgs if bg in ev_bgs)
+        if len(subst_toks) >= 3 and subst_bgs and subst_bg_hits == 0:
+            return False
+        if not title_matched and len(subst_bgs) >= 5 and (subst_bg_hits / len(subst_bgs)) < 0.20:
+            return False
+        if len(uniq_toks) <= 4 and len(bgs) >= 3:
+            if cov < 0.75 or bg_cov < 0.75:
+                return False
+        elif len(uniq_toks) <= 5 and len(bgs) >= 2:
+            if cov < 0.70 or bg_cov < 0.50:
+                return False
+        else:
+            min_cov = 0.58 if (title_matched and bg_hits >= 2) else 0.65
+            if cov < min_cov or (len(uniq_toks) >= 3 and bg_hits == 0):
+                return False
+            if (
+                len(uniq_toks) >= 7
+                and not title_matched
+                and len(chunk.get("noi_dung") or "") >= 1800
+            ):
+                tgs = [f"{toks[i]} {toks[i + 1]} {toks[i + 2]}" for i in range(len(toks) - 2)]
+                ev_tgs = {
+                    f"{ev_words[i]} {ev_words[i + 1]} {ev_words[i + 2]}"
+                    for i in range(len(ev_words) - 2)
+                }
+                if tgs and not any(tg in ev_tgs for tg in tgs):
+                    return False
+    return True
+
+
+def _find_d8_hit(db: Session, index, effective_q: str, effective_req, ctx, allowed, chat: bool):
+    q_kd = bo_dau_tieng_viet(effective_q.lower())
+    hit, ambiguous = index.find(effective_q, ctx, allowed)
+    # Chỉ gỡ ctx.unclear cho tài liệu TAT_CA khi không phải câu hỏi so sánh quy chế (1710/368/1545)
+    # và SAU KHI đã qua đủ cả wrong_scope lẫn d8_hit_hop_le.
+    if (
+        not hit
+        and ambiguous
+        and ctx.unclear
+        and nhan_dien_khoa_tuyen_sinh(effective_q) != "SO_SANH"
+        and not any(k in q_kd for k in ("1710", "368", "1545", "chuyen"))
+    ):
+        ctx_relaxed = chi_muc.Context(effective_req)
+        ctx_relaxed.unclear = False
+        ctx_relaxed.year = None
+        ctx_relaxed.system = None
+        cand_hit, _ = index.find(effective_q, ctx_relaxed, allowed)
+        if (
+            cand_hit
+            and not cand_hit[2]["khoa_tu"]
+            and not cand_hit[2]["khoa_den"]
+            and cand_hit[2]["he_dao_tao"] == "TAT_CA"
+            and not (chat and wrong_scope(ctx, *cand_hit[2:]))
+            and _d8_hit_hop_le(db, index, effective_q, *cand_hit[2:])
+        ):
+            return cand_hit, False
+    if hit and ((chat and wrong_scope(ctx, *hit[2:])) or not _d8_hit_hop_le(db, index, effective_q, *hit[2:])):
+        return None, False
+    if not hit and ambiguous and ctx.unclear:
+        return None, False
+    return hit, ambiguous
+
+
 def question(
     yeu_cau: CauHoiD8,
     db: Session = Depends(lay_phien_csdl),
@@ -259,9 +652,28 @@ def question(
         if effective_q == yeu_cau.cau_hoi
         else yeu_cau.model_copy(update={"cau_hoi": effective_q})
     )
+
+    # Rào chắn an toàn (OOS, tiền đề giả mạo, bậc học không phù hợp) trước Index.find
+    la_oos, tb_oos = BoDanhGiaCanCu.nhan_dien_out_of_scope(effective_q)
+    if la_oos:
+        return respond(db, yeu_cau, custom_reply=(tb_oos, "THIEU_CAN_CU", None))
+    if MAU_TIEN_DE_GIA_MAO.search(effective_q) and (
+        not MAU_HOI_CHE_TAI_KY_LUAT.search(effective_q)
+        or MAU_CAN_THIEP_HOAC_XIN_PHEP_GIAN_LAN.search(effective_q)
+    ):
+        return respond(db, yeu_cau)
+    if MAU_BAC_HOC_KHONG_PHU_HOP.search(effective_q) and MAU_HANH_DONG_DAI_HOC.search(effective_q):
+        return respond(db, yeu_cau)
+
     ctx = chi_muc.Context(effective_req)
+    hit = None
+    ambiguous = False
     try:
         index = chi_muc.current(db)
+        # Kiểm tra RBAC động trên toàn bộ tài liệu/Q&A NOI_BO_CAN_BO trước Index.find
+        if _matches_internal_rbac(db, index, effective_q, ctx, allowed):
+            return respond(db, yeu_cau, custom_reply=(_THONG_BAO_TU_CHOI_RBAC, "THIEU_CAN_CU", None))
+
         clarify = hoi_thoai.lam_ro_cau_hoi_rong(db, effective_q, yeu_cau.doi_tuong, index, allowed)
         if clarify:
             return respond(db, yeu_cau, custom_reply=(clarify, "DA_TRA_LOI", "LAM_RO_CAU_HOI"))
@@ -270,9 +682,43 @@ def question(
         )
         if payment_block:
             return respond(db, yeu_cau, custom_reply=(payment_block, "THIEU_CAN_CU", None))
-        hit, ambiguous = index.find(effective_q, ctx, allowed)
-        if chat and hit and wrong_scope(ctx, *hit[2:]):
-            hit = None
+
+        # Ưu tiên guard_1545 và kho_hoi_dap đã xác minh PDF trước D8;
+        # chỉ nhường D8 khi thực sự có văn bản D8 mới hơn khớp chủ đề/niên khóa (2026/2027/GTA/GTP/K77) chặt hơn.
+        q_kd = bo_dau_tieng_viet(effective_q.lower())
+        d8_nums = {n for d in index.docs.values() for n in _doc_base_nums(d.get("so_hieu"))}
+        q_no_doc = re.sub(r"\b\d{1,4}/20\d{2}\b", " ", q_kd)
+        has_newer_d8_marker = bool(
+            re.search(r"\b(?:2026|2027|gta|gtp|k\s*77|khoa\s*77)\b", q_no_doc)
+            or any(re.search(rf"\b{re.escape(n)}\b", q_no_doc) for n in d8_nums)
+        )
+        d6_priority = False
+        if guard_1545.route(effective_q) is not None:
+            if not has_newer_d8_marker:
+                d6_priority = True
+            else:
+                cand_d8, _ = _find_d8_hit(db, index, effective_q, effective_req, ctx, allowed, chat)
+                if not cand_d8:
+                    d6_priority = True
+
+        if not d6_priority and not has_newer_d8_marker:
+            ch_norm = chuan_hoa_cau_hoi(effective_q)
+            qa_hit = _dieu_tuyen.tim_kiem_kho_hoi_dap(
+                effective_q, ch_norm, yeu_cau.doi_tuong or "KHAC", db, allowed
+            )
+            if (
+                qa_hit
+                and qa_hit.get("doan_id") is not None
+                and float(qa_hit.get("diem_khop") or 0.0) >= 0.90
+            ):
+                uv_qa = chuan_hoa_ung_vien_qa(qa_hit)
+                if BoDanhGiaCanCu.kiem_tra_ung_vien_qa(effective_q, uv_qa, allowed)[0]:
+                    _, _, qa_ex, _ = exclusions(db, index.docs.values(), ctx)
+                    if qa_hit.get("ma_qa") not in qa_ex:
+                        d6_priority = True
+
+        if not d6_priority:
+            hit, ambiguous = _find_d8_hit(db, index, effective_q, effective_req, ctx, allowed, chat)
         if hit:
             tep.verify(hit[2])
             if chat:
@@ -284,7 +730,9 @@ def question(
                 )
                 kho.lock(db, shared=True)
                 index = chi_muc.current(db)
-                hit, ambiguous = index.find(effective_q, ctx, allowed)
+                hit, ambiguous = _find_d8_hit(
+                    db, index, effective_q, effective_req, ctx, allowed, chat
+                )
                 if hit:
                     tep.verify(hit[2])
                     if hit[2:] != (doc, chunk):
@@ -367,8 +815,11 @@ def question(
             yeu_cau,
             custom_reply=(hoi_thoai.THONG_BAO_CHUA_CO_CAN_CU_TRUC_TIEP, "THIEU_CAN_CU", None),
         )
+    oos_campus_admissions = bool(
+        re.search(r"\b(?:gtv|vinh phuc|thai nguyen)\b", bo_dau_tieng_viet(effective_q.lower()))
+    )
     if denied:
-        if lay_cau_hinh().BAT_XET_TUYEN_THU and not fallback:
+        if lay_cau_hinh().BAT_XET_TUYEN_THU and not fallback and not oos_campus_admissions:
             from ung_dung.xet_tuyen_thu import tro_ly_chat
 
             soft_reply = tro_ly_chat.tra_loi_tu_van_tuyen_sinh_mem(
@@ -379,7 +830,7 @@ def question(
                     db, yeu_cau, custom_reply=(soft_reply, "DA_TRA_LOI", "TU_VAN_TUYEN_SINH")
                 )
         return respond(db, yeu_cau, fallback, summary)
-    if out.co_trang_thai == "THIEU_CAN_CU" and lay_cau_hinh().BAT_XET_TUYEN_THU:
+    if out.co_trang_thai == "THIEU_CAN_CU" and lay_cau_hinh().BAT_XET_TUYEN_THU and not oos_campus_admissions:
         from ung_dung.xet_tuyen_thu import tro_ly_chat
 
         soft_reply = tro_ly_chat.tra_loi_tu_van_tuyen_sinh_mem(
