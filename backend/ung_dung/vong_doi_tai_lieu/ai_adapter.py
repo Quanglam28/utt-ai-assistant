@@ -1,5 +1,6 @@
 """REST cho D8. Mỗi yêu cầu dùng một adapter, không giữ khóa hay prompt trong thống kê."""
 
+import logging
 import re
 from time import monotonic
 from typing import Protocol
@@ -7,6 +8,8 @@ from typing import Protocol
 import httpx
 from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 from ung_dung.tao_cau_tra_loi.bo_kiem_soat_han_muc import lay_bo_kiem_soat_han_muc
+
+_logger = logging.getLogger(__name__)
 
 BASES = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta",
@@ -169,6 +172,27 @@ class RestAdapter:
         self.base = base
         self._key = key
 
+    def extract_usage(self, data):
+        return None, None
+
+    def _record_usage(self, limiter, model, prompt, raw_json, result, success, error_msg=""):
+        if not limiter:
+            return
+        in_tok, out_tok = self.extract_usage(raw_json) if (success and isinstance(raw_json, dict)) else (None, None)
+        if not isinstance(in_tok, int) or in_tok < 0:
+            in_tok = max(1, len(prompt.encode("utf8")) // 4)
+        if not success:
+            out_tok = 0
+        elif not isinstance(out_tok, int) or out_tok < 0:
+            out_tok = max(1, len(result.encode("utf8")) // 4) if result else 0
+        limiter.ghi_nhan_yeu_cau(
+            ten_mo_hinh=model,
+            so_token_vao=in_tok,
+            so_token_ra=out_tok,
+            thanh_cong=success,
+            ma_loi=error_msg,
+        )
+
     def generate(self, prompt, timeout):
         deadline = monotonic() + timeout
         limiter = (
@@ -176,28 +200,45 @@ class RestAdapter:
         )
         tokens = len(prompt.encode("utf8")) + 8192
         limited = False
+        active_model = self.model_hien_tai
+        reserved = False
         try:
             with httpx.Client(trust_env=False, follow_redirects=False) as client:
                 for model in (self.model_hien_tai, self.backup):
                     if not model:
                         break
+                    active_model = model
                     if limiter and not limiter.kiem_tra_han_muc(model, tokens)[0]:
+                        _logger.warning("D8 AI %s/%s bị chặn bởi bộ giới hạn hạn mức cục bộ.", self.ten_nha_cung_cap, model)
                         raise AiError("Đã chạm hạn mức hoặc đang tạm dừng Gemini.", 429)
+                    reserved = True
                     remaining = deadline - monotonic()
                     if remaining <= 0:
                         raise httpx.TimeoutException("timeout")
                     response = self.send(client, model, prompt, remaining)
                     if response.status_code == 429:
                         limited = True
+                        _logger.warning("D8 AI %s/%s gặp HTTP 429.", self.ten_nha_cung_cap, model)
+                        # Không ghi mã 429 tại đây để không khóa sớm lượt fallback duy nhất trong cùng budget;
+                        # khối finally sẽ gọi ghi_nhan_loi_429() sau khi hết vòng lặp.
+                        self._record_usage(limiter, model, prompt, None, "", False, "RATE_LIMIT_FALLBACK")
+                        reserved = False
                         continue
                     response.raise_for_status()
-                    result = self.extract(response.json())
+                    raw_json = response.json()
+                    result = self.extract(raw_json)
                     if not isinstance(result, str) or len(result) > 64000:
                         raise ValueError
                     self.model_hien_tai = model
+                    self._record_usage(limiter, model, prompt, raw_json, result, True)
+                    reserved = False
                     return result
+            _logger.warning("D8 AI %s hết lượt dự phòng sau HTTP 429.", self.ten_nha_cung_cap)
             raise AiError("Nhà cung cấp đang giới hạn yêu cầu (429).", 429)
         except httpx.TimeoutException:
+            if reserved:
+                self._record_usage(limiter, active_model, prompt, None, "", False, "TIMEOUT")
+            _logger.warning("D8 AI %s/%s quá thời gian chờ (%.1fs).", self.ten_nha_cung_cap, active_model, float(timeout))
             raise AiError("Quá thời gian chờ AI.", 504) from None
         except (
             httpx.HTTPError,
@@ -207,7 +248,15 @@ class RestAdapter:
             TypeError,
             IndexError,
             RecursionError,
-        ):
+        ) as exc:
+            err_code = (
+                f"HTTP {exc.response.status_code}"
+                if isinstance(exc, httpx.HTTPStatusError)
+                else type(exc).__name__
+            )
+            if reserved:
+                self._record_usage(limiter, active_model, prompt, None, "", False, err_code)
+            _logger.warning("D8 AI %s/%s lỗi gọi/phân tích (%s).", self.ten_nha_cung_cap, active_model, err_code)
             raise AiError("Lỗi kết nối hoặc phản hồi AI không hợp lệ.") from None
         finally:
             # Chỉ cho phép một lần dự phòng trong cùng ngân sách, rồi ngắt toàn cụm.
@@ -233,6 +282,12 @@ class GeminiRestFreeAdapter(RestAdapter):
     def extract(self, data):
         return data["candidates"][0]["content"]["parts"][0]["text"]
 
+    def extract_usage(self, data):
+        meta = data.get("usageMetadata") if isinstance(data, dict) else None
+        if isinstance(meta, dict):
+            return meta.get("promptTokenCount"), meta.get("candidatesTokenCount")
+        return None, None
+
 
 class OpenAiCompatibleAdapter(RestAdapter):
     def send(self, client, model, prompt, timeout):
@@ -250,3 +305,9 @@ class OpenAiCompatibleAdapter(RestAdapter):
 
     def extract(self, data):
         return data["choices"][0]["message"]["content"]
+
+    def extract_usage(self, data):
+        usage = data.get("usage") if isinstance(data, dict) else None
+        if isinstance(usage, dict):
+            return usage.get("prompt_tokens"), usage.get("completion_tokens")
+        return None, None

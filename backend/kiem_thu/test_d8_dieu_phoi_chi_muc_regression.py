@@ -35,6 +35,8 @@ from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 from ung_dung.luoc_do.khuon_mau import CauHoiD8
 from ung_dung.vong_doi_tai_lieu import ai_adapter, chi_muc, dieu_phoi
 
+_ORIG_REST_ADAPTER_GENERATE = ai_adapter.RestAdapter.generate
+
 
 @pytest.fixture(scope="module")
 def db_d8_session():
@@ -124,12 +126,30 @@ def test_regression_dang_ky_hoc_phan_khong_tra_1497_dieu_2_hay_2677_dieu_22(db_d
     resp = _ask_d8(db_d8_session, q, "SINH_VIEN")
     assert resp.co_trang_thai == "DA_TRA_LOI"
     cites = _cites(resp)
-    assert all("1497" not in sh and "2677" not in sh for sh in cites), (
+    assert any("1710/QĐ-ĐHCNGTVT" in sh for sh in cites), (
+        f"Câu '{q}' phải trả về 1710/QĐ-ĐHCNGTVT Điều 7, thực tế: {cites}"
+    )
+    assert all("6627" not in sh and "1497" not in sh and "2677" not in sh for sh in cites), (
         f"Sai trích dẫn cho '{q}': {cites}"
     )
     body_low = resp.noi_dung_cau_tra_loi.lower()
-    assert "điều 2" not in body_low or "1497" not in body_low
-    assert "điều 22" not in body_low or "2677" not in body_low
+    assert "điều 7" in body_low or "tổ chức đăng ký học tập" in body_low
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "lịch xác nhận khối lượng học tập và đóng học phí học kỳ 1 năm học 2026-2027",
+        "K76 đóng học phí 2 lần kỳ 1 năm học 2026-2027",
+    ],
+)
+def test_regression_6627_van_chon_dung_cho_lich_khoi_luong_va_dong_hoc_phi_k76(db_d8_session, q):
+    resp = _ask_d8(db_d8_session, q, "SINH_VIEN")
+    assert resp.co_trang_thai == "DA_TRA_LOI"
+    cites = _cites(resp)
+    assert any("6627/TB-ĐHCNGTVT" in sh for sh in cites), (
+        f"Câu '{q}' phải chọn 6627/TB-ĐHCNGTVT, thực tế: {cites}"
+    )
 
 
 @pytest.mark.parametrize(
@@ -311,3 +331,122 @@ def test_regression_rbac_respects_allowed_scope_giang_vien(db_d8_session):
         ctx,
         ["CONG_KHAI", "NOI_BO_GIANG_VIEN"],
     )
+
+
+def test_unit_rest_adapter_records_limiter_usage_on_success_and_error(tmp_path, monkeypatch):
+    import httpx
+    from ung_dung.tao_cau_tra_loi.bo_kiem_soat_han_muc import lay_bo_kiem_soat_han_muc
+    from ung_dung.vong_doi_tai_lieu import ai_adapter
+
+    limiter = lay_bo_kiem_soat_han_muc()
+    monkeypatch.setattr(ai_adapter.RestAdapter, "generate", _ORIG_REST_ADAPTER_GENERATE)
+    old_shared, old_lock = limiter.duong_dan_tep_shared, limiter.duong_dan_khoa
+    limiter.duong_dan_tep_shared = str(tmp_path / "han_muc.json")
+    limiter.duong_dan_khoa = str(tmp_path / "han_muc.json.lock")
+    limiter.dat_lai_thong_ke()
+    try:
+        adapter = ai_adapter.GeminiRestFreeAdapter(
+            {
+                "nha_cung_cap": "gemini",
+                "model": "gemini-3.5-flash-lite",
+                "model_du_phong": "",
+                "la_dich_vu_ngoai": True,
+                "chi_free_tier": True,
+            },
+            ai_adapter.BASES["gemini"],
+            "synthetic-key-for-unit-test",
+        )
+        req = httpx.Request("POST", "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
+
+        def mock_ok(client, model, prompt, timeout):
+            return httpx.Response(
+                200,
+                request=req,
+                json={
+                    "candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}],
+                    "usageMetadata": {"promptTokenCount": 111, "candidatesTokenCount": 22},
+                },
+            )
+
+        with patch.object(adapter, "send", mock_ok):
+            out = adapter.generate("test prompt", 10.0)
+        assert out == '{"ok": true}'
+        stats = limiter.lay_thong_ke()
+        assert stats["tong_so_yeu_cau"] == 1
+        assert stats["so_yeu_cau_thanh_cong"] == 1
+        assert stats["so_yeu_cau_that_bai"] == 0
+        assert stats["tong_token_dau_vao"] == 111
+        assert stats["tong_token_dau_ra"] == 22
+        assert stats["thong_ke_theo_model"]["gemini-3.5-flash-lite"]["thanh_cong"] == 1
+
+        def mock_err(client, model, prompt, timeout):
+            return httpx.Response(500, request=req)
+
+        with patch.object(adapter, "send", mock_err):
+            with pytest.raises(ai_adapter.AiError):
+                adapter.generate("test prompt fail", 10.0)
+        stats_after = limiter.lay_thong_ke()
+        assert stats_after["tong_so_yeu_cau"] == 2
+        assert stats_after["so_yeu_cau_thanh_cong"] == 1
+        assert stats_after["so_yeu_cau_that_bai"] == 1
+        assert stats_after["thong_ke_theo_model"]["gemini-3.5-flash-lite"]["that_bai"] == 1
+    finally:
+        limiter.dat_lai_thong_ke()
+        limiter.duong_dan_tep_shared = old_shared
+        limiter.duong_dan_khoa = old_lock
+
+
+def test_unit_chat_sentences_and_edit_chat_6627_ocr_normalization(caplog):
+    import json
+    import logging
+    from ung_dung.vong_doi_tai_lieu import ai_nghiep_vu
+
+    chunk_6627 = (
+        "BỘ XÂY DỰNG\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\n"
+        "Nhà trường thông báo như sau:\n"
+        "1. Sinh viên đăng nhập vào tài khoản cá nhân để xác nhận khối lượng học "
+        "tập và đóng học phí học kỳ 1 năm học 2026- 2027 từ ngày 11/8/2026 đến hết ngày 17/9/2026.\n"
+        "Lưu ý:\n"
+        "- Sinh viên không xác nhận đăng ký khối lượng học tập đúng hạn sẽ bị xử lý theo quy chế."
+    )
+    sents = set(ai_nghiep_vu.chat_sentences(chunk_6627))
+    assert (
+        "sinh viên đăng nhập vào tài khoản cá nhân để xác nhận khối lượng học tập và "
+        "đóng học phí học kỳ 1 năm học 2026-2027 từ ngày 11/8/2026 đến hết ngày 17/9/2026."
+    ) in sents
+
+    class _FakeProvider:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def generate(self, prompt, timeout):
+            return json.dumps(self.payload, ensure_ascii=False)
+
+    excerpts = [dict(so_hieu="6627/TB-ĐHCNGTVT", tieu_de="Thông báo 6627", so_trang=1, noi_dung=chunk_6627)]
+    ok_md = ai_nghiep_vu.edit_chat(
+        "Lịch xác nhận khối lượng học tập?",
+        excerpts,
+        "Thông báo 6627",
+        _FakeProvider(
+            {
+                "du_can_cu": True,
+                "cac_y": [
+                    "1. Sinh viên đăng nhập vào tài khoản cá nhân để xác nhận khối lượng học tập và đóng học phí học kỳ 1 năm học 2026-2027 từ ngày 11/8/2026 đến hết ngày 17/9/2026.",
+                    "Lưu ý: - Sinh viên không xác nhận đăng ký khối lượng học tập đúng hạn sẽ bị xử lý theo quy chế.",
+                ],
+            }
+        ),
+    )
+    assert ok_md is not None
+    assert "BỘ XÂY DỰNG" not in ok_md
+    assert "2026-2027" in ok_md
+
+    with caplog.at_level(logging.WARNING):
+        bad_md = ai_nghiep_vu.edit_chat(
+            "Lịch xác nhận khối lượng học tập?",
+            excerpts,
+            "Thông báo 6627",
+            _FakeProvider({"du_can_cu": True, "cac_y": ["Phí 999.000 đồng bịa đặt."]}),
+        )
+    assert bad_md is None
+    assert any("sentence_mismatch" in r.message for r in caplog.records)
