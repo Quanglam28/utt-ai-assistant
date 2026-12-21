@@ -32,6 +32,7 @@ du_lieu/chi_muc_vector/*
 *.sig
 backups/
 du_lieu_cach_ly/
+du_lieu/d8/cach_ly/
 du_lieu/tai_lieu_goc/
 node_modules/
 frontend/dist/

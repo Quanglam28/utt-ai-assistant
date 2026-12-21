@@ -27,6 +27,7 @@ from ung_dung.api.v1.dieu_tuyen import dieu_tuyen_v1
 from ung_dung.api.v1.live_chat import live_chat_router
 from ung_dung.live_chat.trung_tam_ws import trung_tam_ws
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 
 cai_dat = lay_cau_hinh()
 
@@ -162,6 +163,97 @@ async def xu_ly_loi_he_thong(request: Request, exc: Exception):
 ung_dung.include_router(dieu_tuyen_v1)
 ung_dung.include_router(live_chat_router)
 
+if cai_dat.BAT_XET_TUYEN_THU:
+    from ung_dung.api.v1 import xet_tuyen_thu
+    ung_dung.include_router(xet_tuyen_thu.router)
+
+def _cho_phep_staging_5435(target) -> bool:
+    return bool(
+        cai_dat.CHO_PHEP_NANG_CAP_STAGING_5435
+        and target.host in ("127.0.0.1", "localhost")
+        and not target.query
+        and target.username == "utt_app_runtime"
+        and target.port == 5435
+        and target.database == "utt_ai_assistant_staging"
+    )
+
+
+def _cho_phep_production_cloud(url_csdl) -> bool:
+    target = make_url(url_csdl) if isinstance(url_csdl, str) else url_csdl
+    host = (target.host or "").strip().lower().strip("[]")
+    sslmode = target.query.get("sslmode") if target.query else None
+    if isinstance(sslmode, (list, tuple)):
+        sslmode = sslmode[0] if sslmode else None
+    return bool(
+        cai_dat.CHO_PHEP_PRODUCTION_CLOUD
+        and (cai_dat.MOI_TRUONG or "").strip().lower() == "san_xuat"
+        and host
+        and host not in ("127.0.0.1", "localhost", "::1")
+        and (sslmode or "").strip().lower() == "require"
+        and bool(target.database)
+        and bool(target.username)
+    )
+
+
+if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
+        or cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT):
+    from ung_dung.api.v1 import de_xuat_qa
+    from ung_dung.luoc_do.khuon_mau import PhanHoiCoNguon
+    import re
+
+    target = make_url(cai_dat.URL_CSDL)
+    if (
+        not _cho_phep_staging_5435(target)
+        and not _cho_phep_production_cloud(target)
+        and (
+            not re.fullmatch(r"utt_d7_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+            or target.port in (None, 5432, 5433, 5435, 5438)
+        )
+    ):
+        raise RuntimeError("D7 chỉ chạy trên CSDL dev/test riêng.")
+
+    ung_dung.include_router(de_xuat_qa.router)
+    if cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT and not cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
+        # Chỉ thay bản sao của route trên ứng dụng này, giữ nguyên router D6.
+        original, = [route for route in ung_dung.routes
+                     if getattr(route, "endpoint", None) is de_xuat_qa.xu_ly_cau_hoi_sinh_vien]
+        ung_dung.router.routes.remove(original)
+        ung_dung.add_api_route(original.path, de_xuat_qa.question, methods=["POST"],
+                               tags=original.tags, response_model=PhanHoiCoNguon)
+
+
+if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
+    import re
+    from ung_dung.api.v1 import vong_doi_tai_lieu
+    from ung_dung.vong_doi_tai_lieu.dieu_phoi import question, xu_ly_cau_hoi_sinh_vien
+    from ung_dung.luoc_do.khuon_mau import PhanHoiD8
+
+    target = make_url(cai_dat.URL_CSDL)
+    if (
+        not _cho_phep_staging_5435(target)
+        and not _cho_phep_production_cloud(target)
+        and (
+            target.host != "127.0.0.1" or target.query or target.username != "utt_app_runtime"
+            or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+            or target.port in (None, 5432, 5433, 5435, 5438, 55464)
+        )
+    ):
+        raise RuntimeError("D8 chỉ chạy trên cụm DEV/test riêng.")
+    if cai_dat.BAT_D8_AI:
+        from ung_dung.api.v1 import ai_d8
+        ung_dung.include_router(ai_d8.router)
+        if cai_dat.BAT_D8_AI_CHAT_TAI_LIEU:
+            from ung_dung.api.v1 import nguon_cong_khai
+            ung_dung.include_router(nguon_cong_khai.router)
+    if cai_dat.BAT_OCR_PDF_SCAN:
+        from ung_dung.api.v1 import ocr_d8
+        ung_dung.include_router(ocr_d8.router)
+    ung_dung.include_router(vong_doi_tai_lieu.router)
+    original, = [r for r in ung_dung.routes if getattr(r, "endpoint", None) is xu_ly_cau_hoi_sinh_vien]
+    ung_dung.router.routes.remove(original)
+    ung_dung.add_api_route(original.path, question, methods=["POST"], tags=original.tags,
+                           response_model=PhanHoiD8)
+
 
 @ung_dung.get("/")
 def trang_chu():
@@ -170,5 +262,7 @@ def trang_chu():
         "he_thong": cai_dat.TEN_HE_THONG,
         "phien_ban": cai_dat.PHIEN_BAN,
         "tai_lieu_api": "/docs",
+        **({"d8": True, "dong_bang": cai_dat.DONG_BANG_KHO_TRI_THUC}
+           if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU else {}),
         "trang_thai": "Hoạt động bình thường"
     }

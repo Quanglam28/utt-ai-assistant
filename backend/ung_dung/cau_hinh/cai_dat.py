@@ -9,6 +9,10 @@ from functools import lru_cache
 
 
 class CauHinhHeThong(BaseSettings):
+    BAT_DE_XUAT_QA_LIVE_CHAT: bool = False
+    BAT_KIEM_DUYET_QA: bool = False
+    BAT_XUAT_BAN_QA_LIVE_CHAT: bool = False
+
     """Lớp cấu hình hệ thống kế thừa từ BaseSettings của Pydantic."""
     
     # 1. Môi trường chung
@@ -83,6 +87,32 @@ class CauHinhHeThong(BaseSettings):
     NGUONG_RERANKER: float = Field(default=0.45, description="Ngưỡng tin cậy của bộ Reranker")
 
     # 8. Chế độ đóng băng ghi kho tri thức (Read-Only Knowledge Freeze cho Pha 1)
+    BAT_QUAN_LY_VONG_DOI_TAI_LIEU: bool = False
+    BAT_OCR_PDF_SCAN: bool = False
+    BAT_D8_AI: bool = False
+    BAT_D8_AI_CHAT_TAI_LIEU: bool = False
+    BAT_XET_TUYEN_THU: bool = False
+    CHO_PHEP_NANG_CAP_STAGING_5435: bool = False
+    CHO_PHEP_PRODUCTION_CLOUD: bool = False
+    THU_MUC_MINH_CHUNG_TUYEN_SINH: str = ""
+    D8_AI_NHA_CUNG_CAP: str = "gemini"
+    D8_AI_CHI_GOI_FREE_TIER: bool = True
+    D8_AI_MODEL: str = ""
+    D8_AI_MODEL_DU_PHONG: str = ""
+    D8_AI_BASE_URL: str = ""
+    GROQ_API_KEY: str = Field("", repr=False)
+    OPENROUTER_API_KEY: str = Field("", repr=False)
+    D8_AI_TIMEOUT_RERANK_GIAY: float = Field(12.0, gt=0, le=60)
+    D8_AI_TIMEOUT_QA_GIAY: float = Field(22.0, gt=0, le=120)
+    D8_AI_TIMEOUT_CHAT_GIAY: float = Field(12.0, gt=0, le=60)
+    D8_AI_MAX_UNG_VIEN: int = Field(8, ge=1, le=8)
+    D8_AI_MAX_QA: int = Field(15, ge=1, le=15)
+    OCR_DPI: int = Field(270, ge=150, le=300)
+    OCR_MAX_PIXELS: int = Field(12_000_000, ge=100_000, le=20_000_000)
+    OCR_MAX_TRANG: int = Field(20, ge=1, le=100)
+    OCR_TIMEOUT_TRANG: int = Field(45, ge=1, le=180)
+    OCR_TIMEOUT_TAC_VU: int = Field(300, ge=1, le=1800)
+    OCR_NGUONG_TIN_CAY: int = Field(70, ge=0, le=100)
     DONG_BANG_KHO_TRI_THUC: bool = Field(
         default=True,
         description="Bật chế độ đóng băng ghi kho tri thức (chặn 8 API ghi Admin CMS bằng HTTP 503 trước khi ghi đĩa/DB)"

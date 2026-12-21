@@ -10,6 +10,8 @@ export interface ThongTinNguoiDung {
 }
 
 interface PropsBieuMauChaoMung {
+  thong_tin_cu?: ThongTinNguoiDung;
+  doi_tuong_cu?: string;
   onHoanThanh: (thong_tin: ThongTinNguoiDung) => void;
   onCheDoKhach: (doi_tuong?: string) => void;
 }
@@ -22,14 +24,18 @@ interface PropsBieuMauChaoMung {
  * 3. Họa tiết chân trang: Đường lượn sóng mềm mại kết hợp biểu tượng Tàu cao tốc & Cầu dây văng
  */
 export const BieuMauChaoMung: React.FC<PropsBieuMauChaoMung> = ({
+  thong_tin_cu,
+  doi_tuong_cu,
   onHoanThanh,
   onCheDoKhach,
 }) => {
-  const [ho_va_ten, setHoVaTen] = useState('');
-  const [so_dien_thoai, setSoDienThoai] = useState('');
-  const [doi_tuong, setDoiTuong] = useState('SINH_VIEN');
-  const [email, setEmail] = useState('');
-  const [dong_y_dieu_khoan, setDongYDieuKhoan] = useState(false);
+  const [ho_va_ten, setHoVaTen] = useState(
+    thong_tin_cu?.ho_va_ten && thong_tin_cu.ho_va_ten !== 'Bạn' ? thong_tin_cu.ho_va_ten : ''
+  );
+  const [so_dien_thoai, setSoDienThoai] = useState(thong_tin_cu?.so_dien_thoai || '');
+  const [doi_tuong, setDoiTuong] = useState(thong_tin_cu?.doi_tuong || doi_tuong_cu || 'SINH_VIEN');
+  const [email, setEmail] = useState(thong_tin_cu?.email || '');
+  const [dong_y_dieu_khoan, setDongYDieuKhoan] = useState(Boolean(thong_tin_cu));
   const [thong_bao_loi, setThongBaoLoi] = useState<string | null>(null);
 
   // 7 Nhóm đối tượng chuẩn hóa phục vụ RAG cá nhân hóa
@@ -45,6 +51,15 @@ export const BieuMauChaoMung: React.FC<PropsBieuMauChaoMung> = ({
 
   const xu_ly_gui = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const ten_sach = ho_va_ten.normalize('NFC').trim();
+    if (ten_sach) {
+      const so_chu_cai = (ten_sach.match(/\p{L}/gu) || []).length;
+      if (so_chu_cai < 2) {
+        setThongBaoLoi('Họ và tên cần có tối thiểu 2 ký tự chữ cái (hoặc bạn có thể để trống).');
+        return;
+      }
+    }
 
     if (so_dien_thoai.trim()) {
       const sdt_chuan = so_dien_thoai.replace(/\s+/g, '');
@@ -66,7 +81,7 @@ export const BieuMauChaoMung: React.FC<PropsBieuMauChaoMung> = ({
 
     setThongBaoLoi(null);
     onHoanThanh({
-      ho_va_ten: ho_va_ten.trim() || 'Bạn',
+      ho_va_ten: ten_sach,
       so_dien_thoai: so_dien_thoai.trim(),
       doi_tuong,
       email: email.trim(),

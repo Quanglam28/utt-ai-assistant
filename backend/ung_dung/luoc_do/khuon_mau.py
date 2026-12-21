@@ -3,10 +3,17 @@ Lược đồ Pydantic kiểm tra tính hợp lệ dữ liệu đầu vào/ra (D
 100% tiếng Việt không dấu.
 """
 
-from typing import List, Optional
+from typing import List, Optional, Literal
 from datetime import datetime, date
 from uuid import UUID
 from pydantic import BaseModel, Field
+
+
+class HieuDinhTrangOcr(BaseModel):
+    model_config = {"extra": "forbid"}
+    van_ban_hieu_dinh: Optional[str] = Field(None, min_length=1, max_length=100_000)
+    da_soat: Optional[bool] = None
+    phien_ban: Optional[int] = Field(None, ge=1)
 
 
 # -----------------------------------------------------------------------------
@@ -243,6 +250,11 @@ class YeuCauGuiCauHoi(BaseModel):
     bao_gom_thu_nghiem: bool = Field(default=False, description="Cho phép tìm kiếm trên cả tài liệu thử nghiệm giả lập")
 
 
+class CauHoiD8(YeuCauGuiCauHoi):
+    khoa: Optional[int] = Field(None, ge=1, le=99)
+    he_dao_tao: Optional[Literal["CHINH_QUY", "TU_XA", "VLVH", "LIEN_THONG"]] = None
+
+
 class PhanHoiCauTraLoi(BaseModel):
     """Kết quả phản hồi của trợ lý AI bao gồm câu trả lời và căn cứ trích dẫn."""
     ma_tin_nhan: UUID
@@ -259,6 +271,39 @@ class PhanHoiCauTraLoi(BaseModel):
 # -----------------------------------------------------------------------------
 # 4. TÌM KIẾM TRUY XUẤT
 # -----------------------------------------------------------------------------
+
+class XacNhanCanBo(BaseModel):
+    ma_de_xuat: UUID
+    ten_nguoi_duyet: str
+    loai_kien_thuc: Literal["QUY_CHE", "HUONG_DAN_NGHIEP_VU"]
+    thoi_diem_xuat_ban: datetime
+    ngay_het_han: Optional[datetime] = None
+    ma_phan_hoi: str
+
+
+class PhanHoiCoNguon(PhanHoiCauTraLoi):
+    # Chỉ đăng ký model này khi mở xuất bản để giữ hợp đồng D6 khi tắt.
+    loai_nguon_tra_loi: Optional[Literal["QUY_CHE_PDF", "CAN_BO_XAC_NHAN"]] = None
+    thong_tin_xac_nhan_can_bo: Optional[XacNhanCanBo] = None
+
+
+class PhanHoiD8(PhanHoiCoNguon):
+    nguon_sinh_tra_loi: Optional[
+        Literal[
+            "D8_AI_CHAT",
+            "D8_TRICH_DOAN_GOC",
+            "D6_AI_CHAT",
+            "D7_AI_CHAT",
+            "XEM_NGUON",
+            "TRA_CUU_HO_SO",
+            "TU_VAN_TUYEN_SINH",
+            "LAM_RO_CAU_HOI",
+        ]
+    ] = None
+    chat_nguon_gon: bool = False
+    phien_ban_d8_id: Optional[UUID] = None
+    sha256_d8: Optional[str] = None
+
 
 class YeuCauTimKiem(BaseModel):
     """Yêu cầu tìm kiếm đoạn tài liệu theo từ khóa hoặc câu hỏi."""

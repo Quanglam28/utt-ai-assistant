@@ -1,5 +1,73 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { qaApi } from '../../dich_vu/dich_vu_api';
+import type { XacNhanQA } from '../../kieu_du_lieu/mo_hinh';
+
+export function safeSourceUrl(
+  value: string,
+  apiBaseInput: string = import.meta.env.VITE_API_URL || '',
+) {
+  if (/[\s\\\u0000-\u001f]/.test(value)) return '';
+  try {
+    const origin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'http://localhost';
+    const url = new URL(value, origin);
+    const isAllowedApi =
+      (value.startsWith('/api/v1/d8/cong-khai/') && url.pathname.startsWith('/api/v1/d8/cong-khai/')) ||
+      (value.startsWith('/api/v1/tai-lieu/') && url.pathname.startsWith('/api/v1/tai-lieu/'));
+    if (isAllowedApi) {
+      const rel = url.pathname + url.search + url.hash;
+      const base = apiBaseInput.trim().replace(/\/+$/, '');
+      if (base && /^https?:\/\//i.test(base)) {
+        const parsedBase = new URL(base);
+        if (!parsedBase.username && !parsedBase.password) {
+          return `${base}${rel}`;
+        }
+      }
+      return rel;
+    }
+    if (/^https?:\/\//i.test(value) && !url.username && !url.password) return url.href;
+  } catch { return ''; }
+  return '';
+}
+
+function TraLoiGon({ text }: { text: string }) {
+  return <div className="space-y-2 leading-relaxed [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_em]:text-slate-600">
+    <ReactMarkdown skipHtml urlTransform={safeSourceUrl}
+      allowedElements={['p', 'strong', 'em', 'ul', 'ol', 'li', 'br', 'a']} unwrapDisallowed
+      components={{
+        a: ({href, children}) => href ? (
+          <a className="text-blue-700 underline underline-offset-2 hover:text-blue-900" href={href}
+             target="_blank" rel="noopener noreferrer">{children}</a>
+        ) : <>{children}</>,
+        p: ({children}) => <p className={typeof children === 'string' && children.startsWith('Nguồn:') ? 'text-xs text-slate-500' : ''}>{children}</p>
+      }}>{text}</ReactMarkdown>
+  </div>;
+}
+
+function NguonCanBo({info, phien}: {info: XacNhanQA; phien?: string}) {
+  const [state, setState] = useState<'ready'|'busy'|'done'|'failed'>('ready');
+  const date = (iso: string) => new Date(iso).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit', year:'numeric'});
+  async function report() {
+    if (!phien) return;
+    setState('busy');
+    try {
+      await qaApi.baoSai(info, phien);
+      setState('done');
+    } catch (e: any) { setState(e.response?.status === 409 ? 'done' : 'failed'); }
+  }
+  return <aside className="mt-3 rounded-lg border-l-4 border-teal-600 bg-teal-50 p-3 text-xs text-teal-950" aria-live="polite">
+    Theo phản hồi đã xác nhận của Cán bộ <b>{info.ten_nguoi_duyet}</b> ngày {date(info.thoi_diem_xuat_ban)}.
+    {info.ngay_het_han && <div>Áp dụng đến {new Date(info.ngay_het_han).toLocaleString('vi-VN')}</div>}
+    {state === 'done' ? <p className="mt-2 font-semibold">Đã ghi nhận phản hồi của bạn.</p> :
+      phien && <button type="button" className="mt-2 block underline" disabled={state === 'busy'} onClick={report}>
+        Thông tin này đã cũ / chưa đúng
+      </button>}
+    {state === 'failed' && <p>Chưa gửi được. Hãy thử lại hoặc liên hệ cán bộ.</p>}
+  </aside>;
+}
 import {
   Send,
   Loader2,
@@ -30,7 +98,8 @@ import {
   UserCheck,
   Wifi,
   WifiOff,
-  Ticket
+  Ticket,
+  Search
 } from 'lucide-react';
 import { dich_vu_api } from '../../dich_vu/dich_vu_api';
 import {
@@ -45,7 +114,14 @@ import { BieuTuongCauUTT } from '../bieu_tuong/LogoUTT';
 
 const KHOA_LUU_LIVE_CHAT = 'utt_live_chat_session_v1';
 
+import type { ThongTinNguoiDung } from './BieuMauChaoMung';
+const ChaoTuyenSinh = React.lazy(() => import('./XetTuyenThu').then(m => ({default: m.ChaoTuyenSinh})));
+const XetTuyenThu = React.lazy(() => import('./XetTuyenThu').then(m => ({default: m.XetTuyenThu})));
+const TraCuuHoSo = React.lazy(() => import('./TraCuuHoSo').then(m => ({default: m.TraCuuHoSo})));
+import { useTuyenSinh } from '../../dich_vu/tuyen_sinh';
+
 interface PropsManHinhTroChuyen {
+  lienHe?: ThongTinNguoiDung;
   ten_nguoi_dung?: string;
   doi_tuong_hien_tai?: string;
   onDoiDoiTuong?: (doi_tuong_moi: string) => void;
@@ -63,7 +139,12 @@ const DANH_MUC_DOI_TUONG = [
   { ma: 'KHAC', ten: 'Khách vãng lai', icon: Users },
 ];
 
+// Nhóm vai trò tuyển sinh được hiển thị màn chào mừng & Xét tuyển thử
+const VAI_TRO_TUYEN_SINH = new Set(['HOC_SINH_THPT', 'THI_SINH']);
+const la_vai_tro_tuyen_sinh = (ma?: string) => Boolean(ma && VAI_TRO_TUYEN_SINH.has(ma));
+
 export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
+  lienHe,
   ten_nguoi_dung = '',
   doi_tuong_hien_tai = 'SINH_VIEN',
   onDoiDoiTuong,
@@ -72,16 +153,24 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   const [doi_tuong, setDoiTuong] = useState<string>(doi_tuong_hien_tai);
   const [mo_menu_doi_tuong, setMoMenuDoiTuong] = useState<boolean>(false);
 
+  const chuan_hoa_ten_hien_thi = (ten?: string): string => {
+    const sach = (ten || '').normalize('NFC').trim();
+    if (!sach || sach.toLowerCase() === 'bạn') return '';
+    const so_chu_cai = (sach.match(/\p{L}/gu) || []).length;
+    return so_chu_cai >= 2 ? sach : '';
+  };
+
   // Sinh lời chào ban đầu theo từng nhóm đối tượng (Mục I & Mục VII)
   const lay_loi_chao = (dt: string, ten?: string) => {
-    const xungho = ten ? ` ${ten}` : '';
+    const tenHienThi = chuan_hoa_ten_hien_thi(ten);
+    const xungho = tenHienThi ? ` ${tenHienThi}` : '';
     switch (dt) {
       case 'HOC_SINH_THPT':
         return `Xin chào${xungho}! Tôi là Trợ lý AI UTT. Rất vui được đồng hành cùng em khám phá các ngành đào tạo, tổ hợp môn xét tuyển, cơ hội học bổng và môi trường năng động tại UTT. Em đang quan tâm đến ngành học nào?`;
       case 'THI_SINH':
-        return `Xin chào thí sinh${xungho}! Tôi là Trợ lý Tuyển sinh UTT. Tôi có thể hỗ trợ bạn tra cứu chỉ tiêu 2026, điểm chuẩn các năm, phương thức xét tuyển và hướng dẫn làm hồ sơ nhập học. Bạn cần hỗ trợ thông tin gì?`;
+        return `Xin chào thí sinh${xungho}! Tôi là Trợ lý AI UTT. Tôi có thể hỗ trợ bạn dùng Xét tuyển thử, Tra cứu hồ sơ (HS-UTT-...), tra cứu quy chế đào tạo, chính sách miễn giảm học phí, học bổng khuyến khích học tập, chuẩn đầu ra hoặc kết nối Live Chat với cán bộ tư vấn. Bạn cần hỗ trợ thông tin gì?`;
       case 'PHU_HUYNH':
-        return `Kính chào Quý phụ huynh${xungho}! Tôi là Trợ lý thông tin UTT. Tôi sẵn sàng cung cấp thông tin chi tiết về học phí, học bổng hỗ trợ, chỗ ở Ký túc xá và cơ hội việc làm của sinh viên sau khi tốt nghiệp. Quý phụ huynh cần tra cứu thông tin nào?`;
+        return `Kính chào Quý phụ huynh${xungho}! Tôi là Trợ lý thông tin UTT. Tôi sẵn sàng hỗ trợ tra cứu các văn bản xác minh về quy chế đào tạo, chính sách miễn giảm học phí và hỗ trợ chi phí học tập, học bổng khuyến khích học tập, chuẩn đầu ra hoặc kết nối Live Chat trực tiếp với cán bộ tư vấn của Nhà trường. Quý phụ huynh cần tra cứu thông tin nào?`;
       case 'GIANG_VIEN':
         return `Kính chào Quý Thầy/Cô${xungho}! Tôi là Trợ lý quy chế UTT, hỗ trợ tra cứu nhanh quy định đào tạo theo tín chỉ, quy chế khảo thí, giờ chuẩn giảng dạy và các văn bản hướng dẫn chuyên môn của Nhà trường.`;
       case 'CAN_BO':
@@ -271,76 +360,62 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   // Khi thay đổi đối tượng từ ngoài hoặc từ menu
   useEffect(() => {
     if (doi_tuong_hien_tai && doi_tuong_hien_tai !== doi_tuong) {
+      const tu_khong_ts_sang_ts = !la_vai_tro_tuyen_sinh(doi_tuong) && la_vai_tro_tuyen_sinh(doi_tuong_hien_tai);
       setDoiTuong(doi_tuong_hien_tai);
+      if (tu_khong_ts_sang_ts && !che_do_live_chat) {
+        setView('welcome');
+      }
     }
   }, [doi_tuong_hien_tai]);
 
-  // Bộ 6 câu hỏi gợi ý chuẩn nghiệp vụ theo 7 nhóm đối tượng (Mục II & Mục VII)
+  // Bộ câu hỏi gợi ý chuẩn hóa khớp 100% với 7 văn bản đã xác minh trong DB theo từng nhóm đối tượng
   const danh_sach_goi_y = useMemo(() => {
     switch (doi_tuong) {
       case 'HOC_SINH_THPT':
-        return [
-          { ten: 'Ngành đào tạo', icon: GraduationCap, cau_hoi: 'Trường UTT có những ngành đào tạo nào nổi bật?' },
-          { ten: 'Phương thức xét tuyển', icon: BookOpen, cau_hoi: 'Các phương thức xét tuyển đại học của UTT năm 2026?' },
-          { ten: 'Tổ hợp môn xét tuyển', icon: ClipboardList, cau_hoi: 'Tổ hợp môn xét tuyển vào các ngành công nghệ và kinh tế của UTT?' },
-          { ten: 'Định hướng nghề nghiệp', icon: Briefcase, cau_hoi: 'Cơ hội việc làm và định hướng nghề nghiệp sau khi tốt nghiệp UTT?' },
-          { ten: 'Môi trường & CLB', icon: HeartHandshake, cau_hoi: 'Môi trường học tập và các hoạt động câu lạc bộ sinh viên tại UTT?' },
-          { ten: 'Địa chỉ các cơ sở', icon: Building2, cau_hoi: 'Địa chỉ và quy mô các cơ sở đào tạo của trường UTT ở Hà Nội, Vĩnh Phúc, Thái Nguyên?' },
-        ];
       case 'THI_SINH':
         return [
-          { ten: 'Chỉ tiêu tuyển sinh', icon: FileCheck, cau_hoi: 'Chỉ tiêu tuyển sinh đại học chính quy UTT năm 2026?' },
-          { ten: 'Điểm chuẩn các năm', icon: ClipboardList, cau_hoi: 'Thông tin điểm chuẩn trúng tuyển các ngành của UTT các năm gần đây?' },
-          { ten: 'Điều kiện xét tuyển', icon: BookOpen, cau_hoi: 'Điều kiện và quy trình xét tuyển học bạ hoặc điểm thi tốt nghiệp THPT vào UTT?' },
-          { ten: 'Hồ sơ đăng ký', icon: FileText, cau_hoi: 'Hồ sơ đăng ký xét tuyển đại học gồm những giấy tờ gì và nộp ở đâu?' },
-          { ten: 'Thời gian nhập học', icon: Calendar, cau_hoi: 'Mốc thời gian nộp hồ sơ và thời gian nhập học đợt 1 năm 2026?' },
-          { ten: 'Học phí năm đầu', icon: Gift, cau_hoi: 'Quy định mức học phí năm học đầu tiên cho tân sinh viên UTT?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Chính sách miễn, giảm học phí UTT theo Nghị định 238/2025' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện xét học bổng khuyến khích học tập UTT' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Chuẩn đầu ra CNTT & Ngoại ngữ của UTT' },
+          { ten: 'Đào tạo từ xa', icon: BookOpen, cau_hoi: 'Quy định đào tạo từ xa trình độ đại học (QĐ 1545)' },
         ];
       case 'PHU_HUYNH':
         return [
-          { ten: 'Mức học phí', icon: Gift, cau_hoi: 'Mức học phí và lộ trình thu học phí từng học kỳ tại UTT?' },
-          { ten: 'Học bổng & Miễn giảm', icon: BadgePercent, cau_hoi: 'Chính sách miễn giảm học phí và học bổng khuyến khích học tập tại UTT?' },
-          { ten: 'Ký túc xá', icon: Building2, cau_hoi: 'Điều kiện đăng ký và chi phí ở Ký túc xá UTT cho sinh viên xa nhà?' },
-          { ten: 'Môi trường đào tạo', icon: School, cau_hoi: 'Môi trường rèn luyện đạo đức và kỷ luật sinh viên tại UTT ra sao?' },
-          { ten: 'Cơ hội việc làm', icon: Briefcase, cau_hoi: 'Tỷ lệ sinh viên có việc làm sau khi tốt nghiệp trường UTT là bao nhiêu?' },
-          { ten: 'Thông tin liên hệ', icon: HeartHandshake, cau_hoi: 'Kênh liên lạc chính thức giữa Nhà trường và gia đình sinh viên?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Đối tượng được miễn, giảm học phí và hỗ trợ chi phí học tập' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện nhận học bổng khuyến khích học tập tại UTT' },
+          { ten: 'Quy chế đào tạo', icon: FileCheck, cau_hoi: 'Quy chế đào tạo trình độ đại học tín chỉ (QĐ 1710)' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Chuẩn đầu ra tốt nghiệp Ngoại ngữ & CNTT' },
         ];
       case 'GIANG_VIEN':
         return [
-          { ten: 'Quy chế đào tạo', icon: FileCheck, cau_hoi: 'Điều kiện xét cảnh báo học tập và xét tốt nghiệp theo quy chế đào tạo UTT?' },
-          { ten: 'Quy chế khảo thí', icon: ClipboardList, cau_hoi: 'Quy chế chấm thi, đánh giá học phần và thời hạn nộp bảng điểm của giảng viên?' },
-          { ten: 'Định mức giờ giảng', icon: Briefcase, cau_hoi: 'Quy định về khối lượng giảng dạy và định mức giờ chuẩn của giảng viên UTT?' },
-          { ten: 'Nghiên cứu khoa học', icon: Sparkles, cau_hoi: 'Quy định đăng ký và nghiệm thu đề tài Nghiên cứu khoa học các cấp tại UTT?' },
-          { ten: 'Hỗ trợ bài báo', icon: BookOpen, cau_hoi: 'Chính sách khen thưởng và hỗ trợ công bố bài báo khoa học quốc tế Scopus/WoS tại UTT?' },
-          { ten: 'Hợp tác quốc tế', icon: HeartHandshake, cau_hoi: 'Các chương trình hợp tác quốc tế và trao đổi học thuật dành cho giảng viên UTT?' },
+          { ten: 'Quy chế đào tạo 1710', icon: FileCheck, cau_hoi: 'Điều kiện dự thi kết thúc học phần và xét cảnh báo học tập theo QĐ 1710?' },
+          { ten: 'Đánh giá & tính điểm', icon: ClipboardList, cau_hoi: 'Quy định đánh giá học phần và tính điểm trung bình tích lũy theo QĐ 1710?' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Quy định chuẩn đầu ra Ngoại ngữ (QĐ 6500) và CNTT (QĐ 6868) cho sinh viên?' },
+          { ten: 'Đào tạo từ xa', icon: BookOpen, cau_hoi: 'Quy chế đào tạo từ xa trình độ đại học theo QĐ 1545?' },
         ];
       case 'CAN_BO':
         return [
-          { ten: 'Thủ tục học vụ', icon: FileCheck, cau_hoi: 'Quy trình giải quyết thủ tục học vụ một cửa cho sinh viên UTT?' },
-          { ten: 'Quy trình cấp văn bằng', icon: FileText, cau_hoi: 'Quy định về cấp phát văn bằng, chứng chỉ và bản sao bảng điểm tốt nghiệp?' },
-          { ten: 'Văn bản quản lý', icon: Building2, cau_hoi: 'Quy trình thẩm định tính pháp lý và ban hành văn bản quản lý nội bộ UTT?' },
-          { ten: 'Bảo mật dữ liệu', icon: Briefcase, cau_hoi: 'Quy định về bảo vệ bí mật thông tin và dữ liệu cá nhân sinh viên tại UTT?' },
-          { ten: 'Chi tiêu nội bộ', icon: Gift, cau_hoi: 'Quy định thanh quyết toán kinh phí hoạt động và quy chế chi tiêu nội bộ UTT?' },
-          { ten: 'Kỷ luật người học', icon: AlertTriangle, cau_hoi: 'Quy định xử lý kỷ luật đối với sinh viên vi phạm quy chế học vụ UTT?' },
+          { ten: 'Quy chế đào tạo 1710', icon: FileCheck, cau_hoi: 'Quy định cảnh báo kết quả học tập và buộc thôi học theo QĐ 1710?' },
+          { ten: 'Miễn, giảm học phí', icon: FileText, cau_hoi: 'Hồ sơ và quy trình thực hiện miễn, giảm học phí theo QĐ 2754 và NĐ 238/2025?' },
+          { ten: 'Xét học bổng KKHT', icon: Gift, cau_hoi: 'Tiêu chuẩn và phương thức xét cấp học bổng khuyến khích học tập theo QĐ 4030?' },
+          { ten: 'Kỷ luật người học', icon: AlertTriangle, cau_hoi: 'Quy định xử lý vi phạm học vụ và kỷ luật sinh viên theo Điều 20 QĐ 1710?' },
         ];
       case 'KHAC':
         return [
-          { ten: 'Lịch sử truyền thống', icon: School, cau_hoi: 'Giới thiệu lịch sử hình thành và phát triển của Trường ĐH Công nghệ GTVT?' },
-          { ten: 'Địa chỉ các cơ sở', icon: Building2, cau_hoi: 'Địa chỉ và thông tin liên hệ các cơ sở đào tạo của trường UTT?' },
-          { ten: 'Cơ cấu tổ chức', icon: Users, cau_hoi: 'Cơ cấu tổ chức và ban giám hiệu Trường ĐH Công nghệ Giao thông vận tải?' },
-          { ten: 'Hợp tác doanh nghiệp', icon: HeartHandshake, cau_hoi: 'Các đối tác doanh nghiệp lớn hợp tác đào tạo và tuyển dụng với UTT?' },
-          { ten: 'Sau đại học', icon: GraduationCap, cau_hoi: 'Các chương trình đào tạo Thạc sĩ và Tiến sĩ tại trường UTT?' },
-          { ten: 'Tin tức & Hoạt động', icon: BookOpen, cau_hoi: 'Các hoạt động nổi bật và sự kiện hợp tác gần đây của UTT?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Chính sách miễn, giảm học phí và hỗ trợ chi phí học tập theo NĐ 238/2025?' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện xét học bổng khuyến khích học tập tại UTT theo QĐ 4030?' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Quy định chuẩn đầu ra Ngoại ngữ (QĐ 6500) và CNTT (QĐ 6868) của UTT?' },
+          { ten: 'Đào tạo từ xa', icon: BookOpen, cau_hoi: 'Quy định đào tạo từ xa trình độ đại học của UTT (QĐ 1545)?' },
         ];
       case 'SINH_VIEN':
       default:
         return [
-          { ten: 'Đăng ký học phần', icon: ClipboardList, cau_hoi: 'Quy định và thủ tục đăng ký học phần tín chỉ cho sinh viên UTT?' },
-          { ten: 'Quy chế đào tạo', icon: FileCheck, cau_hoi: 'Điều kiện xét cảnh báo học tập và xét tốt nghiệp theo quy chế đào tạo UTT?' },
-          { ten: 'Học phí & học bổng', icon: Gift, cau_hoi: 'Quy định mức học phí và chính sách học bổng khuyến khích của UTT?' },
-          { ten: 'Học lại & cải thiện', icon: BookOpen, cau_hoi: 'Quy định về việc học lại, học cải thiện điểm và hủy học phần tại UTT?' },
-          { ten: 'Điểm rèn luyện', icon: HeartHandshake, cau_hoi: 'Quy định đánh giá điểm rèn luyện và quyền lợi của sinh viên UTT?' },
-          { ten: 'Dịch vụ sinh viên', icon: Building2, cau_hoi: 'Các dịch vụ sinh viên, chế độ chính sách và ký túc xá tại UTT?' },
+          { ten: 'Đăng ký học phần', icon: ClipboardList, cau_hoi: 'Quy định về khối lượng tín chỉ đăng ký học phần theo QĐ 1710?' },
+          { ten: 'Cảnh báo & Tốt nghiệp', icon: FileCheck, cau_hoi: 'Điều kiện xét cảnh báo học tập và công nhận tốt nghiệp theo QĐ 1710?' },
+          { ten: 'Miễn, giảm học phí', icon: BadgePercent, cau_hoi: 'Đối tượng được miễn, giảm học phí theo Nghị định 238/2025 và QĐ 2754?' },
+          { ten: 'Học bổng KKHT', icon: Gift, cau_hoi: 'Điều kiện xét học bổng khuyến khích học tập theo QĐ 4030?' },
+          { ten: 'Học lại & cải thiện', icon: BookOpen, cau_hoi: 'Quy định về học lại, học cải thiện điểm và rút bớt học phần theo QĐ 1710?' },
+          { ten: 'Chuẩn đầu ra', icon: GraduationCap, cau_hoi: 'Chuẩn đầu ra CNTT (QĐ 6868) và Ngoại ngữ (QĐ 6500) để xét tốt nghiệp?' },
         ];
     }
   }, [doi_tuong]);
@@ -404,6 +479,13 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         ma_tin_nhan: phan_hoi.ma_tin_nhan,
         vai_tro: 'tro_ly',
         noi_dung: phan_hoi.noi_dung_cau_tra_loi,
+        nguon_sinh_tra_loi: phan_hoi.nguon_sinh_tra_loi,
+        chat_nguon_gon: phan_hoi.chat_nguon_gon,
+        loai_nguon_tra_loi: phan_hoi.loai_nguon_tra_loi,
+        phien_ban_d8_id: phan_hoi.phien_ban_d8_id,
+        sha256_d8: phan_hoi.sha256_d8,
+        thong_tin_xac_nhan_can_bo: phan_hoi.thong_tin_xac_nhan_can_bo,
+        khoa_phien: phan_hoi.thong_tin_xac_nhan_can_bo ? phan_hoi.khoa_phien : undefined,
         co_trang_thai: phan_hoi.co_trang_thai,
         danh_sach_trich_dan: phan_hoi.danh_sach_trich_dan,
         thoi_gian_xu_ly_ms: phan_hoi.thoi_gian_xu_ly_ms,
@@ -433,10 +515,14 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
   };
 
   const xu_ly_chuyen_doi_tuong = (ma_moi: string) => {
+    const tu_khong_ts_sang_ts = !la_vai_tro_tuyen_sinh(doi_tuong) && la_vai_tro_tuyen_sinh(ma_moi);
     setDoiTuong(ma_moi);
     setMoMenuDoiTuong(false);
     if (onDoiDoiTuong) {
       onDoiDoiTuong(ma_moi);
+    }
+    if (tu_khong_ts_sang_ts && !che_do_live_chat) {
+      setView('welcome');
     }
 
     // Bổ sung tin nhắn thông báo chuyển đổi vai trò
@@ -482,7 +568,7 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(khoa_phien);
 
       const res = await dich_vu_api.taoPhienLiveChat({
-        ten_nguoi_yeu_cau: ten_nguoi_dung || 'Sinh viên / Khách UTT',
+        ten_nguoi_yeu_cau: chuan_hoa_ten_hien_thi(ten_nguoi_dung) || 'Sinh viên / Khách UTT',
         doi_tuong,
         chu_de_ho_tro: 'Yêu cầu hỗ trợ trực tiếp từ chatbot UTT',
         phien_hoi_thoai_id: la_uuid ? khoa_phien : null,
@@ -549,9 +635,48 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
 
   const thong_tin_hien_tai = DANH_MUC_DOI_TUONG.find((d) => d.ma === doi_tuong) || DANH_MUC_DOI_TUONG[2];
   const IconHienTai = thong_tin_hien_tai.icon;
+  const la_tuyen_sinh = la_vai_tro_tuyen_sinh(doi_tuong);
+  const ts = useTuyenSinh(la_tuyen_sinh && !che_do_live_chat);
+  const [view, setView] = useState<'welcome' | 'chat' | 'wizard' | 'lookup'>(
+    la_vai_tro_tuyen_sinh(doi_tuong_hien_tai) ? 'welcome' : 'chat'
+  );
+  const [lookupCode, setLookupCode] = useState<string>('');
+  useEffect(() => {
+    if (!la_tuyen_sinh || che_do_live_chat) setView('chat');
+  }, [la_tuyen_sinh, che_do_live_chat]);
+  const chat = () => setView('chat');
+  const wizard = () => setView('wizard');
+  const openLookup = (code?: string) => {
+    if (typeof code === 'string') setLookupCode(code);
+    setView('lookup');
+  };
 
   return (
-    <div className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FFF8F1] select-none text-xs">
+    <>
+    <React.Suspense fallback={<p className="m-auto text-sm">Đang tải…</p>}>
+    {ts === undefined && view === 'welcome' && <p className="m-auto text-sm">Đang tải…</p>}
+    {ts && view === 'welcome' && <ChaoTuyenSinh chat={chat} start={wizard} lookup={() => openLookup('')}/>}
+    {ts && view === 'lookup' && (
+      <div className="ts-host">
+        <TraCuuHoSo
+          config={ts}
+          initialCode={lookupCode}
+          initialPhone={lienHe?.so_dien_thoai || ''}
+          back={chat}
+          onLiveChat={() => {
+            chat();
+            void xu_ly_bat_dau_live_chat();
+          }}
+        />
+      </div>
+    )}
+    {ts && <div className={view === 'wizard' ? 'ts-host' : 'hidden'}>
+      <XetTuyenThu config={ts} info={lienHe} session={khoa_phien} back={chat} waiting={dang_tai}
+        onLookup={c => openLookup(c)}
+        ask={q => { chat(); void xu_ly_gui_cau_hoi(q); }}/>
+    </div>}
+    </React.Suspense>
+    <div style={ts !== null && view !== 'chat' ? {display:'none'} : undefined} className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FFF8F1] select-none text-xs">
       
       {/* THANH ĐIỀU HƯỚNG PHỤ & BỘ CHỌN ĐỐI TƯỢNG CÁ NHÂN HÓA TRỰC TIẾP (Mục VII) */}
       <div className="px-3.5 py-2 bg-white/95 border-b border-[#E2E8F0] flex items-center justify-between text-[11px] shrink-0 relative z-20">
@@ -721,6 +846,16 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
       )}
 
       {/* 1. KHU VỰC DANH SÁCH TIN NHẮN (Cuộn mượt) */}
+      {ts && (
+        <div className="ts-strip-bar">
+          <button type="button" className="ts-strip" onClick={wizard}>
+            <GraduationCap size={15}/> Xét tuyển thử
+          </button>
+          <button type="button" className="ts-strip" onClick={() => openLookup('')}>
+            <Search size={14}/> Tra cứu hồ sơ
+          </button>
+        </div>
+      )}
       <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
         {che_do_live_chat ? (
           <>
@@ -792,7 +927,14 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         ) : (
           danh_sach_tin_nhan.map((msg) => {
           const la_tro_ly = msg.vai_tro === 'tro_ly';
-          const la_thieu_can_cu = msg.co_trang_thai === 'THIEU_CAN_CU';
+          const la_tra_cuu_ho_so = msg.nguon_sinh_tra_loi === 'TRA_CUU_HO_SO';
+          const la_tu_van_tuyen_sinh = msg.nguon_sinh_tra_loi === 'TU_VAN_TUYEN_SINH';
+          const la_lam_ro_cau_hoi = msg.nguon_sinh_tra_loi === 'LAM_RO_CAU_HOI';
+          const la_thieu_can_cu =
+            msg.co_trang_thai === 'THIEU_CAN_CU' &&
+            !la_tra_cuu_ho_so &&
+            !la_tu_van_tuyen_sinh &&
+            !la_lam_ro_cau_hoi;
           const la_loi_dich_vu = msg.co_trang_thai === 'LOI_DICH_VU';
 
           return (
@@ -830,7 +972,17 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                 )}
 
                 {/* Nội dung câu trả lời (hỗ trợ Markdown sạch) */}
-                {la_tro_ly ? (
+                {la_tro_ly && msg.chat_nguon_gon ? (
+                  <>
+                    <TraLoiGon text={msg.noi_dung} />
+                    {msg.thong_tin_xac_nhan_can_bo && <NguonCanBo info={msg.thong_tin_xac_nhan_can_bo} phien={msg.khoa_phien} />}
+                  </>
+                ) : la_tro_ly && msg.loai_nguon_tra_loi === 'CAN_BO_XAC_NHAN' && msg.thong_tin_xac_nhan_can_bo ? (
+                  <>
+                    <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>
+                    <NguonCanBo info={msg.thong_tin_xac_nhan_can_bo} phien={msg.khoa_phien} />
+                  </>
+                ) : la_tro_ly ? (
                   <div className="space-y-1.5 break-words [&_strong]:font-bold [&_em]:italic [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:leading-relaxed">
                     <ReactMarkdown>{msg.noi_dung}</ReactMarkdown>
                   </div>
@@ -838,9 +990,9 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                   <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>
                 )}
 
-                {/* Nút mở nhanh Live Chat khi thiếu căn cứ */}
-                {la_thieu_can_cu && (
-                  <div className="mt-2.5">
+                {/* Nút mở nhanh Live Chat khi thiếu căn cứ, tư vấn tuyển sinh mềm hoặc làm rõ câu hỏi */}
+                {(la_thieu_can_cu || la_tu_van_tuyen_sinh || la_lam_ro_cau_hoi) && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={xu_ly_bat_dau_live_chat}
@@ -857,9 +1009,33 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                   </div>
                 )}
 
+                {/* Nút mở nhanh màn hình Tra cứu hồ sơ sau khi nhắn mã HS-UTT-... */}
+                {la_tra_cuu_ho_so && ts && (
+                  <div className="mt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const m = msg.noi_dung.match(/\bHS-UTT-\d{4}-[A-Z0-9]{4,8}\b/i);
+                        openLookup(m ? m[0].toUpperCase() : '');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#C2410C] text-[11px] font-semibold transition-colors cursor-pointer"
+                    >
+                      <Search className="w-3.5 h-3.5" />
+                      <span>Tra cứu hồ sơ (nhập SĐT xem điểm)</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* Danh sách nguồn trích dẫn nếu có */}
-                {la_tro_ly && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
-                  <DanhSachNguonTrichDan danh_sach_trich_dan={msg.danh_sach_trich_dan} />
+                {la_tro_ly && !msg.chat_nguon_gon && msg.loai_nguon_tra_loi !== 'CAN_BO_XAC_NHAN' && msg.danh_sach_trich_dan && msg.danh_sach_trich_dan.length > 0 && (
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
+                    {msg.phien_ban_d8_id && msg.sha256_d8 && msg.danh_sach_trich_dan.every(t => t.da_xac_minh_tep_goc && t.ma_doan) &&
+                      <details className="mt-2 text-xs text-emerald-800">
+                        <summary className="cursor-pointer font-semibold">PDF gốc D8 đã xác minh</summary>
+                        <div className="mt-1 font-mono break-all">SHA-256 · {msg.sha256_d8}</div>
+                      </details>}
+                    <DanhSachNguonTrichDan danh_sach_trich_dan={msg.danh_sach_trich_dan} />
+                  </div>
                 )}
 
                 {/* Thanh công cụ phụ (Sao chép, Like/Dislike) cho tin nhắn AI */}
@@ -992,5 +1168,6 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
         </form>
       </div>
     </div>
+    </>
   );
 };

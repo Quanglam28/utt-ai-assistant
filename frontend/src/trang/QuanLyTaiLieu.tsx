@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { dich_vu_api } from '../dich_vu/dich_vu_api';
+import { apiD8, dich_vu_api } from '../dich_vu/dich_vu_api';
 import {
   TaiLieuDto,
   PhanHoiXemTruocTaiLieuDto,
@@ -30,7 +30,23 @@ import {
   Globe
 } from 'lucide-react';
 
-export const QuanLyTaiLieu: React.FC = () => {
+const VongDoi = React.lazy(() => import('../thanh_phan/quan_tri/QuanLyVongDoiTaiLieuD8'));
+export const QuanLyTaiLieu = ({rev=0, roles=[]}: {rev?:number; roles?:string[]}) => {
+  const [mode,setMode] = useState<{d8?:boolean; dong_bang?:boolean}>();
+  useEffect(() => {
+    let active = true;
+    apiD8.cauHinh().then(m => { if (active) setMode(m); }).catch(() => {
+      if (active) setMode(prev => prev?.d8 ? {...prev,dong_bang:true} : {});
+    });
+    return () => {active=false;};
+  },[rev]);
+  const wait = <p className="p-6 text-sm">Đang mở kho tài liệu…</p>;
+  if (!mode) return wait;
+  if (!mode.d8) return <KhoD6 key={rev} />;
+  return <React.Suspense fallback={wait}><VongDoi roles={roles} rev={rev} frozen={!!mode.dong_bang}/></React.Suspense>;
+};
+
+const KhoD6: React.FC = () => {
   const co_quyen_quan_tri = (() => {
     try {
       const raw = localStorage.getItem('utt_can_bo_auth_v1');

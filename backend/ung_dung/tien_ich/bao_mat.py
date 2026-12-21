@@ -8,7 +8,7 @@ Module xác thực và kiểm soát quyền truy cập dựa trên JWT Bearer To
 """
 
 from datetime import datetime, timedelta, timezone
-from typing import Optional, List, Dict, Any
+from typing import Optional, Dict, Any
 import bcrypt
 from jose import jwt, JWTError
 from fastapi import Depends, HTTPException, status
@@ -80,7 +80,7 @@ def lay_nguoi_dung_hien_tai_tuy_chon(
 
     nguoi_dung = db.query(NguoiDung).filter(
         NguoiDung.ten_dang_nhap == ten_dang_nhap,
-        NguoiDung.dang_hoat_dong == True
+        NguoiDung.dang_hoat_dong.is_(True)
     ).first()
 
     if not nguoi_dung:
@@ -199,6 +199,31 @@ def kiem_tra_quyen_quan_tri(
     return nguoi_dung
 
 
+def quyen_tai_lieu_d8(*roles: str):
+    def kiem_tra(user=Depends(lay_nguoi_dung_xac_thuc)):
+        if not set(roles).intersection(user["danh_sach_vai_tro"]):
+            raise HTTPException(403, "Không có quyền thực hiện thao tác tài liệu D8.")
+        return user
+    return kiem_tra
+
+
+can_bo_d8 = quyen_tai_lieu_d8("CAN_BO_DAO_TAO", "KIEM_DUYET_TAI_LIEU", "QUAN_TRI_VIEN")
+kiem_duyet_d8 = quyen_tai_lieu_d8("KIEM_DUYET_TAI_LIEU", "QUAN_TRI_VIEN")
+quan_tri_d8 = quyen_tai_lieu_d8("QUAN_TRI_VIEN")
+
+
+def co_quyen_kiem_duyet_qa(user: dict) -> bool:
+    return bool({"QUAN_TRI_VIEN", "KIEM_DUYET_QA"}.intersection(user["danh_sach_vai_tro"]))
+
+
+def kiem_tra_quyen_kiem_duyet_qa(
+    user: dict = Depends(lay_nguoi_dung_xac_thuc),
+) -> dict:
+    if not co_quyen_kiem_duyet_qa(user):
+        raise HTTPException(403, "Cần quyền kiểm duyệt QA.")
+    return user
+
+
 def tao_session_token_live_chat() -> str:
     """Sinh token phiên khách ngẫu nhiên không thể đoán (256-bit)."""
     import secrets
@@ -241,7 +266,7 @@ def lay_can_bo_tu_jwt_token(token: Optional[str], db: Session) -> Optional[Dict[
         return None
     nguoi_dung = db.query(NguoiDung).filter(
         NguoiDung.ten_dang_nhap == ten_dang_nhap,
-        NguoiDung.dang_hoat_dong == True
+        NguoiDung.dang_hoat_dong.is_(True)
     ).first()
     if not nguoi_dung:
         return None
