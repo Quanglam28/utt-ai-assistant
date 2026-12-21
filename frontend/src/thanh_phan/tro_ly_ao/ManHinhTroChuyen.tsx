@@ -1,41 +1,15 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { qaApi } from '../../dich_vu/dich_vu_api';
+import { qaApi, chuanHoaDuongDanNguonApi } from '../../dich_vu/dich_vu_api';
 import type { XacNhanQA } from '../../kieu_du_lieu/mo_hinh';
 
-export function safeSourceUrl(
-  value: string,
-  apiBaseInput: string = import.meta.env.VITE_API_URL || '',
-) {
-  if (/[\s\\\u0000-\u001f]/.test(value)) return '';
-  try {
-    const origin =
-      typeof window !== 'undefined' && window.location?.origin
-        ? window.location.origin
-        : 'http://localhost';
-    const url = new URL(value, origin);
-    const isAllowedApi =
-      (value.startsWith('/api/v1/d8/cong-khai/') && url.pathname.startsWith('/api/v1/d8/cong-khai/')) ||
-      (value.startsWith('/api/v1/tai-lieu/') && url.pathname.startsWith('/api/v1/tai-lieu/'));
-    if (isAllowedApi) {
-      const rel = url.pathname + url.search + url.hash;
-      const base = apiBaseInput.trim().replace(/\/+$/, '');
-      if (base && /^https?:\/\//i.test(base)) {
-        const parsedBase = new URL(base);
-        if (!parsedBase.username && !parsedBase.password) {
-          return `${base}${rel}`;
-        }
-      }
-      return rel;
-    }
-    if (/^https?:\/\//i.test(value) && !url.username && !url.password) return url.href;
-  } catch { return ''; }
-  return '';
+export function safeSourceUrl(value: string, apiBaseInput?: string) {
+  return chuanHoaDuongDanNguonApi(value, apiBaseInput);
 }
 
 function TraLoiGon({ text }: { text: string }) {
   return <div className="space-y-2 leading-relaxed [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_em]:text-slate-600">
-    <ReactMarkdown skipHtml urlTransform={safeSourceUrl}
+    <ReactMarkdown skipHtml urlTransform={(url) => safeSourceUrl(url)}
       allowedElements={['p', 'strong', 'em', 'ul', 'ol', 'li', 'br', 'a']} unwrapDisallowed
       components={{
         a: ({href, children}) => href ? (
@@ -984,7 +958,16 @@ export const ManHinhTroChuyen: React.FC<PropsManHinhTroChuyen> = ({
                   </>
                 ) : la_tro_ly ? (
                   <div className="space-y-1.5 break-words [&_strong]:font-bold [&_em]:italic [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:leading-relaxed">
-                    <ReactMarkdown>{msg.noi_dung}</ReactMarkdown>
+                    <ReactMarkdown
+                      skipHtml
+                      urlTransform={(url) => safeSourceUrl(url)}
+                      components={{
+                        a: ({href, children}) => href ? (
+                          <a className="text-blue-700 underline underline-offset-2 hover:text-blue-900" href={href}
+                             target="_blank" rel="noopener noreferrer">{children}</a>
+                        ) : <>{children}</>,
+                      }}
+                    >{msg.noi_dung}</ReactMarkdown>
                   </div>
                 ) : (
                   <p className="whitespace-pre-line break-words">{msg.noi_dung}</p>

@@ -17,7 +17,42 @@ import {
   PhanHoiTongQuanLiveChatDto,
 } from '../kieu_du_lieu/mo_hinh';
 
-const dia_chi_api = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const dia_chi_api = (import.meta.env.VITE_API_URL || 'http://localhost:8000').trim().replace(/\/+$/, '');
+
+export function chuanHoaDuongDanNguonApi(value: string, apiBaseInput?: string): string {
+  if (/[\s\\\u0000-\u001f]/.test(value)) return '';
+  try {
+    const origin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'http://localhost';
+    const url = new URL(value, origin);
+    const isAllowedApi =
+      (value.startsWith('/api/v1/d8/cong-khai/') && url.pathname.startsWith('/api/v1/d8/cong-khai/')) ||
+      (value.startsWith('/api/v1/tai-lieu/') && url.pathname.startsWith('/api/v1/tai-lieu/'));
+    if (isAllowedApi) {
+      const rel = url.pathname + url.search + url.hash;
+      const envBase = (import.meta.env.VITE_API_URL || '').trim();
+      // Bo qua tham so thu 2 neu la ten thuoc tinh HTML do react-markdown truyen vao (vd: 'href').
+      const candidate =
+        typeof apiBaseInput === 'string' && (apiBaseInput === '' || /^https?:\/\//i.test(apiBaseInput.trim()))
+          ? apiBaseInput.trim()
+          : envBase;
+      const base = candidate.replace(/\/+$/, '');
+      if (base && /^https?:\/\//i.test(base)) {
+        const parsedBase = new URL(base);
+        if (!parsedBase.username && !parsedBase.password) {
+          return `${base}${rel}`;
+        }
+      }
+      return rel;
+    }
+    if (/^https?:\/\//i.test(value) && !url.username && !url.password) return url.href;
+  } catch {
+    return '';
+  }
+  return '';
+}
 
 const khach_hang_http = axios.create({
   baseURL: `${dia_chi_api}/api/v1`,
