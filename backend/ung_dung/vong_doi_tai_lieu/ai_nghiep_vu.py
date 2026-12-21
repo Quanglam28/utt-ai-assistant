@@ -1,7 +1,9 @@
 """Tư vấn D8. Dữ liệu AI không tham gia quyết định phát hành hoặc mở khóa QA."""
 
 import json
+import logging
 import re
+import unicodedata
 from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -14,13 +16,14 @@ from .ai_adapter import AiError
 from .goi_y import keywords
 from .kho import require, rows
 
+_logger = logging.getLogger(__name__)
 Label = Literal["MAU_THUAN_TRUC_TIEP", "CAN_BO_SUNG_PHAM_VI", "KHONG_DOI_RO_RANG"]
 LABELS = get_args(Label)
 BLOCK = "Chặn gửi tài liệu nội bộ ra API AI bên ngoài"
 PII = re.compile(
     r"[\w.+-]+@[\w.-]+\.\w+|(?:mssv|mã số sinh viên|mã sinh viên|mã sv|cccd|cmnd)\s*[:#-]?\s*"
     r"(?:là\s+)?(?:\d(?:[ .-]?\d){7,}(?!\w)|[\w.-]+)"
-    r"|(?<!\w)(?:\+?84[ .-]?)?\d(?:[ .()-]?\d){7,}(?!\w)|\b\d{2}[a-z]{2,6}\d{3,}\b",
+    r"|(?<!\w)(?!20\d{2}-20\d{2}\b)(?:\+?84[ .-]?)?\d(?:[ .()-]?\d){7,}(?!\w)|\b\d{2}[a-z]{2,6}\d{3,}\b",
     re.I,
 )
 
@@ -75,17 +78,40 @@ def chat_enabled():
     )
 
 
+def _chuan_hoa_cau_doi_chieu(value: str) -> str:
+    """Chuẩn hóa nhẹ dấu gạch nối OCR và tiền tố liệt kê để đối chiếu nguyên câu ổn định."""
+    s = " ".join(unicodedata.normalize("NFC", value).casefold().split())
+    for _ in range(3):
+        prev = s
+        s = re.sub(r"^(?:lưu ý|chú ý|ghi chú)\s*[:.-]*\s*", "", s)
+        s = re.sub(r"^(?:\d{1,2}|[a-zđ])\s*[.)]\s+", "", s)
+        s = re.sub(r"^[-–—•*+]\s+", "", s)
+        if s == prev:
+            break
+    s = re.sub(r"\s*[-–—]\s*", "-", s)
+    return " ".join(s.split())
+
+
 def chat_sentences(text):
     # PDF có thể ngắt dòng giữa câu hoặc đặt tiêu đề ngay trước câu đầu.
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
+    for sentence in re.split(r"(?<=[^.][.!?])\s+", text):
         lines = []
         for line in sentence.splitlines():
-            if lines and line.lstrip()[:1].isupper():
-                yield " ".join(lines)
+            stripped = line.lstrip()
+            if lines and (
+                stripped[:1].isupper()
+                or re.match(r"^(?:[-–—•*+]|\d{1,2}[.)])\s+", stripped)
+                or lines[-1].endswith(":")
+            ):
+                norm = _chuan_hoa_cau_doi_chieu(" ".join(lines))
+                if norm:
+                    yield norm
                 lines = []
             lines.extend(line.casefold().split())
         if lines:
-            yield " ".join(lines)
+            norm = _chuan_hoa_cau_doi_chieu(" ".join(lines))
+            if norm:
+                yield norm
 
 
 INSUFFICIENT = (
@@ -157,6 +183,9 @@ def edit_chat(cau_hoi, excerpts, title, provider):
             "của các đoạn hoặc QA. Không suy đoán, thêm mức phí, thời gian, ngành học, URL hay nguồn. "
             "Đặt câu trực tiếp trả lời trọng tâm lên đầu, tiếp đến từng mức hoặc điều kiện, "
             "cuối cùng là lưu ý nếu có. Máy chủ sẽ định dạng Markdown và gắn nguồn. "
+            "Bỏ qua quốc hiệu, tiêu ngữ, 'Kính gửi', nơi nhận, số hiệu hành chính và chữ ký. "
+            "Chỉ chọn các câu trả lời trực tiếp câu hỏi; không gộp quy định ngoại lệ của khóa hoặc nhóm khác "
+            "(ví dụ chia 2 lần học phí K76) nếu người hỏi không đề cập. "
             "Trong cac_y, chọn và sắp xếp 1–4 câu đầy đủ từ đoạn trích để tổng hợp câu trả lời, "
             "mỗi phần tử là một câu nguyên văn, chỉ được khôi phục dấu tiếng Việt nếu thiếu. "
             "Giữ đủ điều kiện áp dụng và lưu ý nếu là dữ liệu minh họa. Không thêm tiêu đề, "
@@ -174,14 +203,22 @@ def edit_chat(cau_hoi, excerpts, title, provider):
     # So khớp trọn câu để không cắt mất từ phủ định, điều kiện hoặc đơn vị tính.
     sentences = {s for excerpt in excerpts for s in chat_sentences(excerpt["noi_dung"])}
     parts = list(dict.fromkeys(" ".join(s.split()) for s in answer.cac_y))
-    if not parts or sum(map(len, parts)) > 1200:
+    if not parts:
+        _logger.warning("D8 AI edit_chat bi loai (empty_parts, parts=0, matched=0)")
         return None
+    if sum(map(len, parts)) > 1200:
+        _logger.warning("D8 AI edit_chat bi loai (too_long, parts=%d, matched=0)", len(parts))
+        return None
+    matched = 0
     for part in parts:
-        key = part.casefold()
+        key = _chuan_hoa_cau_doi_chieu(part)
         if not part or "[ẩn]" in key or PII.search(part):
+            _logger.warning("D8 AI edit_chat bi loai (pii_or_blank, parts=%d, matched=%d)", len(parts), matched)
             return None
         if key not in sentences and bo_dau_tieng_viet(key) not in sentences:
+            _logger.warning("D8 AI edit_chat bi loai (sentence_mismatch, parts=%d, matched=%d)", len(parts), matched)
             return None
+        matched += 1
     return chat_markdown(parts, title)
 
 

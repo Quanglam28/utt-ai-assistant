@@ -528,6 +528,20 @@ def _d8_hit_hop_le(db: Session, index, q: str, doc: dict, chunk: dict) -> bool:
         if re.search(pat, q_kd) and not re.search(pat, ev_kd):
             return False
 
+    # 4b. Không để thông báo 6627/TB-ĐHCNGTVT (đóng học phí & xác nhận khối lượng học tập HK1 2026-2027)
+    # cướp các câu hỏi quy trình/quy định chung về đăng ký học phần thuộc Điều 7 QĐ 1710.
+    if "6627/" in sh:
+        has_6627_marker = bool(
+            re.search(
+                r"\b(?:6627|khoi luong hoc tap|xac nhan khoi luong|dong hoc phi|nop hoc phi|"
+                r"cam ket|nac\s*[12]|2026|2027|hk\s*1|hoc ki 1|hoc ky 1|k\s*76|khoa\s*76|"
+                r"2 lan|hai lan|quoc phong|giao duc the chat|ky nang mem|lich|thoi han|han nop)\b",
+                q_kd,
+            )
+        )
+        if not has_6627_marker:
+            return False
+
     # 5. Độ phủ từ đặc trưng + bigram/trigram liên tiếp (kèm kiểm tra cụm ngắn tránh trùng từ đơn/sai dấu)
     toks = _trich_tu_khoa_cot_loi(q)
     uniq_toks = list(dict.fromkeys(toks))
