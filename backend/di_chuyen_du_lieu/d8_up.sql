@@ -1,7 +1,7 @@
 BEGIN;
 DO $$
 BEGIN
- IF NOT (
+ IF current_setting('app.allow_cloud_prod', true) IS DISTINCT FROM 'on' AND NOT (
     current_database() = 'utt_ai_assistant_staging'
     AND inet_server_port() = 5435
     AND current_setting('app.allow_staging_5435', true) = 'on'
@@ -14,7 +14,13 @@ END $$;
 SET LOCAL search_path = pg_catalog;
 
 CREATE SCHEMA d8;
-REVOKE ALL ON SCHEMA d8 FROM PUBLIC, utt_app_runtime;
+REVOKE ALL ON SCHEMA d8 FROM PUBLIC;
+DO $$
+BEGIN
+ IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'utt_app_runtime') THEN
+  REVOKE ALL ON SCHEMA d8 FROM utt_app_runtime;
+ END IF;
+END $$;
 
 CREATE TABLE d8.tai_lieu (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -181,11 +187,17 @@ BEGIN
   EXECUTE format('CREATE TRIGGER khoa_noi_dung BEFORE INSERT OR UPDATE ON d8.%I FOR EACH ROW EXECUTE FUNCTION d8.khoa_noi_dung()',t);
  END LOOP;
 END $$;
-REVOKE ALL ON ALL TABLES IN SCHEMA d8 FROM PUBLIC,utt_app_runtime;
-GRANT USAGE ON SCHEMA d8 TO utt_app_runtime;
-GRANT SELECT,INSERT ON ALL TABLES IN SCHEMA d8 TO utt_app_runtime;
-GRANT UPDATE(tieu_de,don_vi_ban_hanh,ngay_hieu_luc,trang_thai,nguoi_duyet_id,phien_ban)
- ON d8.phien_ban TO utt_app_runtime;
-GRANT UPDATE(duong_dan_luu) ON d8.tep TO utt_app_runtime;
-GRANT UPDATE(dieu_khoan,khoa_tu,khoa_den,he_dao_tao,doi_tuong) ON d8.pham_vi_ap_dung TO utt_app_runtime;
+REVOKE ALL ON ALL TABLES IN SCHEMA d8 FROM PUBLIC;
+DO $$
+BEGIN
+ IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'utt_app_runtime') THEN
+  REVOKE ALL ON ALL TABLES IN SCHEMA d8 FROM utt_app_runtime;
+  GRANT USAGE ON SCHEMA d8 TO utt_app_runtime;
+  GRANT SELECT,INSERT ON ALL TABLES IN SCHEMA d8 TO utt_app_runtime;
+  GRANT UPDATE(tieu_de,don_vi_ban_hanh,ngay_hieu_luc,trang_thai,nguoi_duyet_id,phien_ban)
+   ON d8.phien_ban TO utt_app_runtime;
+  GRANT UPDATE(duong_dan_luu) ON d8.tep TO utt_app_runtime;
+  GRANT UPDATE(dieu_khoan,khoa_tu,khoa_den,he_dao_tao,doi_tuong) ON d8.pham_vi_ap_dung TO utt_app_runtime;
+ END IF;
+END $$;
 COMMIT;

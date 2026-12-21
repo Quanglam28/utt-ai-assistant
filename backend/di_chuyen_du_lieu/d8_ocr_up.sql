@@ -1,7 +1,7 @@
 BEGIN;
 DO $$
 BEGIN
- IF NOT (
+ IF current_setting('app.allow_cloud_prod', true) IS DISTINCT FROM 'on' AND NOT (
     current_database() = 'utt_ai_assistant_staging'
     AND inet_server_port() = 5435
     AND current_setting('app.allow_staging_5435', true) = 'on'
@@ -88,10 +88,15 @@ BEGIN
    trang_thai=CASE WHEN xong THEN 'HOAN_TAT' ELSE 'CAN_KIEM_TRA_SCAN' END WHERE phien_ban_id=v;
 END $$;
 REVOKE ALL ON FUNCTION d8.chia_lai_ocr(uuid,integer,boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION d8.chia_lai_ocr(uuid,integer,boolean) TO utt_app_runtime;
-GRANT UPDATE(nguon_trich_xuat,trang_thai_ocr,van_ban_ocr_tho,van_ban_hieu_dinh,
- diem_tin_cay_ocr,canh_bao_thuc_the,lech_so_hieu,loi_ocr,nguoi_soat_ocr_id,thoi_gian_soat_ocr)
- ON d8.trang TO utt_app_runtime;
-GRANT SELECT,INSERT,UPDATE(trang_thai,so_trang_xong,so_trang_loi,ket_thuc,loi)
- ON d8.tac_vu_ocr TO utt_app_runtime;
+DO $$
+BEGIN
+ IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'utt_app_runtime') THEN
+  GRANT EXECUTE ON FUNCTION d8.chia_lai_ocr(uuid,integer,boolean) TO utt_app_runtime;
+  GRANT UPDATE(nguon_trich_xuat,trang_thai_ocr,van_ban_ocr_tho,van_ban_hieu_dinh,
+   diem_tin_cay_ocr,canh_bao_thuc_the,lech_so_hieu,loi_ocr,nguoi_soat_ocr_id,thoi_gian_soat_ocr)
+   ON d8.trang TO utt_app_runtime;
+  GRANT SELECT,INSERT,UPDATE(trang_thai,so_trang_xong,so_trang_loi,ket_thuc,loi)
+   ON d8.tac_vu_ocr TO utt_app_runtime;
+ END IF;
+END $$;
 COMMIT;

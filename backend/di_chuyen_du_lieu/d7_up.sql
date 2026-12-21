@@ -1,7 +1,7 @@
 BEGIN;
 DO $$
 BEGIN
-    IF NOT (
+    IF current_setting('app.allow_cloud_prod', true) IS DISTINCT FROM 'on' AND NOT (
         current_database() = 'utt_ai_assistant_staging'
         AND inet_server_port() = 5435
         AND current_setting('app.allow_staging_5435', true) = 'on'
@@ -78,8 +78,14 @@ CREATE TABLE public.lich_su_duyet_hoi_dap (
     ma_bam_phan_hoi char(64) UNIQUE
 );
 CREATE INDEX d7_lich_su ON public.lich_su_duyet_hoi_dap(de_xuat_id,thoi_gian);
-REVOKE ALL ON public.de_xuat_hoi_dap, public.de_xuat_hoi_dap_nguon, public.lich_su_duyet_hoi_dap FROM PUBLIC, utt_app_runtime;
-GRANT SELECT, INSERT, UPDATE ON public.de_xuat_hoi_dap TO utt_app_runtime;
-GRANT SELECT, INSERT, DELETE ON public.de_xuat_hoi_dap_nguon TO utt_app_runtime;
-GRANT SELECT, INSERT ON public.lich_su_duyet_hoi_dap TO utt_app_runtime;
+REVOKE ALL ON public.de_xuat_hoi_dap, public.de_xuat_hoi_dap_nguon, public.lich_su_duyet_hoi_dap FROM PUBLIC;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'utt_app_runtime') THEN
+        REVOKE ALL ON public.de_xuat_hoi_dap, public.de_xuat_hoi_dap_nguon, public.lich_su_duyet_hoi_dap FROM utt_app_runtime;
+        GRANT SELECT, INSERT, UPDATE ON public.de_xuat_hoi_dap TO utt_app_runtime;
+        GRANT SELECT, INSERT, DELETE ON public.de_xuat_hoi_dap_nguon TO utt_app_runtime;
+        GRANT SELECT, INSERT ON public.lich_su_duyet_hoi_dap TO utt_app_runtime;
+    END IF;
+END $$;
 COMMIT;

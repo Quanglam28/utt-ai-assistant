@@ -47,9 +47,14 @@ CREATE INDEX IF NOT EXISTS hs_ts_trang_thai ON public.ho_so_tuyen_sinh(trang_tha
 CREATE INDEX IF NOT EXISTS hs_ts_phuong_thuc ON public.ho_so_tuyen_sinh(phuong_thuc);
 CREATE INDEX IF NOT EXISTS hs_ts_lich_su ON public.lich_su_ho_so_tuyen_sinh(ho_so_id, id);
 REVOKE ALL ON public.ho_so_tuyen_sinh, public.lich_su_ho_so_tuyen_sinh FROM PUBLIC;
-GRANT SELECT, INSERT ON public.ho_so_tuyen_sinh, public.lich_su_ho_so_tuyen_sinh TO utt_app_runtime;
-GRANT UPDATE(trang_thai, ghi_chu_can_bo, can_bo_phu_trach, cap_nhat_luc)
-    ON public.ho_so_tuyen_sinh TO utt_app_runtime;
-GRANT USAGE ON SEQUENCE public.ho_so_tuyen_sinh_id_seq, public.lich_su_ho_so_tuyen_sinh_id_seq TO utt_app_runtime;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'utt_app_runtime') THEN
+        GRANT SELECT, INSERT ON public.ho_so_tuyen_sinh, public.lich_su_ho_so_tuyen_sinh TO utt_app_runtime;
+        GRANT UPDATE(trang_thai, ghi_chu_can_bo, can_bo_phu_trach, cap_nhat_luc)
+            ON public.ho_so_tuyen_sinh TO utt_app_runtime;
+        GRANT USAGE ON SEQUENCE public.ho_so_tuyen_sinh_id_seq, public.lich_su_ho_so_tuyen_sinh_id_seq TO utt_app_runtime;
+    END IF;
+END $$;
 
 COMMIT;

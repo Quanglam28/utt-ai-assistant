@@ -27,6 +27,7 @@ from ung_dung.api.v1.dieu_tuyen import dieu_tuyen_v1
 from ung_dung.api.v1.live_chat import live_chat_router
 from ung_dung.live_chat.trung_tam_ws import trung_tam_ws
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 
 cai_dat = lay_cau_hinh()
 
@@ -177,17 +178,37 @@ def _cho_phep_staging_5435(target) -> bool:
     )
 
 
+def _cho_phep_production_cloud(url_csdl) -> bool:
+    target = make_url(url_csdl) if isinstance(url_csdl, str) else url_csdl
+    host = (target.host or "").strip().lower().strip("[]")
+    sslmode = target.query.get("sslmode") if target.query else None
+    if isinstance(sslmode, (list, tuple)):
+        sslmode = sslmode[0] if sslmode else None
+    return bool(
+        cai_dat.CHO_PHEP_PRODUCTION_CLOUD
+        and (cai_dat.MOI_TRUONG or "").strip().lower() == "san_xuat"
+        and host
+        and host not in ("127.0.0.1", "localhost", "::1")
+        and (sslmode or "").strip().lower() == "require"
+        and bool(target.database)
+        and bool(target.username)
+    )
+
+
 if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
         or cai_dat.BAT_XUAT_BAN_QA_LIVE_CHAT):
     from ung_dung.api.v1 import de_xuat_qa
     from ung_dung.luoc_do.khuon_mau import PhanHoiCoNguon
-    from sqlalchemy.engine import make_url
     import re
 
     target = make_url(cai_dat.URL_CSDL)
-    if not _cho_phep_staging_5435(target) and (
-        not re.fullmatch(r"utt_d7_(test|dev)(_[a-z0-9_]+)?", target.database or "")
-        or target.port in (None, 5432, 5433, 5435, 5438)
+    if (
+        not _cho_phep_staging_5435(target)
+        and not _cho_phep_production_cloud(target)
+        and (
+            not re.fullmatch(r"utt_d7_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+            or target.port in (None, 5432, 5433, 5435, 5438)
+        )
     ):
         raise RuntimeError("D7 chỉ chạy trên CSDL dev/test riêng.")
 
@@ -203,16 +224,19 @@ if (cai_dat.BAT_DE_XUAT_QA_LIVE_CHAT or cai_dat.BAT_KIEM_DUYET_QA
 
 if cai_dat.BAT_QUAN_LY_VONG_DOI_TAI_LIEU:
     import re
-    from sqlalchemy.engine import make_url
     from ung_dung.api.v1 import vong_doi_tai_lieu
     from ung_dung.vong_doi_tai_lieu.dieu_phoi import question, xu_ly_cau_hoi_sinh_vien
     from ung_dung.luoc_do.khuon_mau import PhanHoiD8
 
     target = make_url(cai_dat.URL_CSDL)
-    if not _cho_phep_staging_5435(target) and (
-        target.host != "127.0.0.1" or target.query or target.username != "utt_app_runtime"
-        or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
-        or target.port in (None, 5432, 5433, 5435, 5438, 55464)
+    if (
+        not _cho_phep_staging_5435(target)
+        and not _cho_phep_production_cloud(target)
+        and (
+            target.host != "127.0.0.1" or target.query or target.username != "utt_app_runtime"
+            or not re.fullmatch(r"utt_d[78]_(test|dev)(_[a-z0-9_]+)?", target.database or "")
+            or target.port in (None, 5432, 5433, 5435, 5438, 55464)
+        )
     ):
         raise RuntimeError("D8 chỉ chạy trên cụm DEV/test riêng.")
     if cai_dat.BAT_D8_AI:

@@ -93,6 +93,7 @@ class CauHinhHeThong(BaseSettings):
     BAT_D8_AI_CHAT_TAI_LIEU: bool = False
     BAT_XET_TUYEN_THU: bool = False
     CHO_PHEP_NANG_CAP_STAGING_5435: bool = False
+    CHO_PHEP_PRODUCTION_CLOUD: bool = False
     THU_MUC_MINH_CHUNG_TUYEN_SINH: str = ""
     D8_AI_NHA_CUNG_CAP: str = "gemini"
     D8_AI_CHI_GOI_FREE_TIER: bool = True

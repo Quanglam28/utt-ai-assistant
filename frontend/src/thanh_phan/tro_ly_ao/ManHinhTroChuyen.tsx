@@ -3,12 +3,30 @@ import ReactMarkdown from 'react-markdown';
 import { qaApi } from '../../dich_vu/dich_vu_api';
 import type { XacNhanQA } from '../../kieu_du_lieu/mo_hinh';
 
-function safeSourceUrl(value: string) {
+export function safeSourceUrl(
+  value: string,
+  apiBaseInput: string = import.meta.env.VITE_API_URL || '',
+) {
   if (/[\s\\\u0000-\u001f]/.test(value)) return '';
   try {
-    const url = new URL(value, window.location.origin);
-    if (value.startsWith('/api/v1/d8/cong-khai/') && url.pathname.startsWith('/api/v1/d8/cong-khai/')) {
-      return url.pathname + url.search + url.hash;
+    const origin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'http://localhost';
+    const url = new URL(value, origin);
+    const isAllowedApi =
+      (value.startsWith('/api/v1/d8/cong-khai/') && url.pathname.startsWith('/api/v1/d8/cong-khai/')) ||
+      (value.startsWith('/api/v1/tai-lieu/') && url.pathname.startsWith('/api/v1/tai-lieu/'));
+    if (isAllowedApi) {
+      const rel = url.pathname + url.search + url.hash;
+      const base = apiBaseInput.trim().replace(/\/+$/, '');
+      if (base && /^https?:\/\//i.test(base)) {
+        const parsedBase = new URL(base);
+        if (!parsedBase.username && !parsedBase.password) {
+          return `${base}${rel}`;
+        }
+      }
+      return rel;
     }
     if (/^https?:\/\//i.test(value) && !url.username && !url.password) return url.href;
   } catch { return ''; }

@@ -1,7 +1,7 @@
 BEGIN;
 DO $$
 BEGIN
- IF NOT (
+ IF current_setting('app.allow_cloud_prod', true) IS DISTINCT FROM 'on' AND NOT (
     current_database() = 'utt_ai_assistant_staging'
     AND inet_server_port() = 5435
     AND current_setting('app.allow_staging_5435', true) = 'on'
@@ -37,7 +37,12 @@ ALTER TABLE d8.tac_dong_qa
    (dot_id,phien_ban_id_ai,qa_id,de_xuat_id);
 
 -- SELECT và INSERT đã có từ D8. Không cấp UPDATE trên khóa hay trạng thái.
-GRANT UPDATE(preview_hash_ai,nhan_ai,ly_do_ai,trich_dan_doan_moi_ai,so_trang_doi_chieu_ai,
- do_tin_cay_ai,nha_cung_cap_ai,model_ai,nguoi_yeu_cau_ai_id,phan_tich_ai_luc)
- ON d8.tac_dong_qa TO utt_app_runtime;
+DO $$
+BEGIN
+ IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'utt_app_runtime') THEN
+  GRANT UPDATE(preview_hash_ai,nhan_ai,ly_do_ai,trich_dan_doan_moi_ai,so_trang_doi_chieu_ai,
+   do_tin_cay_ai,nha_cung_cap_ai,model_ai,nguoi_yeu_cau_ai_id,phan_tich_ai_luc)
+   ON d8.tac_dong_qa TO utt_app_runtime;
+ END IF;
+END $$;
 COMMIT;
