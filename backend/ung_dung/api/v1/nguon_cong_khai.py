@@ -93,6 +93,22 @@ def read_legacy(loai: str, ma_id: UUID, db: Session = Depends(lay_phien_csdl)):
         doc = nguon_chat.document(db, ma_id)
         if not doc or not doc["ok"]:
             raise HTTPException(404)
+        try:
+            pdf_info = nguon_chat.d6_pdf_path(db, ma_id)
+            if pdf_info:
+                path, expected_sha = pdf_info
+                data = path.read_bytes()
+                if sha256(data).hexdigest() == expected_sha:
+                    return Response(
+                        data,
+                        media_type="application/pdf",
+                        headers={
+                            **HEADERS,
+                            "Content-Disposition": 'inline; filename="utt.pdf"',
+                        },
+                    )
+        except OSError:
+            pass
         pages = nguon_chat.rows(
             db,
             """WITH pages AS (

@@ -823,3 +823,116 @@ def test_regression_dang_ky_hoc_phan_fallback_no_dieu8_and_grouped_pages(db_d8_s
     assert body.count("Số: 1710/QĐ-ĐHCNGTVT") == 1
     assert "Trang: 7, 8" in body
     assert all(td.so_trang in (7, 8) for td in (resp.danh_sach_trich_dan or []))
+
+
+def test_regression_d6_pdf_path_all_7_docs_independent_of_cwd(db_d8_session, monkeypatch):
+    from sqlalchemy import text
+    from ung_dung.vong_doi_tai_lieu import nguon_chat
+
+    rows_d6 = db_d8_session.execute(
+        text(
+            """
+            SELECT t.so_hieu, p.ma_phien_ban, f.ma_bam_sha256
+            FROM public.tep_tai_lieu f
+            JOIN public.phien_ban_tai_lieu p ON p.ma_phien_ban = f.phien_ban_id
+            JOIN public.tai_lieu t ON t.ma_tai_lieu = p.tai_lieu_id
+            ORDER BY t.so_hieu
+            """
+        )
+    ).all()
+    assert len(rows_d6) == 7
+
+    repo_root = BACKEND_DIR.parent
+    for workdir in (repo_root, BACKEND_DIR):
+        monkeypatch.chdir(workdir)
+        for so_hieu, pb_id, expected_sha in rows_d6:
+            info = nguon_chat.d6_pdf_path(db_d8_session, pb_id)
+            assert info is not None, f"Không phân giải được PDF D6 cho {so_hieu} khi cwd={workdir}"
+            path, sha = info
+            assert path.is_file() and path.suffix.lower() == ".pdf"
+            assert sha == expected_sha.lower()
+
+
+def test_regression_legacy_refs_returns_pdf_page_links_for_1710_with_cache(db_d8_session, monkeypatch):
+    from ung_dung.vong_doi_tai_lieu import nguon_chat
+
+    resp = _ask_d8(db_d8_session, "cách đăng ký học phần", "SINH_VIEN")
+    assert resp.co_trang_thai == "DA_TRA_LOI"
+
+    call_count = 0
+    orig_d6_pdf_path = nguon_chat.d6_pdf_path
+
+    def _counting_d6_pdf_path(db, pb_id):
+        nonlocal call_count
+        call_count += 1
+        return orig_d6_pdf_path(db, pb_id)
+
+    monkeypatch.setattr(nguon_chat, "d6_pdf_path", _counting_d6_pdf_path)
+    refs = nguon_chat.legacy_refs(db_d8_session, resp.ma_tin_nhan, None, ["CONG_KHAI"])
+    assert len(refs) == 2
+    assert call_count == 1, f"Phải cache theo ma_phien_ban trong vòng lặp, thực tế gọi {call_count} lần"
+
+    links = [r.link for r in refs]
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=7" in links
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=8" in links
+    assert all("https://utt.edu.vn/vn/" not in lk for lk in links)
+
+    latest_md = nguon_chat.latest(db_d8_session, resp.khoa_phien, ["CONG_KHAI"])
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=7" in latest_md
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=8" in latest_md
+    assert "https://utt.edu.vn/vn/" not in latest_md
+
+
+def test_regression_public_d6_endpoint_serves_inline_pdf_html_fallback_and_404(
+    db_d8_session, tmp_path, monkeypatch
+):
+    from uuid import uuid4
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from sqlalchemy import text
+    from ung_dung.api.v1 import nguon_cong_khai
+    from ung_dung.co_so_du_lieu.ket_noi import lay_phien_csdl
+    from ung_dung.vong_doi_tai_lieu import tep
+
+    app = FastAPI()
+    app.include_router(nguon_cong_khai.router)
+
+    def _override_db():
+        yield db_d8_session
+
+    app.dependency_overrides[lay_phien_csdl] = _override_db
+    client = TestClient(app)
+
+    pb_1710 = "0bfb5194-97e0-4e31-84d3-1deef5e75253"
+
+    # 1. Có PDF hợp lệ -> 200 OK, application/pdf, %PDF-, inline filename="utt.pdf"
+    r_pdf = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_1710}")
+    assert r_pdf.status_code == 200
+    assert r_pdf.headers["content-type"].startswith("application/pdf")
+    assert r_pdf.content.startswith(b"%PDF-")
+    assert r_pdf.headers["content-disposition"] == 'inline; filename="utt.pdf"'
+    assert r_pdf.headers["x-content-type-options"] == "nosniff"
+
+    # 2. Thiếu file vật lý trên đĩa -> tự động rơi về render HTML như cũ
+    with monkeypatch.context() as m:
+        m.setattr(tep, "ROOT", tmp_path)
+        r_html = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_1710}")
+        assert r_html.status_code == 200
+        assert r_html.headers["content-type"].startswith("text/html")
+        assert 'id="page-7"' in r_html.text
+
+    # 3. Tài liệu không công khai (NOI_BO_CAN_BO) hoặc không tồn tại -> 404
+    pb_internal = db_d8_session.execute(
+        text(
+            """
+            SELECT p.ma_phien_ban
+            FROM public.phien_ban_tai_lieu p
+            JOIN public.tai_lieu t ON t.ma_tai_lieu = p.tai_lieu_id
+            WHERE t.pham_vi_truy_cap <> 'CONG_KHAI'
+            LIMIT 1
+            """
+        )
+    ).scalar()
+    assert pb_internal is not None
+    assert client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_internal}").status_code == 404
+    assert client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{uuid4()}").status_code == 404

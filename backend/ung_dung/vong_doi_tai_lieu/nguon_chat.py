@@ -1,5 +1,6 @@
 """Nguồn Chatbox. Chỉ tra ID do máy chủ lưu, kiểm tra lại quyền khi mở liên kết."""
 
+import hmac
 import re
 from dataclasses import dataclass
 from urllib.parse import quote, urlsplit
@@ -93,6 +94,42 @@ def pdf_path(doc):
     if reason == "TEP_VAT_LY_KHONG_TON_TAI":
         return None
     return tep.verify(doc)
+
+
+def d6_pdf_path(db, phien_ban_id):
+    """Tra cứu và xác minh tệp PDF gốc của phiên bản D6 từ public.tep_tai_lieu + đĩa."""
+    recs = rows(
+        db,
+        """SELECT duong_dan_luu, loai_tep, kich_thuoc_bytes, ma_bam_sha256
+           FROM public.tep_tai_lieu
+           WHERE phien_ban_id=:v""",
+        v=phien_ban_id,
+    ).all()
+    if len(recs) != 1:
+        return None
+    rec = recs[0]
+    if (rec["loai_tep"] or "").strip().lower() != "pdf":
+        return None
+    expected_sha = (rec["ma_bam_sha256"] or "").strip().lower()
+    expected_size = rec["kich_thuoc_bytes"]
+    if (
+        not re.fullmatch(r"[0-9a-f]{64}", expected_sha)
+        or not isinstance(expected_size, int)
+        or expected_size <= 0
+    ):
+        return None
+    path, reason = tep.giai_ma_va_kiem_tra_duong_dan_tep_goc(
+        rec["duong_dan_luu"], tep.ROOT
+    )
+    if reason != "OK" or not path or path.suffix.lower() != ".pdf":
+        return None
+    try:
+        actual_sha, actual_size = tep.tinh_sha256_va_kich_thuoc_tep(path)
+    except OSError:
+        return None
+    if actual_size != expected_size or not hmac.compare_digest(actual_sha, expected_sha):
+        return None
+    return path, expected_sha
 
 
 def d8_ref(db, ref, allowed):
@@ -244,6 +281,7 @@ def legacy_refs(db, msg, tag, allowed):
     else:
         sql = """SELECT d.* FROM public.trich_dan_tin_nhan r JOIN public.doan_tai_lieu d ON d.ma_doan=r.doan_id
                  WHERE r.tin_nhan_id=:m ORDER BY r.thu_tu_uu_tien,r.ma_trich_dan"""
+    d6_pdf_cache = {}
     for chunk in rows(db, sql, m=msg):
         doc = document(db, chunk["phien_ban_id"])
         if not doc or doc["pham_vi_truy_cap"] not in allowed:
@@ -255,11 +293,17 @@ def legacy_refs(db, msg, tag, allowed):
         page = chunk["so_trang"]
         link = ""
         if doc["ok"]:
-            link = web_url(
-                doc["url_nguon"]
-            ) or f"{ROOT}/can-cu/d6/{doc['ma_phien_ban']}" + (
-                f"#page-{page}" if page else ""
-            )
+            pb_id = doc["ma_phien_ban"]
+            if pb_id not in d6_pdf_cache:
+                d6_pdf_cache[pb_id] = d6_pdf_path(db, pb_id) is not None
+            if d6_pdf_cache[pb_id]:
+                link = f"{ROOT}/can-cu/d6/{pb_id}" + (f"#page={page}" if page else "")
+            else:
+                link = web_url(
+                    doc["url_nguon"]
+                ) or f"{ROOT}/can-cu/d6/{pb_id}" + (
+                    f"#page-{page}" if page else ""
+                )
         refs.append(
             Source(
                 title,
