@@ -847,13 +847,19 @@ def test_regression_d6_pdf_path_all_7_docs_independent_of_cwd(db_d8_session, mon
         monkeypatch.chdir(workdir)
         for so_hieu, pb_id, expected_sha in rows_d6:
             info = nguon_chat.d6_pdf_path(db_d8_session, pb_id)
-            assert info is not None, f"Không phân giải được PDF D6 cho {so_hieu} khi cwd={workdir}"
-            path, sha = info
-            assert path.is_file() and path.suffix.lower() == ".pdf"
-            assert sha == expected_sha.lower()
+            if "1710" in so_hieu:
+                # 1710/QĐ-ĐHCNGTVT bị hỏng nhị phân UTF-8 (header chứa U+FFFD / Broken xref) -> phải trả None để fallback HTML
+                assert info is None, f"1710 hỏng PDF phải trả None để fallback HTML khi cwd={workdir}"
+            else:
+                assert info is not None, f"Không phân giải được PDF D6 hợp lệ cho {so_hieu} khi cwd={workdir}"
+                path, sha = info
+                assert path.is_file() and path.suffix.lower() == ".pdf"
+                assert sha == expected_sha.lower()
 
 
-def test_regression_legacy_refs_returns_pdf_page_links_for_1710_with_cache(db_d8_session, monkeypatch):
+def test_regression_legacy_refs_returns_html_page_links_for_1710_and_pdf_for_valid_d6(
+    db_d8_session, monkeypatch
+):
     from ung_dung.vong_doi_tai_lieu import nguon_chat
 
     resp = _ask_d8(db_d8_session, "cách đăng ký học phần", "SINH_VIEN")
@@ -872,15 +878,35 @@ def test_regression_legacy_refs_returns_pdf_page_links_for_1710_with_cache(db_d8
     assert len(refs) == 2
     assert call_count == 1, f"Phải cache theo ma_phien_ban trong vòng lặp, thực tế gọi {call_count} lần"
 
+    # 1710 bị hỏng nhị phân PDF + url_nguon là trang chủ chung -> trả link HTML nội bộ #page-7 / #page-8
     links = [r.link for r in refs]
-    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=7" in links
-    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=8" in links
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page-7" in links
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page-8" in links
     assert all("https://utt.edu.vn/vn/" not in lk for lk in links)
 
     latest_md = nguon_chat.latest(db_d8_session, resp.khoa_phien, ["CONG_KHAI"])
-    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=7" in latest_md
-    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page=8" in latest_md
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page-7" in latest_md
+    assert "/api/v1/d8/cong-khai/can-cu/d6/0bfb5194-97e0-4e31-84d3-1deef5e75253#page-8" in latest_md
     assert "https://utt.edu.vn/vn/" not in latest_md
+
+    # Kiểm tra helper nhận diện trang chủ chung
+    assert nguon_chat._la_trang_chu_chung("https://utt.edu.vn/vn/")
+    assert nguon_chat._la_trang_chu_chung("https://utt.edu.vn/")
+    assert not nguon_chat._la_trang_chu_chung("https://utt.edu.vn/vn/dao-tao/quy-che-n1545.html")
+    assert not nguon_chat._la_trang_chu_chung("https://vanban.chinhphu.vn/?pageid=27160&docid=214974")
+
+    # Tài liệu D6 hợp lệ (1545) vẫn trả link PDF inline #page=X
+    resp_1545 = _ask_d8(
+        db_d8_session,
+        "Sinh viên hệ đào tạo từ xa K76 được đăng ký tối đa bao nhiêu tín chỉ trong một học kỳ?",
+        "SINH_VIEN",
+    )
+    assert resp_1545.co_trang_thai == "DA_TRA_LOI"
+    refs_1545 = nguon_chat.legacy_refs(db_d8_session, resp_1545.ma_tin_nhan, None, ["CONG_KHAI"])
+    assert refs_1545 and any(
+        "/api/v1/d8/cong-khai/can-cu/d6/7dcf973b-eca1-5e08-98b9-ea82f86e6a13#page=" in r.link
+        for r in refs_1545
+    )
 
 
 def test_regression_public_d6_endpoint_serves_inline_pdf_html_fallback_and_404(
@@ -904,24 +930,41 @@ def test_regression_public_d6_endpoint_serves_inline_pdf_html_fallback_and_404(
     client = TestClient(app)
 
     pb_1710 = "0bfb5194-97e0-4e31-84d3-1deef5e75253"
+    valid_6_pbs = [
+        "7dcf973b-eca1-5e08-98b9-ea82f86e6a13",  # 1545
+        "79113b3f-0193-5680-998f-343ae8af22c3",  # 238
+        "8702788c-42cb-59d4-a4d0-6a01d68608cc",  # 2754
+        "340f30ed-0ea0-5c22-a27f-0b11d4063191",  # 4030
+        "4281d763-6817-5907-893b-a6e3608b9144",  # 6500
+        "e9631005-8585-58a6-80c0-775ff9d69efc",  # 6868
+    ]
 
-    # 1. Có PDF hợp lệ -> 200 OK, application/pdf, %PDF-, inline filename="utt.pdf"
-    r_pdf = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_1710}")
-    assert r_pdf.status_code == 200
-    assert r_pdf.headers["content-type"].startswith("application/pdf")
-    assert r_pdf.content.startswith(b"%PDF-")
-    assert r_pdf.headers["content-disposition"] == 'inline; filename="utt.pdf"'
-    assert r_pdf.headers["x-content-type-options"] == "nosniff"
+    # 1. Cả 6 tài liệu D6 có PDF hợp lệ -> 200 OK, application/pdf, %PDF-, inline filename="utt.pdf"
+    for pb_id in valid_6_pbs:
+        r_pdf = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_id}")
+        assert r_pdf.status_code == 200
+        assert r_pdf.headers["content-type"].startswith("application/pdf")
+        assert r_pdf.content.startswith(b"%PDF-")
+        assert r_pdf.headers["content-disposition"] == 'inline; filename="utt.pdf"'
+        assert r_pdf.headers["x-content-type-options"] == "nosniff"
 
-    # 2. Thiếu file vật lý trên đĩa -> tự động rơi về render HTML như cũ
+    # 2. 1710/QĐ-ĐHCNGTVT bị hỏng nhị phân PDF -> tự động trả 200 OK text/html sạch có id="page-7" & nội dung Điều 7
+    r_1710_html = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_1710}")
+    assert r_1710_html.status_code == 200
+    assert r_1710_html.headers["content-type"].startswith("text/html")
+    assert 'id="page-7"' in r_1710_html.text
+    assert 'id="page-8"' in r_1710_html.text
+    assert "Điều 7. Tổ chức đăng ký học tập" in r_1710_html.text
+
+    # 3. Thiếu file vật lý trên đĩa đối với tài liệu hợp lệ (1545) -> tự động rơi về render HTML như cũ
     with monkeypatch.context() as m:
         m.setattr(tep, "ROOT", tmp_path)
-        r_html = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{pb_1710}")
+        r_html = client.get(f"/api/v1/d8/cong-khai/can-cu/d6/{valid_6_pbs[0]}")
         assert r_html.status_code == 200
         assert r_html.headers["content-type"].startswith("text/html")
-        assert 'id="page-7"' in r_html.text
+        assert 'id="page-1"' in r_html.text
 
-    # 3. Tài liệu không công khai (NOI_BO_CAN_BO) hoặc không tồn tại -> 404
+    # 4. Tài liệu không công khai (NOI_BO_CAN_BO) hoặc không tồn tại -> 404
     pb_internal = db_d8_session.execute(
         text(
             """
