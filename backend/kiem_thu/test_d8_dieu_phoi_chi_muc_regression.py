@@ -450,3 +450,376 @@ def test_unit_chat_sentences_and_edit_chat_6627_ocr_normalization(caplog):
         )
     assert bad_md is None
     assert any("sentence_mismatch" in r.message for r in caplog.records)
+
+
+def test_unit_edit_chat_and_legacy_parts3_verbatim_matching_and_hallucination_block(caplog, monkeypatch):
+    import json
+    import logging
+    from ung_dung.vong_doi_tai_lieu import ai_nghiep_vu, nguon_chat
+
+    chunk_1710 = (
+        "Điều 7. Tổ chức đăng ký học tập (Khoản 2): 2. Tùy theo khả năng và điều kiện học tập của bản thân, "
+        "người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp. "
+        "Các học phần đăng ký chỉ được coi là hợp lệ khi đảm bảo điều kiện tiên quyết; "
+        "sinh viên phải tuân thủ trình tự học tập của chương trình đào tạo.\n"
+        "a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa);\n"
+        "b) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn.\n"
+        "c) Sinh viên không được phép đăng ký quá 24 tín chỉ trong học kỳ phụ."
+    )
+
+    class _FakeProvider:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def generate(self, prompt, timeout):
+            return json.dumps(self.payload, ensure_ascii=False)
+
+    excerpts = [
+        dict(
+            so_hieu="1710/QĐ-ĐHCNGTVT",
+            tieu_de="Quy chế đào tạo 1710",
+            so_trang=8,
+            noi_dung=chunk_1710,
+        )
+    ]
+
+    # Trường hợp 1: parts=3 (2 câu khớp chat_sentences + 1 câu ghép 2 câu kề nhau)
+    ok_adjacent = ai_nghiep_vu.edit_chat(
+        "Cách đăng ký học phần?",
+        excerpts,
+        "Quy chế đào tạo 1710",
+        _FakeProvider(
+            {
+                "du_can_cu": True,
+                "cac_y": [
+                    "Điều 7. Tổ chức đăng ký học tập (Khoản 2): Tùy theo khả năng và điều kiện học tập của bản thân, người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp.",
+                    "Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa). Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn.",
+                    "Sinh viên không được phép đăng ký quá 24 tín chỉ trong học kỳ phụ.",
+                ],
+            }
+        ),
+    )
+    assert ok_adjacent is not None
+    assert "trực tuyến hoặc trực tiếp" in ok_adjacent
+    assert "2/3" in ok_adjacent and "3/2" in ok_adjacent
+
+    # Trường hợp 2: parts=3 (2 câu khớp chat_sentences + 1 câu trích vế nguyên văn sau dấu ';')
+    ok_semicolon = ai_nghiep_vu.edit_chat(
+        "Điều kiện đăng ký học phần?",
+        excerpts,
+        "Quy chế đào tạo 1710",
+        _FakeProvider(
+            {
+                "du_can_cu": True,
+                "cac_y": [
+                    "Khoản 2 Điều 7: Tùy theo khả năng và điều kiện học tập của bản thân, người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp.",
+                    "• sinh viên phải tuân thủ trình tự học tập của chương trình đào tạo.",
+                    "a) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn (trừ học kỳ cuối khóa).",
+                ],
+            }
+        ),
+    )
+    assert ok_semicolon is not None
+    assert "trình tự học tập của chương trình đào tạo" in ok_semicolon
+
+    # Trường hợp 3: Nhánh edit_legacy (luồng D6) dùng chung cơ chế đối chiếu
+    monkeypatch.setattr(ai_nghiep_vu, "chat_enabled", lambda: True)
+    monkeypatch.setattr(
+        ai_nghiep_vu.ai_adapter,
+        "provider",
+        lambda: _FakeProvider(
+            {
+                "du_can_cu": True,
+                "cac_y": [
+                    "Điều 7. Tổ chức đăng ký học tập (Khoản 2): Tùy theo khả năng và điều kiện học tập của bản thân, người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp.",
+                    "sinh viên phải tuân thủ trình tự học tập của chương trình đào tạo.",
+                    "Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn.",
+                ],
+            }
+        ),
+    )
+    legacy_refs = [
+        nguon_chat.Source(
+            title="Quy chế đào tạo 1710 (1710/QĐ-ĐHCNGTVT)",
+            link="/api/v1/d8/cong-khai/can-cu/d6/demo#page-8",
+            page=8,
+            content=chunk_1710,
+        )
+    ]
+    ok_legacy = ai_nghiep_vu.edit_legacy("Cách đăng ký học phần?", legacy_refs)
+    assert ok_legacy is not None
+    assert "3/2" in ok_legacy
+
+    # Trường hợp 4: Không để lọt tiền tố bịa đặt (Điều 99/Khoản 9) khi ánh xạ nguyên văn từ nguồn
+    stripped_prefix_md = ai_nghiep_vu.edit_chat(
+        "Cách đăng ký học phần?",
+        excerpts,
+        "Quy chế đào tạo 1710",
+        _FakeProvider(
+            {
+                "du_can_cu": True,
+                "cac_y": [
+                    "Điều 99. Miễn học phí toàn khóa (Khoản 5): Tùy theo khả năng và điều kiện học tập của bản thân, người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp.",
+                    "Khoản 9 Điều 99: Sinh viên không được phép đăng ký quá 24 tín chỉ trong học kỳ phụ.",
+                ],
+            }
+        ),
+    )
+    assert stripped_prefix_md is not None
+    assert "Điều **99**" not in stripped_prefix_md and "Điều 99" not in stripped_prefix_md
+    assert "Khoản **9**" not in stripped_prefix_md and "Khoản 9" not in stripped_prefix_md
+    assert "Miễn học phí toàn khóa" not in stripped_prefix_md
+    assert "trực tuyến hoặc trực tiếp" in stripped_prefix_md
+
+    # Trường hợp 5: Chuẩn hóa khoảng trắng OCR trước dấu câu, ngoặc kép cong và nối câu liên trang (Trang 7 -> 8)
+    excerpts_real = [
+        dict(
+            so_hieu="1710/QĐ-ĐHCNGTVT",
+            tieu_de="Quy chế đào tạo 1710",
+            so_trang=7,
+            noi_dung=(
+                "Phòng Đào tạo , khoa Đào tạo tại chức hướng dẫn “đăng ký học tập”.\n"
+                "Các học phần"
+            ),
+        ),
+        dict(
+            so_hieu="1710/QĐ-ĐHCNGTVT",
+            tieu_de="Quy chế đào tạo 1710",
+            so_trang=8,
+            noi_dung=(
+                "8 \n \nđăng ký chỉ được coi là hợp lệ khi đảm bảo điều kiện tiên quyết.\n"
+                "c) Sinh viên không được phép\ntự ý đăng ký quá 24 tín chỉ trong học kỳ phụ.\n"
+                "d) Sinh viên đóng từ 10-20 triệu đồng học phí mỗi năm học."
+            ),
+        ),
+    ]
+    ok_real = ai_nghiep_vu.edit_chat(
+        "Hướng dẫn đăng ký học phần?",
+        excerpts_real,
+        "Quy chế đào tạo 1710",
+        _FakeProvider(
+            {
+                "du_can_cu": True,
+                "cac_y": [
+                    'Phòng Đào tạo, khoa Đào tạo tại chức hướng dẫn "đăng ký học tập".',
+                    "Các học phần đăng ký chỉ được coi là hợp lệ khi đảm bảo điều kiện tiên quyết.",
+                ],
+            }
+        ),
+    )
+    assert ok_real is not None
+    assert "hướng dẫn “đăng ký học tập”" in ok_real
+    assert "đảm bảo điều kiện tiên quyết" in ok_real
+
+    # Trường hợp 6: Chặn bịa đặt, sai số liệu, cắt cụt số liệu/khoảng số, cắt mất điều kiện/ngoại lệ và cắt bỏ từ phủ định
+    for bad_part, target_excerpts in (
+        ("Sinh viên phải đóng phí đăng ký 500.000 đồng.", excerpts),
+        ("Khối lượng tối đa không vượt quá 5/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn.", excerpts),
+        ("Khối lượng tối đa không vượt quá 3", excerpts),
+        ("được phép đăng ký quá 24 tín chỉ trong học kỳ phụ.", excerpts),
+        ("đăng ký quá 24 tín chỉ trong học kỳ phụ.", excerpts),
+        ("tự ý đăng ký quá 24 tín chỉ trong học kỳ phụ.", excerpts_real),
+        ("Các học phần đăng ký chỉ được coi là hợp lệ", excerpts),
+        ("Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn", excerpts),
+        ("người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp.", excerpts),
+        ("20 triệu đồng học phí mỗi năm học.", excerpts_real),
+        ("Sinh viên đóng từ 10", excerpts_real),
+    ):
+        caplog.clear()
+        with caplog.at_level(logging.WARNING):
+            rejected = ai_nghiep_vu.edit_chat(
+                "Cách đăng ký học phần?",
+                target_excerpts,
+                "Quy chế đào tạo 1710",
+                _FakeProvider(
+                    {
+                        "du_can_cu": True,
+                        "cac_y": [
+                            "Phòng Đào tạo, khoa Đào tạo tại chức hướng dẫn \"đăng ký học tập\"."
+                            if target_excerpts is excerpts_real
+                            else "Tùy theo khả năng và điều kiện học tập của bản thân, người học tự đăng ký các học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp.",
+                            bad_part,
+                        ],
+                    }
+                ),
+            )
+        assert rejected is None, f"Phải loại câu sai/bịa đặt/cắt cụt: {bad_part}"
+        assert any("sentence_mismatch" in r.message for r in caplog.records)
+
+
+def test_unit_bo_sinh_cross_page_join_and_page_grouping():
+    from ung_dung.tao_cau_tra_loi.bo_sinh import BoSinhTemplateCoBan
+    from ung_dung.tao_cau_tra_loi.ung_vien_rag import chuan_hoa_ung_vien_doan
+
+    bo_sinh = BoSinhTemplateCoBan()
+
+    def _mk_chunk(ma_doan, so_trang, so_dieu, noi_dung, *, diem=5.0, lien_trang=False):
+        uv = chuan_hoa_ung_vien_doan(
+            {
+                "ma_doan": ma_doan,
+                "ten_tai_lieu": "Quy chế đào tạo trình độ đại học",
+                "so_hieu": "1710/QĐ-ĐHCNGTVT",
+                "so_trang": so_trang,
+                "noi_dung": noi_dung,
+                "diem_so": diem,
+                "diem_rerank": diem,
+                "trang_thai_xac_minh": "DA_XAC_MINH",
+                "trang_thai_hieu_luc": "DA_XAC_MINH_HIEU_LUC",
+                "pham_vi_truy_cap": "CONG_KHAI",
+                "co_tep_goc_xac_minh": True,
+            }
+        )
+        uv["so_dieu"] = so_dieu
+        uv["la_dieu_khoan_lien_trang"] = lien_trang
+        return uv
+
+    # Trường hợp 1: Đoạn bị ngắt dở cuối trang (la_dieu_khoan_lien_trang=False, cùng so_dieu) -> nối phần tiếp theo mà không nuốt số liệu "24"
+    doan_hop_le = [
+        _mk_chunk(
+            "d1",
+            15,
+            12,
+            "Điều 12. Giới hạn đăng ký tín chỉ học kỳ phụ: Sinh viên chỉ được đăng ký tối đa",
+            diem=5.0,
+        ),
+        _mk_chunk(
+            "d2",
+            16,
+            12,
+            "16\n24 tín chỉ trong học kỳ phụ theo kế hoạch đào tạo của Trường.",
+            diem=2.0,
+        ),
+    ]
+    out, status, cites = bo_sinh.sinh_cau_tra_loi(
+        cau_hoi="Giới hạn đăng ký tín chỉ học kỳ phụ là bao nhiêu?",
+        danh_sach_doan=doan_hop_le,
+        doi_tuong="SINH_VIEN",
+        pham_vi_cho_phep=["CONG_KHAI"],
+    )
+    assert status == "DA_TRA_LOI"
+    assert "24 tín chỉ trong học kỳ phụ" in out
+    assert out.count("Số: 1710/QĐ-ĐHCNGTVT") == 1
+    assert "Trang: 15, 16" in out
+    assert sorted(c["so_trang"] for c in cites) == [15, 16]
+
+    # Trường hợp 2: Trang kế mở đầu bằng Điều mới sau header "Quy chế đào tạo..." -> KHÔNG nối nhầm
+    doan_hop_le_2 = [
+        _mk_chunk(
+            "d3",
+            8,
+            7,
+            "Điều 7. Tổ chức đăng ký học tập: Người học tự đăng ký học phần trực tuyến hoặc trực tiếp",
+            diem=5.0,
+        ),
+        _mk_chunk(
+            "d4",
+            9,
+            None,
+            "Quy chế đào tạo đại học\n9 Điều 8. Tổ chức giảng dạy và nhiệm vụ của giảng viên.",
+            diem=1.0,
+        ),
+    ]
+    out2, status2, cites2 = bo_sinh.sinh_cau_tra_loi(
+        cau_hoi="Cách đăng ký học phần trực tuyến?",
+        danh_sach_doan=doan_hop_le_2,
+        doi_tuong="SINH_VIEN",
+        pham_vi_cho_phep=["CONG_KHAI"],
+    )
+    assert status2 == "DA_TRA_LOI"
+    assert "Điều 7" in out2
+    assert "Điều 8" not in out2
+    assert "nhiệm vụ của giảng" not in out2.lower()
+    assert [c["so_trang"] for c in cites2] == [8]
+
+
+def test_unit_rest_adapter_logs_http_error_detail_and_scrubs_api_key(tmp_path, monkeypatch, caplog):
+    import logging
+    import httpx
+    from ung_dung.tao_cau_tra_loi.bo_kiem_soat_han_muc import lay_bo_kiem_soat_han_muc
+
+    limiter = lay_bo_kiem_soat_han_muc()
+    monkeypatch.setattr(ai_adapter.RestAdapter, "generate", _ORIG_REST_ADAPTER_GENERATE)
+    old_shared, old_lock = limiter.duong_dan_tep_shared, limiter.duong_dan_khoa
+    limiter.duong_dan_tep_shared = str(tmp_path / "han_muc_err.json")
+    limiter.duong_dan_khoa = str(tmp_path / "han_muc_err.json.lock")
+    limiter.dat_lai_thong_ke()
+    fake_secret = "AIzaSyTestFakeKey1234567890"
+    try:
+        adapter = ai_adapter.GeminiRestFreeAdapter(
+            {
+                "nha_cung_cap": "gemini",
+                "model": "gemini-3.5-flash-lite",
+                "model_du_phong": "",
+                "la_dich_vu_ngoai": True,
+                "chi_free_tier": True,
+            },
+            ai_adapter.BASES["gemini"],
+            fake_secret,
+        )
+        req = httpx.Request(
+            "POST",
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        )
+
+        def mock_400(client, model, prompt, timeout):
+            return httpx.Response(
+                400,
+                request=req,
+                json={
+                    "error": {
+                        "code": 400,
+                        "status": "INVALID_ARGUMENT",
+                        "message": f"API key not valid: key={fake_secret}",
+                        "details": [{"reason": "API_KEY_INVALID"}],
+                    }
+                },
+            )
+
+        with caplog.at_level(logging.WARNING), patch.object(adapter, "send", mock_400):
+            with pytest.raises(ai_adapter.AiError):
+                adapter.generate("test prompt 400", 10.0)
+
+        joined = " ".join(r.message for r in caplog.records)
+        assert "HTTP 400" in joined
+        assert "status=INVALID_ARGUMENT" in joined
+        assert "reason=API_KEY_INVALID" in joined
+        assert "[REDACTED]" in joined
+        assert fake_secret not in joined
+
+        # Kiểm tra cả dạng JSON list error từ REST API và lọc sạch Bearer/key
+        list_resp = httpx.Response(
+            429,
+            request=req,
+            json=[
+                {
+                    "error": {
+                        "code": 429,
+                        "status": "RESOURCE_EXHAUSTED",
+                        "message": f"Quota exceeded for Bearer {fake_secret}",
+                        "details": [{"reason": "RATE_LIMIT_EXCEEDED"}],
+                    }
+                }
+            ],
+        )
+        summary = ai_adapter._tom_tat_loi_http(list_resp, fake_secret)
+        assert "status=RESOURCE_EXHAUSTED" in summary
+        assert "reason=RATE_LIMIT_EXCEEDED" in summary
+        assert "[REDACTED]" in summary
+        assert fake_secret not in summary
+    finally:
+        limiter.dat_lai_thong_ke()
+        limiter.duong_dan_tep_shared = old_shared
+        limiter.duong_dan_khoa = old_lock
+
+
+def test_regression_dang_ky_hoc_phan_fallback_no_dieu8_and_grouped_pages(db_d8_session):
+    resp = _ask_d8(db_d8_session, "cách đăng ký học phần", "SINH_VIEN")
+    assert resp.co_trang_thai == "DA_TRA_LOI"
+    body = resp.noi_dung_cau_tra_loi
+    assert "Điều 7" in body
+    assert "Điều 8" not in body
+    assert "nhiệm vụ của giảng" not in body.lower()
+    # Không lặp lại nguyên tên văn bản 1710 nhiều lần ở dòng căn cứ trích dẫn
+    assert body.count("Số: 1710/QĐ-ĐHCNGTVT") == 1
+    assert "Trang: 7, 8" in body
+    assert all(td.so_trang in (7, 8) for td in (resp.danh_sach_trich_dan or []))

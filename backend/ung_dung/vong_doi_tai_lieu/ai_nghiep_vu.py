@@ -78,40 +78,472 @@ def chat_enabled():
     )
 
 
-def _chuan_hoa_cau_doi_chieu(value: str) -> str:
-    """Chuẩn hóa nhẹ dấu gạch nối OCR và tiền tố liệt kê để đối chiếu nguyên câu ổn định."""
-    s = " ".join(unicodedata.normalize("NFC", value).casefold().split())
-    for _ in range(3):
-        prev = s
-        s = re.sub(r"^(?:lưu ý|chú ý|ghi chú)\s*[:.-]*\s*", "", s)
-        s = re.sub(r"^(?:\d{1,2}|[a-zđ])\s*[.)]\s+", "", s)
-        s = re.sub(r"^[-–—•*+]\s+", "", s)
-        if s == prev:
-            break
+_PREFIX_STRIP_PATTERNS = (
+    re.compile(r"^(?:lưu ý|chú ý|ghi chú)\s*[:.-]+\s*", re.I),
+    re.compile(
+        r"^điều\s+\d+[a-zđ]?(?:\s*\.?\s*[^.:\n]{0,120})?\s*\(\s*khoản\s+\d+(?:\.\d+)?[a-zđ]?\s*\)\s*:\s*",
+        re.I,
+    ),
+    re.compile(
+        r"^điều\s+\d+[a-zđ]?(?:\s*,\s*khoản\s+\d+(?:\.\d+)?[a-zđ]?)?\s*:\s*",
+        re.I,
+    ),
+    re.compile(r"^điều\s+\d+[a-zđ]?\.\s+[^.,;:\n]{2,65}:\s*", re.I),
+    re.compile(r"^điều\s+\d+[a-zđ]?\.\s+", re.I),
+    re.compile(r"^khoản\s+\d+(?:\.\d+)?[a-zđ]?(?:\s*,?\s*điều\s+\d+[a-zđ]?)?\s*[:.-]\s*", re.I),
+    re.compile(r"^\(\s*khoản\s+\d+(?:\.\d+)?[a-zđ]?\s*\)\s*[:.-]?\s*", re.I),
+    re.compile(r"^điểm\s+[a-zđ](?:\s*,?\s*khoản\s+\d+(?:\.\d+)?)?(?:\s*,?\s*điều\s+\d+[a-zđ]?)?\s*[:.-]\s*", re.I),
+    re.compile(r"^(?:\d{1,2}(?:\.\d{1,2})?|[a-zđ])\s*[.)]\s+", re.I),
+    re.compile(r"^[-–—•*+]\s+"),
+)
+
+_NEGATION_IN_CLAUSE = re.compile(
+    r"(?:^|\W)(?:khong|chua|chang|cam|nghiem\s+cam|tru\s+truong\s+hop)(?:\W|$)",
+    re.I,
+)
+
+_ITEM_OR_HEADING_LINE_START = re.compile(
+    r"^(?:chương\s+|mục\s+|điều\s+\d+[a-zđ]?\b|khoản\s+\d+\b|lưu\s+ý\s*:|\d{1,2}(?:\.\d{1,2})?[.)]\s+|[a-zđ]\)\s+|[-–—•*+]\s+)",
+    re.I,
+)
+
+_QUOTE_TRANSLATION = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'"})
+
+
+def _co_dau_tieng_viet(value: str) -> bool:
+    nfc = unicodedata.normalize("NFC", value)
+    return bo_dau_tieng_viet(nfc) != nfc
+
+
+def _chuan_hoa_khoang_trang_gach_noi(value: str) -> str:
+    s = unicodedata.normalize("NFC", value).translate(_QUOTE_TRANSLATION)
+    s = " ".join(s.casefold().split())
     s = re.sub(r"\s*[-–—]\s*", "-", s)
+    s = re.sub(r"\s+([,.;:!?)\]])", r"\1", s)
+    s = re.sub(r"([(\[])\s+", r"\1", s)
     return " ".join(s.split())
 
 
-def chat_sentences(text):
+def _luoc_tien_to_hien_thi(value: str) -> str:
+    s = " ".join(unicodedata.normalize("NFC", value).split())
+    for _ in range(5):
+        prev = s
+        for pat in _PREFIX_STRIP_PATTERNS:
+            candidate = pat.sub("", s, count=1).strip()
+            if candidate:
+                s = candidate
+        if s == prev:
+            break
+    return s
+
+
+def _la_tien_to_cau_truc(lead: str) -> bool:
+    s = " ".join(unicodedata.normalize("NFC", lead).split()).strip()
+    if not s:
+        return True
+    if re.fullmatch(r"\d{1,3}", s):
+        return True
+    if re.fullmatch(r"[-–—•*+]|(?:\d{1,2}(?:\.\d{1,2})?|[a-zđ])[.)]", s, re.I):
+        return True
+    return _luoc_tien_to_hien_thi(s + " X") == "X"
+
+
+def _lam_sach_nguyen_van(value: str, *, giu_dau_cham: bool = False) -> str:
+    s = " ".join(unicodedata.normalize("NFC", value).split()).strip()
+    s = re.sub(r"(\d)\s*[-–—]\s*(\d)", r"\1-\2", s)
+    s = re.sub(r"\s+([,.;:!?])", r"\1", s)
+    if s.endswith(";"):
+        s = s[:-1].rstrip() + "."
+    elif giu_dau_cham and s and s[-1] not in ".!?":
+        s = s.rstrip(":,") + "."
+    return s
+
+
+def _chuan_hoa_cau_doi_chieu(value: str) -> str:
+    """Chuẩn hóa nhẹ dấu gạch nối OCR và tiền tố cấu trúc/liệt kê để đối chiếu nguyên câu ổn định."""
+    return _chuan_hoa_khoang_trang_gach_noi(_luoc_tien_to_hien_thi(value))
+
+
+def _chat_sentence_pairs(text: str) -> list[tuple[str, str]]:
     # PDF có thể ngắt dòng giữa câu hoặc đặt tiêu đề ngay trước câu đầu.
+    pairs: list[tuple[str, str]] = []
     for sentence in re.split(r"(?<=[^.][.!?])\s+", text):
-        lines = []
+        raw_lines: list[str] = []
         for line in sentence.splitlines():
             stripped = line.lstrip()
-            if lines and (
+            if raw_lines and (
                 stripped[:1].isupper()
-                or re.match(r"^(?:[-–—•*+]|\d{1,2}[.)])\s+", stripped)
-                or lines[-1].endswith(":")
+                or re.match(r"^(?:[-–—•*+]|\d{1,2}[.)]|[a-zđ]\))\s+", stripped)
+                or raw_lines[-1].endswith(":")
             ):
-                norm = _chuan_hoa_cau_doi_chieu(" ".join(lines))
+                raw_joined = " ".join(raw_lines)
+                norm = _chuan_hoa_cau_doi_chieu(raw_joined)
                 if norm:
-                    yield norm
-                lines = []
-            lines.extend(line.casefold().split())
-        if lines:
-            norm = _chuan_hoa_cau_doi_chieu(" ".join(lines))
+                    pairs.append((norm, raw_joined))
+                raw_lines = []
+            raw_lines.extend(line.split())
+        if raw_lines:
+            raw_joined = " ".join(raw_lines)
+            norm = _chuan_hoa_cau_doi_chieu(raw_joined)
             if norm:
-                yield norm
+                pairs.append((norm, raw_joined))
+    return pairs
+
+
+def chat_sentences(text):
+    for norm, _ in _chat_sentence_pairs(text):
+        yield norm
+
+
+def _xay_dung_ban_do_chuan_hoa(raw_text: str) -> tuple[str, list[tuple[int, int]]]:
+    """Chuẩn hóa khoảng trắng, ngoặc kép cong và dấu gạch nối OCR, giữ ánh xạ về vị trí nguyên văn."""
+    text = unicodedata.normalize("NFC", raw_text)
+    chars: list[str] = []
+    spans: list[tuple[int, int]] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch.isspace():
+            start = i
+            while i < n and text[i].isspace():
+                i += 1
+            if chars and chars[-1] != " ":
+                chars.append(" ")
+                spans.append((start, i))
+            continue
+        if ch in "-–—":
+            start = i
+            if chars and chars[-1] == " ":
+                start = spans[-1][0]
+                chars.pop()
+                spans.pop()
+            i += 1
+            while i < n and text[i].isspace():
+                i += 1
+            chars.append("-")
+            spans.append((start, i))
+            continue
+        if ch in ",.;:!?)]":
+            if chars and chars[-1] == " ":
+                chars.pop()
+                spans.pop()
+            chars.append(ch)
+            spans.append((i, i + 1))
+            i += 1
+            continue
+        if ch in "([":
+            chars.append(ch)
+            spans.append((i, i + 1))
+            i += 1
+            while i < n and text[i].isspace():
+                i += 1
+            continue
+        mapped_ch = _QUOTE_TRANSLATION.get(ord(ch), ch)
+        if isinstance(mapped_ch, int):
+            mapped_ch = chr(mapped_ch)
+        for fc in mapped_ch.casefold():
+            chars.append(fc)
+            spans.append((i, i + 1))
+        i += 1
+    while chars and chars[-1] == " ":
+        chars.pop()
+        spans.pop()
+    return "".join(chars), spans
+
+
+def _ban_do_khong_dau(norm_str: str, spans: list[tuple[int, int]]) -> tuple[str, list[tuple[int, int]]]:
+    kd_chars: list[str] = []
+    kd_spans: list[tuple[int, int]] = []
+    for ch, sp in zip(norm_str, spans):
+        for kc in bo_dau_tieng_viet(ch):
+            kd_chars.append(kc)
+            kd_spans.append(sp)
+    return "".join(kd_chars), kd_spans
+
+
+def _ranh_gioi_trai_hop_le(raw_text: str, orig_start: int) -> bool:
+    if orig_start <= 0:
+        return True
+    before = raw_text[:orig_start]
+    if not before.strip():
+        return True
+    # Tìm ranh giới câu/mệnh đề gần nhất (. ! ? ; :)
+    punct_idx = max(
+        before.rfind("."),
+        before.rfind("!"),
+        before.rfind("?"),
+        before.rfind(";"),
+        before.rfind(":"),
+    )
+    nl_idx = before.rfind("\n")
+    # Chỉ coi xuống dòng là ranh giới trái nếu đó là ngắt mục/tiêu đề/số trang thật, không phải ngắt dòng mềm giữa câu
+    if nl_idx > punct_idx:
+        prev_lines = [ln.strip() for ln in before[:nl_idx].splitlines() if ln.strip()]
+        prev_line = prev_lines[-1] if prev_lines else ""
+        after_nl = before[nl_idx + 1 :].strip()
+        cur_line_from_nl = raw_text[nl_idx + 1 :].lstrip()
+        nl_is_real_boundary = (
+            not prev_line
+            or prev_line[-1] in ".!?;:"
+            or bool(re.fullmatch(r"\d{1,3}", prev_line))
+            or bool(_ITEM_OR_HEADING_LINE_START.match(cur_line_from_nl))
+            or (
+                bool(_ITEM_OR_HEADING_LINE_START.match(prev_line))
+                and len(prev_line) <= 120
+                and not prev_line.endswith(",")
+            )
+        )
+        if nl_is_real_boundary and _la_tien_to_cau_truc(after_nl):
+            return True
+    lead = before[punct_idx + 1 :].strip()
+    if _la_tien_to_cau_truc(lead):
+        return True
+    return False
+
+
+def _ranh_gioi_phai_hop_le(raw_text: str, orig_start: int, orig_end: int) -> bool:
+    matched_raw = raw_text[orig_start:orig_end].rstrip()
+    if matched_raw and matched_raw[-1] in ".!?;:":
+        return True
+    after = raw_text[orig_end:]
+    after_h = after.lstrip(" \t")
+    if not after_h:
+        return True
+    if after_h[0] in ".!?;:":
+        return True
+    if after_h[0] == "\n":
+        rest_lines = [ln.strip() for ln in after_h.splitlines() if ln.strip()]
+        if not rest_lines:
+            return True
+        if _ITEM_OR_HEADING_LINE_START.match(rest_lines[0]):
+            return True
+    return False
+
+
+def _tim_chuoi_con_ranh_gioi_tu(
+    needle: str,
+    haystack: str,
+    spans: list[tuple[int, int]],
+    raw_text: str,
+    *,
+    giu_dau_cham: bool = False,
+) -> str | None:
+    core = needle.strip()
+    if not core:
+        return None
+    candidates = [core]
+    core_no_end = core.rstrip(".;:!?").strip()
+    if core_no_end and core_no_end != core:
+        candidates.append(core_no_end)
+
+    for cand in candidates:
+        words = re.findall(r"\w+", cand)
+        if len(words) < 3 or len(cand) < 12:
+            continue
+        prefix_boundary = r"(?<![\w/])(?<!\d[.,-])" if re.match(r"^\w", cand) else ""
+        suffix_boundary = r"(?![\w/%])(?![.,-]\d)" if re.search(r"\w$", cand) else ""
+        pattern = re.compile(prefix_boundary + re.escape(cand) + suffix_boundary)
+        for m in pattern.finditer(haystack):
+            start, end = m.start(), m.end()
+            orig_start = spans[start][0]
+            orig_end = spans[end - 1][1]
+            if not _ranh_gioi_trai_hop_le(raw_text, orig_start):
+                continue
+            if not _ranh_gioi_phai_hop_le(raw_text, orig_start, orig_end):
+                continue
+            # Chốt bổ sung: không cho phép cắt bỏ từ phủ định đứng trước trong cùng mệnh đề
+            prev_seg_start = max(
+                haystack.rfind(".", 0, start),
+                haystack.rfind("!", 0, start),
+                haystack.rfind("?", 0, start),
+                haystack.rfind(";", 0, start),
+                haystack.rfind(":", 0, start),
+            )
+            prev_seg = haystack[prev_seg_start + 1 : start].strip()
+            if prev_seg and not _la_tien_to_cau_truc(prev_seg) and _NEGATION_IN_CLAUSE.search(bo_dau_tieng_viet(prev_seg)):
+                continue
+            if orig_end < len(raw_text) and raw_text[orig_end] in ".!?":
+                orig_end += 1
+            after_char = raw_text[orig_end] if orig_end < len(raw_text) else ""
+            return _lam_sach_nguyen_van(
+                raw_text[orig_start:orig_end],
+                giu_dau_cham=giu_dau_cham or after_char == ";",
+            )
+    return None
+
+
+def _anh_xa_tu_nguon(
+    part: str,
+    raw: str,
+    *,
+    giu_dau_cham: bool = False,
+    khop_nguyen_tien_to: bool = False,
+) -> str:
+    """Ánh xạ về nguyên văn nguồn; chỉ giữ bản có dấu của AI khi nguồn thực sự không dấu và không giữ tiền tố bịa."""
+    if _co_dau_tieng_viet(part) and not _co_dau_tieng_viet(raw):
+        base = part if khop_nguyen_tien_to else _luoc_tien_to_hien_thi(part)
+        return _lam_sach_nguyen_van(base, giu_dau_cham=giu_dau_cham)
+    base_raw = raw if khop_nguyen_tien_to else _luoc_tien_to_hien_thi(raw)
+    return _lam_sach_nguyen_van(base_raw, giu_dau_cham=giu_dau_cham)
+
+
+def _chuan_bi_chi_muc_doi_chieu(excerpts: list[dict]) -> dict:
+    sentences_exact: dict[str, str] = {}
+    sentences_kd_exact: dict[str, str] = {}
+    sentences_raw_norm: dict[str, str] = {}
+    sentences_raw_kd: dict[str, str] = {}
+    sentences_no_end: dict[str, str] = {}
+    sentences_kd_no_end: dict[str, str] = {}
+    adjacent_map: dict[str, str] = {}
+    adjacent_kd_map: dict[str, str] = {}
+    chunk_maps: list[tuple[str, str, list[tuple[int, int]], str, list[tuple[int, int]]]] = []
+
+    for excerpt in excerpts:
+        raw_text = unicodedata.normalize("NFC", excerpt["noi_dung"])
+        pairs = _chat_sentence_pairs(raw_text)
+        for norm, raw in pairs:
+            sentences_exact.setdefault(norm, raw)
+            sentences_kd_exact.setdefault(bo_dau_tieng_viet(norm), raw)
+            raw_norm = _chuan_hoa_khoang_trang_gach_noi(raw)
+            if raw_norm:
+                sentences_raw_norm.setdefault(raw_norm, raw)
+                sentences_raw_kd.setdefault(bo_dau_tieng_viet(raw_norm), raw)
+            no_end = norm.rstrip(".;:!?").strip()
+            if no_end:
+                sentences_no_end.setdefault(no_end, raw)
+                sentences_kd_no_end.setdefault(bo_dau_tieng_viet(no_end), raw)
+        for window_size in (2, 3):
+            for i in range(len(pairs) - window_size + 1):
+                win = pairs[i : i + window_size]
+                raw_combo = _lam_sach_nguyen_van(
+                    " ".join(_lam_sach_nguyen_van(_luoc_tien_to_hien_thi(r)) for _, r in win)
+                )
+                raw_norms = [_chuan_hoa_khoang_trang_gach_noi(r) for _, r in win]
+                norm_variants = {
+                    " ".join(n for n, _ in win),
+                    " ".join(
+                        (n[:-1] + "." if n.endswith(";") else n) for n, _ in win[:-1]
+                    )
+                    + " "
+                    + win[-1][0],
+                    " ".join(raw_norms),
+                    " ".join(
+                        (rn[:-1] + "." if rn.endswith(";") else rn) for rn in raw_norms[:-1]
+                    )
+                    + " "
+                    + raw_norms[-1],
+                }
+                for nv in list(norm_variants):
+                    nv_clean = " ".join(nv.split())
+                    if not nv_clean:
+                        continue
+                    adjacent_map.setdefault(nv_clean, raw_combo)
+                    adjacent_kd_map.setdefault(bo_dau_tieng_viet(nv_clean), raw_combo)
+                    nv_no_end = nv_clean.rstrip(".;:!?").strip()
+                    if nv_no_end:
+                        adjacent_map.setdefault(nv_no_end, raw_combo)
+                        adjacent_kd_map.setdefault(bo_dau_tieng_viet(nv_no_end), raw_combo)
+        norm_str, spans = _xay_dung_ban_do_chuan_hoa(raw_text)
+        kd_str, kd_spans = _ban_do_khong_dau(norm_str, spans)
+        chunk_maps.append((raw_text, norm_str, spans, kd_str, kd_spans))
+
+    # Ghép các trang liên tiếp của cùng một văn bản để xử lý câu bị ngắt qua trang (vd Trang 7 -> Trang 8 của QĐ 1710)
+    for i in range(len(excerpts) - 1):
+        e1, e2 = excerpts[i], excerpts[i + 1]
+        p1, p2 = e1.get("so_trang"), e2.get("so_trang")
+        if (
+            isinstance(p1, int)
+            and isinstance(p2, int)
+            and p2 == p1 + 1
+            and e1.get("tieu_de") == e2.get("tieu_de")
+            and e1.get("so_hieu") == e2.get("so_hieu")
+        ):
+            r1 = unicodedata.normalize("NFC", e1["noi_dung"]).rstrip()
+            r2 = unicodedata.normalize("NFC", e2["noi_dung"]).lstrip()
+            r2_clean = re.sub(rf"^{p2}\s+", "", r2, count=1).lstrip()
+            joined = f"{r1} {r2_clean}"
+            norm_str, spans = _xay_dung_ban_do_chuan_hoa(joined)
+            kd_str, kd_spans = _ban_do_khong_dau(norm_str, spans)
+            chunk_maps.append((joined, norm_str, spans, kd_str, kd_spans))
+
+    return dict(
+        sentences_exact=sentences_exact,
+        sentences_kd_exact=sentences_kd_exact,
+        sentences_raw_norm=sentences_raw_norm,
+        sentences_raw_kd=sentences_raw_kd,
+        sentences_no_end=sentences_no_end,
+        sentences_kd_no_end=sentences_kd_no_end,
+        adjacent_map=adjacent_map,
+        adjacent_kd_map=adjacent_kd_map,
+        chunk_maps=chunk_maps,
+    )
+
+
+def _doi_chieu_va_anh_xa_cau(part: str, chi_muc_doi_chieu: dict) -> str | None:
+    """Đối chiếu câu của AI với nguồn và ánh xạ lại nguyên văn; trả về None nếu không khớp."""
+    raw_key = _chuan_hoa_khoang_trang_gach_noi(part)
+    key = _chuan_hoa_cau_doi_chieu(part)
+    if not key:
+        return None
+    raw_key_kd = bo_dau_tieng_viet(raw_key)
+    key_kd = bo_dau_tieng_viet(key)
+    key_no_end = key.rstrip(".;:!?").strip()
+    key_kd_no_end = bo_dau_tieng_viet(key_no_end)
+    ends_dot = part.rstrip().endswith(".")
+
+    # Tầng 1: Khớp trọn 1 phần tử trong chat_sentences() (luôn ánh xạ lại từ nguồn, không giữ tiền tố bịa)
+    if raw_key in chi_muc_doi_chieu["sentences_raw_norm"]:
+        raw = chi_muc_doi_chieu["sentences_raw_norm"][raw_key]
+        return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot, khop_nguyen_tien_to=True)
+    if raw_key_kd in chi_muc_doi_chieu["sentences_raw_kd"]:
+        raw = chi_muc_doi_chieu["sentences_raw_kd"][raw_key_kd]
+        return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot, khop_nguyen_tien_to=True)
+    if key in chi_muc_doi_chieu["sentences_exact"]:
+        raw = chi_muc_doi_chieu["sentences_exact"][key]
+        return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot)
+    if key_kd in chi_muc_doi_chieu["sentences_kd_exact"]:
+        raw = chi_muc_doi_chieu["sentences_kd_exact"][key_kd]
+        return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot)
+    if key_no_end in chi_muc_doi_chieu["sentences_no_end"]:
+        raw = chi_muc_doi_chieu["sentences_no_end"][key_no_end]
+        return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot)
+    if key_kd_no_end in chi_muc_doi_chieu["sentences_kd_no_end"]:
+        raw = chi_muc_doi_chieu["sentences_kd_no_end"][key_kd_no_end]
+        return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot)
+
+    # Tầng 2: Khớp ghép liên tiếp 2-3 câu kề nhau trong chat_sentences()
+    for k in (raw_key, key, key_no_end):
+        if k in chi_muc_doi_chieu["adjacent_map"]:
+            return chi_muc_doi_chieu["adjacent_map"][k]
+    for k in (raw_key_kd, key_kd, key_kd_no_end):
+        if k in chi_muc_doi_chieu["adjacent_kd_map"]:
+            raw = chi_muc_doi_chieu["adjacent_kd_map"][k]
+            return _anh_xa_tu_nguon(part, raw, giu_dau_cham=ends_dot)
+
+    # Tầng 3: Khớp chuỗi con nguyên vẹn theo ranh giới từ và ranh giới mệnh đề trong toàn văn chunk gốc
+    cand_keys = [key] if raw_key == key else [raw_key, key]
+    for cand_key in cand_keys:
+        for raw_text, norm_str, spans, _, _ in chi_muc_doi_chieu["chunk_maps"]:
+            mapped = _tim_chuoi_con_ranh_gioi_tu(
+                cand_key, norm_str, spans, raw_text, giu_dau_cham=ends_dot
+            )
+            if mapped:
+                return mapped
+    for cand_key in cand_keys:
+        cand_kd = bo_dau_tieng_viet(cand_key)
+        for raw_text, _, _, kd_str, kd_spans in chi_muc_doi_chieu["chunk_maps"]:
+            mapped = _tim_chuoi_con_ranh_gioi_tu(
+                cand_kd, kd_str, kd_spans, raw_text, giu_dau_cham=ends_dot
+            )
+            if mapped:
+                return _anh_xa_tu_nguon(
+                    part,
+                    mapped,
+                    giu_dau_cham=ends_dot,
+                    khop_nguyen_tien_to=(cand_key == raw_key),
+                )
+    return None
 
 
 INSUFFICIENT = (
@@ -200,8 +632,9 @@ def edit_chat(cau_hoi, excerpts, title, provider):
     if not answer.du_can_cu:
         return INSUFFICIENT
 
-    # So khớp trọn câu để không cắt mất từ phủ định, điều kiện hoặc đơn vị tính.
-    sentences = {s for excerpt in excerpts for s in chat_sentences(excerpt["noi_dung"])}
+    # So khớp nguyên văn (câu đơn -> ghép 2-3 câu kề -> chuỗi con ranh giới từ trong chunk gốc)
+    # để chống loại oan nhưng vẫn chặn tuyệt đối bịa đặt, sai số liệu và cắt mất từ phủ định.
+    chi_muc_doi_chieu = _chuan_bi_chi_muc_doi_chieu(excerpts)
     parts = list(dict.fromkeys(" ".join(s.split()) for s in answer.cac_y))
     if not parts:
         _logger.warning("D8 AI edit_chat bi loai (empty_parts, parts=0, matched=0)")
@@ -210,16 +643,19 @@ def edit_chat(cau_hoi, excerpts, title, provider):
         _logger.warning("D8 AI edit_chat bi loai (too_long, parts=%d, matched=0)", len(parts))
         return None
     matched = 0
+    verified_parts = []
     for part in parts:
         key = _chuan_hoa_cau_doi_chieu(part)
         if not part or "[ẩn]" in key or PII.search(part):
             _logger.warning("D8 AI edit_chat bi loai (pii_or_blank, parts=%d, matched=%d)", len(parts), matched)
             return None
-        if key not in sentences and bo_dau_tieng_viet(key) not in sentences:
+        mapped = _doi_chieu_va_anh_xa_cau(part, chi_muc_doi_chieu)
+        if not mapped or "[ẩn]" in mapped.casefold() or PII.search(mapped):
             _logger.warning("D8 AI edit_chat bi loai (sentence_mismatch, parts=%d, matched=%d)", len(parts), matched)
             return None
+        verified_parts.append(mapped)
         matched += 1
-    return chat_markdown(parts, title)
+    return chat_markdown(verified_parts, title)
 
 
 def chat_markdown(parts, title):
