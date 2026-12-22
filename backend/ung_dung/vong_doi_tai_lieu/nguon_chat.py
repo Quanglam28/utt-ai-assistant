@@ -46,6 +46,43 @@ def web_url(value):
     return ""
 
 
+def _la_trang_chu_chung(value):
+    if not value:
+        return False
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return False
+    return (
+        parsed.path.strip("/").lower() in ("", "vn", "vi", "en")
+        and not parsed.query
+        and not parsed.fragment
+    )
+
+
+_PDF_VALID_CACHE: dict[tuple[str, int, str], bool] = {}
+
+
+def _pdf_hop_le_hien_thi(path, expected_size, expected_sha):
+    key = (str(path), expected_size, expected_sha)
+    cached = _PDF_VALID_CACHE.get(key)
+    if cached is not None:
+        return cached
+    valid = False
+    try:
+        with path.open("rb") as fh:
+            head = fh.read(128)
+        if head.startswith(b"%PDF-") and b"\xef\xbf\xbd" not in head:
+            from pypdf import PdfReader
+
+            reader = PdfReader(str(path), strict=True)
+            valid = len(reader.pages) > 0
+    except Exception:
+        valid = False
+    _PDF_VALID_CACHE[key] = valid
+    return valid
+
+
 def plain(text):
     return re.sub(r"([\\\[\]*_\x60<>])", r"\\\1", " ".join(text.split()))
 
@@ -128,6 +165,8 @@ def d6_pdf_path(db, phien_ban_id):
     except OSError:
         return None
     if actual_size != expected_size or not hmac.compare_digest(actual_sha, expected_sha):
+        return None
+    if not _pdf_hop_le_hien_thi(path, expected_size, expected_sha):
         return None
     return path, expected_sha
 
@@ -299,9 +338,10 @@ def legacy_refs(db, msg, tag, allowed):
             if d6_pdf_cache[pb_id]:
                 link = f"{ROOT}/can-cu/d6/{pb_id}" + (f"#page={page}" if page else "")
             else:
-                link = web_url(
-                    doc["url_nguon"]
-                ) or f"{ROOT}/can-cu/d6/{pb_id}" + (
+                ext_url = web_url(doc["url_nguon"])
+                if ext_url and _la_trang_chu_chung(ext_url):
+                    ext_url = ""
+                link = ext_url or f"{ROOT}/can-cu/d6/{pb_id}" + (
                     f"#page-{page}" if page else ""
                 )
         refs.append(
