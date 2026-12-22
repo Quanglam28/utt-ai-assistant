@@ -733,7 +733,7 @@ class BoSinhTemplateCoBan(GiaoDienBoSinh):
                     if buffer_tieu_de and len(buffer_tieu_de) > 30:
                         cac_khoi.append(buffer_tieu_de)
                     if len(cac_khoi) <= 1 and len(nd_sach) > 650:
-                        cac_khoi = [c.strip() for c in re.split(r"(?<!\d)\.(?!\d)\s+(?=[A-ZÀ-Ỹ])", nd_sach) if len(c.strip()) > 30]
+                        cac_khoi = [c.strip() for c in re.split(r"(?<=[^.\d]\.)\s+(?=[A-ZÀ-Ỹ])", nd_sach) if len(c.strip()) > 30]
                     if not cac_khoi and len(nd_sach) > 15:
                         cac_khoi = [nd_sach]
 
@@ -907,25 +907,46 @@ class BoSinhTemplateCoBan(GiaoDienBoSinh):
             else:
                 nguon_chinh_idx = khoi_hop_le[0][3]
                 doan_chon = khoi_hop_le[0][5]
-                sh_chon = (doan_hop_le[nguon_chinh_idx].get("so_hieu") or "").upper()
-                trang_chon = doan_hop_le[nguon_chinh_idx].get("so_trang")
+                d_chon = doan_hop_le[nguon_chinh_idx]
+                sh_chon = (d_chon.get("so_hieu") or "").upper()
+                trang_chon = d_chon.get("so_trang")
+                so_dieu_chon = d_chon.get("so_dieu")
+                da_lien_trang = bool(d_chon.get("la_dieu_khoan_lien_trang"))
 
                 # Nếu điều khoản được chọn ở cuối trang bị ngắt dở qua trang kế tiếp (vd Điều 16 Trang 25 -> 26), nối phần tiếp theo của trang kế
-                if trang_chon is not None and not doan_chon.rstrip().endswith((".", "!", "?")):
+                if (
+                    trang_chon is not None
+                    and not da_lien_trang
+                    and not doan_chon.rstrip().endswith((".", "!", "?"))
+                ):
                     for next_idx, d_next in enumerate(doan_hop_le):
+                        if next_idx == nguon_chinh_idx:
+                            continue
                         if (
-                            (d_next.get("so_hieu") or "").upper() == sh_chon
-                            and d_next.get("so_trang") == trang_chon + 1
+                            (d_next.get("so_hieu") or "").upper() != sh_chon
+                            or d_next.get("so_trang") != trang_chon + 1
                         ):
-                            nd_next = (d_next.get("noi_dung_nguon_thuc_te") or d_next.get("noi_dung") or "").strip()
-                            nd_next = re.sub(r"^[^\n]{10,220}\(Số hiệu:\s*[^)]+\)\.\s*", "", nd_next).strip()
-                            nd_next = re.sub(r"^\d+\s+", "", nd_next).strip()
-                            m_stop = re.search(r"\n\s*(?:Điều\s+\d+\.|[2-9]\.\s+[A-ZÀ-ỸĐ])", nd_next)
-                            phan_noi = nd_next[:m_stop.start()].strip() if m_stop else nd_next[:360].strip()
-                            if phan_noi:
-                                doan_chon = f"{doan_chon} {phan_noi}"
-                                nguon_bo_sung_idx = next_idx
-                            break
+                            continue
+                        so_dieu_next = d_next.get("so_dieu")
+                        if so_dieu_chon is not None and so_dieu_next is not None and so_dieu_next != so_dieu_chon:
+                            continue
+                        nd_next = (d_next.get("noi_dung_nguon_thuc_te") or d_next.get("noi_dung") or "").strip()
+                        nd_next = re.sub(r"^[^\n]{10,220}\(Số hiệu:\s*[^)]+\)\.\s*", "", nd_next).strip()
+                        nd_next = re.sub(r"^(Quy chế đào tạo\s+[^\n]+\n+)", "", nd_next).strip()
+                        try:
+                            trang_ke = int(trang_chon) + 1
+                            nd_next = re.sub(rf"^{trang_ke}\s+", "", nd_next).strip()
+                        except (TypeError, ValueError):
+                            nd_next = re.sub(r"^\d{1,3}\s*\n+", "", nd_next).strip()
+                        if not nd_next or re.match(r"^(?:Chương\s+|Mục\s+|Điều\s+\d+\b|\d+\.\s+[A-ZÀ-ỸĐ])", nd_next):
+                            continue
+                        m_stop = re.search(r"\n\s*(?:Điều\s+\d+\.|[2-9]\.\s+[A-ZÀ-ỸĐ])", nd_next)
+                        phan_noi_raw = nd_next[:m_stop.start()].strip() if m_stop else nd_next
+                        phan_noi = _cat_gon(phan_noi_raw, 420) if len(phan_noi_raw) > 420 else phan_noi_raw
+                        if phan_noi:
+                            doan_chon = f"{doan_chon} {phan_noi}"
+                            nguon_bo_sung_idx = next_idx
+                        break
 
                 # Nếu câu hỏi dạng có/không về một mức tín chỉ cụ thể dưới quy chế 1710 (K75+) -> giải thích rõ phụ thuộc trần 3/2
                 m_tc_hoi = re.search(r"(\d+)\s*tín chỉ", ch_lower)
@@ -989,10 +1010,25 @@ class BoSinhTemplateCoBan(GiaoDienBoSinh):
             else "Trích xuất thông tin đối chiếu từ kho dữ liệu của Nhà trường:"
         )
         ghi_chu_duoi = cau_hinh["ghi_chu_duoi"]
-        nguon_tham_khao = ", ".join(
-            f"{td['ten_tai_lieu']} (Số: {td['so_hieu_tai_lieu']}" + (f", Trang: {td['so_trang']}" if td.get("so_trang") is not None else "") + ")"
-            for td in danh_sach_trich_dan
-        )
+        nhom_nguon: Dict[Tuple[str, str], List[Any]] = {}
+        for td in danh_sach_trich_dan:
+            khoa_nguon = (td["ten_tai_lieu"], td["so_hieu_tai_lieu"])
+            ds_trang = nhom_nguon.setdefault(khoa_nguon, [])
+            st = td.get("so_trang")
+            if st is not None and st not in ds_trang:
+                ds_trang.append(st)
+        cac_nguon_fmt = []
+        for (ten_tl, so_hieu_tl), ds_trang in nhom_nguon.items():
+            if ds_trang:
+                try:
+                    ds_trang_sorted = sorted(ds_trang, key=lambda x: int(x))
+                except (TypeError, ValueError):
+                    ds_trang_sorted = ds_trang
+                trang_str = ", ".join(str(p) for p in ds_trang_sorted)
+                cac_nguon_fmt.append(f"{ten_tl} (Số: {so_hieu_tl}, Trang: {trang_str})")
+            else:
+                cac_nguon_fmt.append(f"{ten_tl} (Số: {so_hieu_tl})")
+        nguon_tham_khao = ", ".join(cac_nguon_fmt)
 
         # Nếu chỉ có 1 đoạn đủ tốt, trả lời ngắn gọn kèm trích dẫn (không ép khung 3 phần)
         if not giai_thich_ngan and not dieu_kien_ngoai_le:

@@ -10,6 +10,58 @@ from ung_dung.cau_hinh.cai_dat import lay_cau_hinh
 from ung_dung.tao_cau_tra_loi.bo_kiem_soat_han_muc import lay_bo_kiem_soat_han_muc
 
 _logger = logging.getLogger(__name__)
+_KEY_SCRUB = re.compile(
+    r"AIza[0-9A-Za-z_-]{10,}|(?:sk|gsk|or)-[A-Za-z0-9_-]{8,}|(?<=key=)[^&\s\"']+|(?<=Bearer\s)\S+",
+    re.I,
+)
+
+
+def _loc_key_log(text: str, api_key: str = "") -> str:
+    s = " ".join(str(text).split())
+    if api_key and len(api_key) >= 4:
+        s = s.replace(api_key, "[REDACTED]")
+    return _KEY_SCRUB.sub("[REDACTED]", s)
+
+
+def _tom_tat_loi_http(response: httpx.Response | None, api_key: str = "") -> str:
+    if response is None:
+        return ""
+    parts = []
+    try:
+        payload = response.json()
+    except Exception:
+        payload = None
+    if isinstance(payload, list) and payload and isinstance(payload[0], dict):
+        payload = payload[0]
+    if isinstance(payload, dict):
+        err = payload.get("error")
+        if isinstance(err, dict):
+            status_val = err.get("status") or err.get("type") or err.get("code")
+            reason_val = err.get("reason")
+            if not reason_val and isinstance(err.get("details"), list):
+                for item in err["details"]:
+                    if isinstance(item, dict) and item.get("reason"):
+                        reason_val = item["reason"]
+                        break
+            msg_val = err.get("message")
+            if status_val:
+                parts.append(f"status={status_val}")
+            if reason_val:
+                parts.append(f"reason={reason_val}")
+            if msg_val:
+                parts.append(f"message={msg_val}")
+        elif isinstance(err, str) and err.strip():
+            parts.append(f"message={err}")
+        else:
+            for field in ("status", "reason", "message", "detail"):
+                val = payload.get(field)
+                if isinstance(val, (str, int)) and str(val).strip():
+                    parts.append(f"{field}={val}")
+    if not parts and getattr(response, "reason_phrase", ""):
+        parts.append(f"reason={response.reason_phrase}")
+    if not parts:
+        return ""
+    return _loc_key_log("; ".join(parts), api_key)[:240]
 
 BASES = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta",
@@ -218,7 +270,13 @@ class RestAdapter:
                     response = self.send(client, model, prompt, remaining)
                     if response.status_code == 429:
                         limited = True
-                        _logger.warning("D8 AI %s/%s gặp HTTP 429.", self.ten_nha_cung_cap, model)
+                        detail = _tom_tat_loi_http(response, self._key)
+                        _logger.warning(
+                            "D8 AI %s/%s gặp HTTP 429%s.",
+                            self.ten_nha_cung_cap,
+                            model,
+                            f" ({detail})" if detail else "",
+                        )
                         # Không ghi mã 429 tại đây để không khóa sớm lượt fallback duy nhất trong cùng budget;
                         # khối finally sẽ gọi ghi_nhan_loi_429() sau khi hết vòng lặp.
                         self._record_usage(limiter, model, prompt, None, "", False, "RATE_LIMIT_FALLBACK")
@@ -249,14 +307,21 @@ class RestAdapter:
             IndexError,
             RecursionError,
         ) as exc:
-            err_code = (
-                f"HTTP {exc.response.status_code}"
-                if isinstance(exc, httpx.HTTPStatusError)
-                else type(exc).__name__
-            )
+            if isinstance(exc, httpx.HTTPStatusError):
+                err_code = f"HTTP {exc.response.status_code}"
+                detail = _tom_tat_loi_http(exc.response, self._key)
+            else:
+                err_code = type(exc).__name__
+                detail = ""
             if reserved:
                 self._record_usage(limiter, active_model, prompt, None, "", False, err_code)
-            _logger.warning("D8 AI %s/%s lỗi gọi/phân tích (%s).", self.ten_nha_cung_cap, active_model, err_code)
+            _logger.warning(
+                "D8 AI %s/%s lỗi gọi/phân tích (%s%s).",
+                self.ten_nha_cung_cap,
+                active_model,
+                err_code,
+                f": {detail}" if detail else "",
+            )
             raise AiError("Lỗi kết nối hoặc phản hồi AI không hợp lệ.") from None
         finally:
             # Chỉ cho phép một lần dự phòng trong cùng ngân sách, rồi ngắt toàn cụm.
