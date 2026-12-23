@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { apiD8, dich_vu_api, chuanHoaDuongDanNguonApi } from '../dich_vu/dich_vu_api';
+import { apiD8, dich_vu_api, chuanHoaDuongDanNguonApi, docPhienCanBo } from '../dich_vu/dich_vu_api';
 import {
   TaiLieuDto,
   PhanHoiXemTruocTaiLieuDto,
@@ -49,10 +49,9 @@ export const QuanLyTaiLieu = ({rev=0, roles=[]}: {rev?:number; roles?:string[]})
 const KhoD6: React.FC = () => {
   const co_quyen_quan_tri = (() => {
     try {
-      const raw = localStorage.getItem('utt_can_bo_auth_v1');
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
-      const roles: string[] = parsed?.nguoi_dung?.danh_sach_vai_tro || [];
+      const parsed = docPhienCanBo() as (ReturnType<typeof docPhienCanBo> & { nguoi_dung?: { danh_sach_vai_tro?: string[] } }) | null;
+      if (!parsed) return false;
+      const roles: string[] = parsed?.danh_sach_vai_tro || parsed?.nguoi_dung?.danh_sach_vai_tro || [];
       return Boolean(
         parsed?.ma_truy_cap &&
           roles.some((r) => ['QUAN_TRI_VIEN', 'CAN_BO_DAO_TAO', 'KIEM_DUYET_TAI_LIEU'].includes(r))

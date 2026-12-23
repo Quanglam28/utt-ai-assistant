@@ -19,6 +19,42 @@ import {
 
 const dia_chi_api = (import.meta.env.VITE_API_URL || 'http://localhost:8000').trim().replace(/\/+$/, '');
 
+export const KHOA_JWT_CAN_BO = 'utt_can_bo_auth_v1';
+
+export function docPhienCanBo(): PhanHoiDangNhapDto | null {
+  try {
+    const raw =
+      localStorage.getItem(KHOA_JWT_CAN_BO) ?? sessionStorage.getItem(KHOA_JWT_CAN_BO);
+    return raw ? (JSON.parse(raw) as PhanHoiDangNhapDto) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function luuPhienCanBo(data: PhanHoiDangNhapDto, ghiNho: boolean = true): void {
+  try {
+    const serialized = JSON.stringify(data);
+    if (ghiNho) {
+      localStorage.setItem(KHOA_JWT_CAN_BO, serialized);
+      sessionStorage.removeItem(KHOA_JWT_CAN_BO);
+    } else {
+      sessionStorage.setItem(KHOA_JWT_CAN_BO, serialized);
+      localStorage.removeItem(KHOA_JWT_CAN_BO);
+    }
+  } catch {
+    // Bỏ qua lỗi storage
+  }
+}
+
+export function xoaPhienCanBo(): void {
+  try {
+    localStorage.removeItem(KHOA_JWT_CAN_BO);
+    sessionStorage.removeItem(KHOA_JWT_CAN_BO);
+  } catch {
+    // Bỏ qua lỗi storage
+  }
+}
+
 export function chuanHoaDuongDanNguonApi(value: string, apiBaseInput?: string): string {
   if (/[\s\\\u0000-\u001f]/.test(value)) return '';
   try {
@@ -67,13 +103,10 @@ khach_hang_http.interceptors.request.use((config) => {
     const hasAuth = Boolean(config.headers?.Authorization);
     const hasLiveChatToken = Boolean(config.headers?.['X-LiveChat-Token']);
     if (!hasAuth && !hasLiveChatToken) {
-      const raw = localStorage.getItem('utt_can_bo_auth_v1');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed?.ma_truy_cap) {
-          config.headers = config.headers || {};
-          config.headers.Authorization = `Bearer ${parsed.ma_truy_cap}`;
-        }
+      const parsed = docPhienCanBo();
+      if (parsed?.ma_truy_cap) {
+        config.headers = config.headers || {};
+        config.headers.Authorization = `Bearer ${parsed.ma_truy_cap}`;
       }
     }
   } catch {
@@ -86,11 +119,7 @@ khach_hang_http.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error?.response?.status === 401) {
-      try {
-        localStorage.removeItem('utt_can_bo_auth_v1');
-      } catch {
-        // ignore
-      }
+      xoaPhienCanBo();
     }
     return Promise.reject(error);
   }
@@ -138,7 +167,7 @@ export const apiD8 = {
   tienDoOcr: async (id: string, signal: AbortSignal) =>
     (await http.get<TienDoOcrD8>(khoD8 + khoOcr(id) + '/tien-do', { signal })).data,
   async anhOcr(id: string, page: number, signal: AbortSignal): Promise<Blob> {
-    const token = JSON.parse(localStorage.getItem('utt_can_bo_auth_v1') || 'null')?.ma_truy_cap;
+    const token = docPhienCanBo()?.ma_truy_cap;
     if (!token) throw new Error('Hãy đăng nhập lại để xem ảnh.');
     const url = http.getUri({ url: khoD8 + khoOcr(id) + '/trang/' + page + '/anh' });
     const response = await fetch(url, {

@@ -1,8 +1,8 @@
 import React from 'react';
-import { MapPin, Phone, Globe, AlertTriangle } from 'lucide-react';
+import { MapPin, Phone, Globe, AlertTriangle, ExternalLink } from 'lucide-react';
 import { LogoUTT } from '../bieu_tuong/LogoUTT';
 
-export const ChanTrang: React.FC<{ setTabHienTai: (tab: 'trang_chu' | 'quan_ly_tai_lieu') => void }> = ({ setTabHienTai }) => {
+export const ChanTrang: React.FC<{ setTabHienTai?: (tab: 'trang_chu' | 'quan_ly_tai_lieu') => void }> = () => {
   return (
     <footer className="bg-white border-t border-slate-200 text-slate-600 text-xs pt-10 pb-8 mt-6">
       <div className="max-w-[1648px] mx-auto px-4 sm:px-6 md:px-10 space-y-8">
@@ -69,16 +69,19 @@ export const ChanTrang: React.FC<{ setTabHienTai: (tab: 'trang_chu' | 'quan_ly_t
             <h4 className="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-200 pb-2">
               Liên kết & Hệ thống
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               <li>
                 <a
                   href="https://utt.edu.vn"
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-[#E8560D] transition-colors flex items-center gap-1.5"
+                  className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#F26522] hover:bg-orange-50/40 text-slate-700 hover:text-[#F26522] font-medium transition-colors"
                 >
-                  <Globe className="w-3.5 h-3.5 text-[#E8560D]" />
-                  Cổng thông tin UTT (utt.edu.vn)
+                  <span className="flex items-center gap-2 min-w-0">
+                    <Globe className="w-4 h-4 text-[#F26522] shrink-0" />
+                    <span className="truncate">Cổng thông tin UTT (utt.edu.vn)</span>
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#F26522] shrink-0" />
                 </a>
               </li>
               <li>
@@ -86,19 +89,14 @@ export const ChanTrang: React.FC<{ setTabHienTai: (tab: 'trang_chu' | 'quan_ly_t
                   href="https://tuyensinh.utt.edu.vn"
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-[#E8560D] transition-colors flex items-center gap-1.5"
+                  className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#F26522] hover:bg-orange-50/40 text-slate-700 hover:text-[#F26522] font-medium transition-colors"
                 >
-                  <Globe className="w-3.5 h-3.5 text-[#E8560D]" />
-                  Cổng tuyển sinh UTT
+                  <span className="flex items-center gap-2 min-w-0">
+                    <Globe className="w-4 h-4 text-[#F26522] shrink-0" />
+                    <span className="truncate">Cổng tuyển sinh UTT</span>
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#F26522] shrink-0" />
                 </a>
-              </li>
-              <li>
-                <button
-                  onClick={() => setTabHienTai('quan_ly_tai_lieu')}
-                  className="hover:text-[#E8560D] transition-colors text-left flex items-center gap-1.5 text-[#E8560D] font-bold cursor-pointer"
-                >
-                  <span>➔ Quản lý tài liệu học vụ (STEP 4)</span>
-                </button>
               </li>
             </ul>
           </div>
