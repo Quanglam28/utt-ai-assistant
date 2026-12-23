@@ -3,11 +3,10 @@ import {
   GraduationCap,
   LayoutDashboard,
   MessageSquareMore,
-  Ticket,
+  History,
   BookOpen,
   LogOut,
   Send,
-  Search,
   RefreshCw,
   ExternalLink,
   ShieldCheck,
@@ -37,6 +36,11 @@ import { QuanLyTaiLieu } from './QuanLyTaiLieu';
 import { HoaTietCauUTT, NhanDienTruongUTT } from '../thanh_phan/can_bo/HoaTietCauUTT';
 import { TrangDangNhapCanBo } from '../thanh_phan/can_bo/TrangDangNhapCanBo';
 import { TongQuanCanBo, type TrangThaiWS } from '../thanh_phan/can_bo/TongQuanCanBo';
+import {
+  LichSuTroChuyen,
+  mapTrangThaiTicketSangTab,
+  type TabTrangThaiLichSu,
+} from '../thanh_phan/can_bo/LichSuTroChuyen';
 
 const QuanLyChoRaSoatQA = React.lazy(() =>
   import('../thanh_phan/quan_tri/QuanLyChoRaSoatQA').then((m) => ({
@@ -68,13 +72,6 @@ const NHAN_TRANG_THAI_PHIEN: Record<string, { nhan: string; mau: string }> = {
   DA_KET_THUC: { nhan: 'Đã kết thúc', mau: 'bg-slate-100 text-slate-600 border-slate-200' },
 };
 
-const NHAN_TRANG_THAI_TICKET: Record<string, { nhan: string; mau: string }> = {
-  MOI: { nhan: 'Mới', mau: 'bg-orange-50 text-[#F26522]' },
-  DANG_XU_LY: { nhan: 'Đang xử lý', mau: 'bg-amber-50 text-amber-700' },
-  DA_GIAI_QUYET: { nhan: 'Đã giải quyết', mau: 'bg-emerald-50 text-emerald-700' },
-  DA_DONG: { nhan: 'Đã đóng', mau: 'bg-slate-100 text-slate-600' },
-};
-
 export const BangDieuKhienCanBo: React.FC = () => {
   const [auth, setAuth] = useState<PhanHoiDangNhapDto | null>(() => docPhienCanBo());
 
@@ -101,12 +98,10 @@ export const BangDieuKhienCanBo: React.FC = () => {
   const [noiDungGui, setNoiDungGui] = useState('');
   const [dangGuiTin, setDangGuiTin] = useState(false);
 
-  // Tickets
+  // Lịch sử trò chuyện (Tickets & phiên liên kết)
   const [danhSachTicket, setDanhSachTicket] = useState<TicketHoTroDto[]>([]);
-  const [locTrangThaiTicket, setLocTrangThaiTicket] = useState<string>('');
-  const [tuKhoaTicket, setTuKhoaTicket] = useState<string>('');
-  const [ticketDangSua, setTicketDangSua] = useState<TicketHoTroDto | null>(null);
-  const [ghiChuTicket, setGhiChuTicket] = useState<string>('');
+  const [tabLichSu, setTabLichSu] = useState<TabTrangThaiLichSu>('CHO_XU_LY');
+  const [ticketDangXem, setTicketDangXem] = useState<TicketHoTroDto | null>(null);
 
   const [thongBaoLoi, setThongBaoLoi] = useState<string | null>(null);
   const [wsTrangThai, setWsTrangThai] = useState<TrangThaiWS>('dang_ket_noi');
@@ -161,6 +156,8 @@ export const BangDieuKhienCanBo: React.FC = () => {
     setTatCaTicketTongQuan([]);
     setDanhSachPhien([]);
     setDanhSachTicket([]);
+    setTicketDangXem(null);
+    setTabLichSu('CHO_XU_LY');
     setTab('tong_quan');
     setPhienDangChon(null);
     setTinNhanPhien([]);
@@ -178,6 +175,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
       setTongQuan(tq);
       setTatCaPhienTongQuan(allPhien);
       setTatCaTicketTongQuan(allTicket);
+      setDanhSachTicket(allTicket);
     } catch (err: any) {
       if (err?.response?.status === 401 || err?.response?.status === 403) {
         xuLyDangXuat();
@@ -203,15 +201,13 @@ export const BangDieuKhienCanBo: React.FC = () => {
   const taiDanhSachTicket = useCallback(async () => {
     if (!jwtToken) return;
     try {
-      const ds = await dich_vu_api.layDanhSachTicketQuanTri(jwtToken, {
-        trang_thai: locTrangThaiTicket || undefined,
-        tu_khoa: tuKhoaTicket.trim() || undefined,
-      });
+      const ds = await dich_vu_api.layDanhSachTicketQuanTri(jwtToken);
       setDanhSachTicket(ds);
+      setTatCaTicketTongQuan(ds);
     } catch {
       // Bỏ qua lỗi mạng tạm thời
     }
-  }, [jwtToken, locTrangThaiTicket, tuKhoaTicket]);
+  }, [jwtToken]);
 
   const moChiTietPhien = useCallback(
     async (phien: PhienLiveChatDto) => {
@@ -437,27 +433,20 @@ export const BangDieuKhienCanBo: React.FC = () => {
     }
   };
 
-  const xuLyCapNhatTicket = async (
-    ma_ticket: string,
-    du_lieu: { trang_thai?: string; muc_do_uu_tien?: string; ghi_chu_noi_bo?: string }
-  ) => {
-    if (!jwtToken) return;
-    try {
-      const updated = await dich_vu_api.capNhatTicketQuanTri(jwtToken, ma_ticket, du_lieu);
-      setDanhSachTicket((prev) => prev.map((t) => (t.ma_ticket === ma_ticket ? updated : t)));
-      if (ticketDangSua?.ma_ticket === ma_ticket) {
-        setTicketDangSua(null);
-      }
-      taiDuLieuTongQuan();
-    } catch {
-      setThongBaoLoi('Không thể cập nhật ticket.');
-    }
+  const xuLyDongBoSauCapNhatTicket = async (updated: TicketHoTroDto) => {
+    setDanhSachTicket((prev) =>
+      prev.map((t) => (t.ma_ticket === updated.ma_ticket ? updated : t))
+    );
+    setTatCaTicketTongQuan((prev) =>
+      prev.map((t) => (t.ma_ticket === updated.ma_ticket ? updated : t))
+    );
+    await taiDuLieuTongQuan();
   };
 
   const xuLyLamMoiToanBo = async () => {
     setDangLamMoi(true);
     try {
-      if (tab === 'tai_lieu' || tab === 'ho_so') {
+      if (tab === 'tai_lieu' || tab === 'ho_so' || tab === 'tickets') {
         setReload((n) => n + 1);
       } else if (tab === 'cho_ra_soat_qa') {
         refreshQA();
@@ -497,7 +486,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
       icon: MessageSquareMore,
       badge: soChoTiepNhan,
     },
-    { id: 'tickets' as TabQuanTri, ten: 'Quản lý Tickets', icon: Ticket },
+    { id: 'tickets' as TabQuanTri, ten: 'Lịch sử trò chuyện', icon: History },
     ...(ts ? [{ id: 'ho_so' as TabQuanTri, ten: 'Hồ sơ tuyển sinh', icon: GraduationCap }] : []),
     { id: 'tai_lieu' as TabQuanTri, ten: 'Kho Tài liệu', icon: BookOpen },
     ...(qa
@@ -611,6 +600,9 @@ export const BangDieuKhienCanBo: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setTab(item.id);
+                        if (item.id === 'tickets') {
+                          setTicketDangXem(null);
+                        }
                         setMoMenuMobile(false);
                       }}
                       className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-xs transition-colors cursor-pointer ${
@@ -698,7 +690,7 @@ export const BangDieuKhienCanBo: React.FC = () => {
               <div>
                 <h1 className="text-base sm:text-lg font-extrabold text-[#0E3B6E] tracking-tight">
                   {tab === 'live_chat' && 'Live Chat Hỗ trợ Người học & Thí sinh'}
-                  {tab === 'tickets' && 'Quản lý Ticket Hỗ trợ'}
+                  {tab === 'tickets' && 'Lịch sử trò chuyện'}
                   {tab === 'ho_so' && 'Hồ sơ tuyển sinh'}
                   {tab === 'tai_lieu' && 'Kho Tài liệu & Văn bản Pháp quy UTT'}
                   {tab === 'cho_ra_soat_qa' && 'Chờ rà soát QA'}
@@ -751,8 +743,11 @@ export const BangDieuKhienCanBo: React.FC = () => {
                 moChiTietPhien(phien);
               }}
               onChuyenTab={(tabMoi, locTicket) => {
-                if (tabMoi === 'tickets' && typeof locTicket === 'string') {
-                  setLocTrangThaiTicket(locTicket);
+                if (tabMoi === 'tickets') {
+                  setTicketDangXem(null);
+                  if (typeof locTicket === 'string' && locTicket) {
+                    setTabLichSu(mapTrangThaiTicketSangTab(locTicket));
+                  }
                 }
                 setTab(tabMoi);
               }}
@@ -1009,157 +1004,21 @@ export const BangDieuKhienCanBo: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 3: QUẢN LÝ TICKETS */}
+          {/* TAB 3: LỊCH SỬ TRÒ CHUYỆN (2 MÀN HÌNH: DANH SÁCH 3 TAB PHÂN NHÓM + CHI TIẾT 2 CỘT) */}
           {tab === 'tickets' && (
-            <div className="p-4 sm:p-6 space-y-4">
-              <div className="bg-white p-4 rounded-xl border border-[#E2E8F0] shadow-xs flex flex-wrap items-center gap-3">
-                <div className="relative flex-1 min-w-[220px]">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                  <input
-                    type="text"
-                    value={tuKhoaTicket}
-                    onChange={(e) => setTuKhoaTicket(e.target.value)}
-                    placeholder="Tìm theo mã ticket, tiêu đề, mô tả..."
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#E2E8F0] focus:outline-none focus:border-[#F26522]"
-                  />
-                </div>
-                <select
-                  value={locTrangThaiTicket}
-                  onChange={(e) => setLocTrangThaiTicket(e.target.value)}
-                  className="px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] bg-white focus:outline-none focus:border-[#F26522]"
-                >
-                  <option value="">Tất cả trạng thái</option>
-                  <option value="MOI">Mới</option>
-                  <option value="DANG_XU_LY">Đang xử lý</option>
-                  <option value="DA_GIAI_QUYET">Đã giải quyết</option>
-                  <option value="DA_DONG">Đã đóng</option>
-                </select>
-                <button
-                  type="button"
-                  onClick={taiDanhSachTicket}
-                  className="px-4 py-2 rounded-lg bg-[#0E3B6E] hover:bg-[#144A8A] text-white text-xs font-semibold cursor-pointer transition-colors"
-                >
-                  Lọc
-                </button>
-              </div>
-
-              <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 border-b border-[#E2E8F0] text-[#0E3B6E]">
-                    <tr>
-                      <th className="p-3 font-bold">Mã Ticket</th>
-                      <th className="p-3 font-bold">Tiêu đề &amp; Đối tượng</th>
-                      <th className="p-3 font-bold">Mức độ</th>
-                      <th className="p-3 font-bold">Trạng thái</th>
-                      <th className="p-3 font-bold">Cán bộ phụ trách</th>
-                      <th className="p-3 font-bold">Thao tác</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {danhSachTicket.map((t) => {
-                      const tt = NHAN_TRANG_THAI_TICKET[t.trang_thai] || NHAN_TRANG_THAI_TICKET.MOI;
-                      return (
-                        <tr key={t.ma_ticket} className="hover:bg-slate-50">
-                          <td className="p-3 font-bold text-[#F26522] whitespace-nowrap">
-                            {t.ma_ticket_hien_thi}
-                          </td>
-                          <td className="p-3">
-                            <div className="font-semibold text-[#0E3B6E]">{t.tieu_de}</div>
-                            <div className="text-[11px] text-slate-500 line-clamp-1">{t.mo_ta}</div>
-                          </td>
-                          <td className="p-3">
-                            <select
-                              value={t.muc_do_uu_tien}
-                              onChange={(e) =>
-                                xuLyCapNhatTicket(t.ma_ticket, { muc_do_uu_tien: e.target.value })
-                              }
-                              className="px-2 py-1 rounded-lg border border-[#E2E8F0] text-[11px] bg-white"
-                            >
-                              <option value="THAP">Thấp</option>
-                              <option value="TRUNG_BINH">Trung bình</option>
-                              <option value="CAO">Cao</option>
-                            </select>
-                          </td>
-                          <td className="p-3">
-                            <select
-                              value={t.trang_thai}
-                              onChange={(e) =>
-                                xuLyCapNhatTicket(t.ma_ticket, { trang_thai: e.target.value })
-                              }
-                              className={`px-2 py-1 rounded-lg text-[11px] font-semibold border border-[#E2E8F0] ${tt.mau}`}
-                            >
-                              <option value="MOI">Mới</option>
-                              <option value="DANG_XU_LY">Đang xử lý</option>
-                              <option value="DA_GIAI_QUYET">Đã giải quyết</option>
-                              <option value="DA_DONG">Đã đóng</option>
-                            </select>
-                          </td>
-                          <td className="p-3 text-slate-600">
-                            {t.ten_can_bo_phu_trach || 'Chưa phân công'}
-                          </td>
-                          <td className="p-3">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setTicketDangSua(t);
-                                setGhiChuTicket(t.ghi_chu_noi_bo || '');
-                              }}
-                              className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] hover:border-[#F26522] hover:text-[#F26522] text-[11px] font-semibold cursor-pointer transition-colors"
-                            >
-                              Ghi chú
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                    {danhSachTicket.length === 0 && (
-                      <tr>
-                        <td colSpan={6} className="p-8 text-center text-slate-400">
-                          Không có ticket nào phù hợp bộ lọc.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
-              {ticketDangSua && (
-                <div className="fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-50">
-                  <div className="bg-white rounded-xl border border-[#E2E8F0] max-w-md w-full p-5 space-y-3 shadow-xl">
-                    <div className="font-bold text-sm text-[#0E3B6E]">
-                      Ghi chú nội bộ — {ticketDangSua.ma_ticket_hien_thi}
-                    </div>
-                    <textarea
-                      rows={4}
-                      value={ghiChuTicket}
-                      onChange={(e) => setGhiChuTicket(e.target.value)}
-                      placeholder="Nhập ghi chú xử lý nội bộ..."
-                      className="w-full p-3 text-xs rounded-lg border border-[#E2E8F0] focus:outline-none focus:border-[#F26522]"
-                    />
-                    <div className="flex justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setTicketDangSua(null)}
-                        className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs cursor-pointer"
-                      >
-                        Hủy
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          xuLyCapNhatTicket(ticketDangSua.ma_ticket, {
-                            ghi_chu_noi_bo: ghiChuTicket,
-                          })
-                        }
-                        className="px-4 py-1.5 rounded-lg bg-[#F26522] hover:bg-[#DC5617] text-white text-xs font-bold cursor-pointer"
-                      >
-                        Lưu ghi chú
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+            <LichSuTroChuyen
+              jwtToken={jwtToken}
+              tenCanBoHienTai={auth.ho_va_ten}
+              danhSachTicket={danhSachTicket}
+              danhSachPhien={tatCaPhienTongQuan}
+              tabTrangThai={tabLichSu}
+              onDoiTabTrangThai={setTabLichSu}
+              ticketDangXem={ticketDangXem}
+              onChonTicket={setTicketDangXem}
+              onCapNhatThanhCong={xuLyDongBoSauCapNhatTicket}
+              onReloadDanhSach={taiDuLieuTongQuan}
+              rev={reload}
+            />
           )}
 
           {/* TAB 4: HỒ SƠ TUYỂN SINH */}

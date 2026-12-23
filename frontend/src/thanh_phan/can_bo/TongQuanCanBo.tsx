@@ -209,22 +209,22 @@ export const TongQuanCanBo: React.FC<Props> = ({
     };
   }, [tatCaPhien]);
 
-  // 2. Phân bổ trạng thái Ticket THỰC TẾ
+  // 2. Phân bổ trạng thái Lịch sử trò chuyện / Yêu cầu hỗ trợ THỰC TẾ
   const thongKeTicket = useMemo(() => {
-    const dem = { MOI: 0, DANG_XU_LY: 0, DA_GIAI_QUYET: 0, DA_DONG: 0 };
+    const dem = { MOI: 0, DANG_XU_LY: 0, DA_GIAI_QUYET: 0 };
     for (const t of tatCaTicket) {
-      if (t.trang_thai in dem) {
-        dem[t.trang_thai as keyof typeof dem] += 1;
-      }
+      if (t.trang_thai === 'DANG_XU_LY') dem.DANG_XU_LY += 1;
+      else if (t.trang_thai === 'DA_GIAI_QUYET' || t.trang_thai === 'DA_DONG')
+        dem.DA_GIAI_QUYET += 1;
+      else dem.MOI += 1;
     }
     const tong = tatCaTicket.length;
     const chuaGiaiQuyet =
       tongQuan?.ticket_chua_giai_quyet ?? dem.MOI + dem.DANG_XU_LY;
     const muc = [
-      { ma: 'MOI', nhan: 'Mới tiếp nhận', so: dem.MOI, mau: '#F26522' },
+      { ma: 'MOI', nhan: 'Chờ xử lý', so: dem.MOI, mau: '#F26522' },
       { ma: 'DANG_XU_LY', nhan: 'Đang xử lý', so: dem.DANG_XU_LY, mau: '#F59E0B' },
       { ma: 'DA_GIAI_QUYET', nhan: 'Đã giải quyết', so: dem.DA_GIAI_QUYET, mau: '#10B981' },
-      { ma: 'DA_DONG', nhan: 'Đã đóng', so: dem.DA_DONG, mau: '#0E3B6E' },
     ];
     return { tong, chuaGiaiQuyet, muc };
   }, [tatCaTicket, tongQuan]);
@@ -336,12 +336,12 @@ export const TongQuanCanBo: React.FC<Props> = ({
       onClick: () => onChuyenTab('live_chat'),
     },
     {
-      nhan: 'Ticket chưa giải quyết',
+      nhan: 'Chưa giải quyết',
       giaTri: tongQuan?.ticket_chua_giai_quyet ?? 0,
       icon: Ticket,
       barColor: '#F26522',
       iconBg: 'bg-orange-50 text-[#F26522]',
-      onClick: () => onChuyenTab('tickets'),
+      onClick: () => onChuyenTab('tickets', 'MOI'),
     },
     {
       nhan: 'Cán bộ online',
@@ -640,11 +640,11 @@ export const TongQuanCanBo: React.FC<Props> = ({
           )}
         </section>
 
-        {/* PHẢI: CARD QUẢN LÝ TICKETS (DONUT CHART + 4 PROGRESS BARS THỰC TẾ) */}
+        {/* PHẢI: CARD LỊCH SỬ TRÒ CHUYỆN (DONUT CHART + 3 PROGRESS BARS ĐỒNG BỘ 3 TAB) */}
         <section className="bg-white rounded-[10px] border border-[#E2E8F0] shadow-xs p-5 flex flex-col justify-between">
           <div>
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0E3B6E]">
-              QUẢN LÝ TICKETS
+              LỊCH SỬ TRÒ CHUYỆN
             </h2>
             <div className="w-8 h-[2.5px] bg-[#F26522] rounded-full mt-1" />
           </div>
@@ -652,7 +652,12 @@ export const TongQuanCanBo: React.FC<Props> = ({
           {/* DONUT CHART */}
           <div className="my-3 flex items-center justify-center">
             <div className="relative w-36 h-36 flex items-center justify-center">
-              <svg viewBox="0 0 132 132" className="w-full h-full -rotate-90" aria-hidden="true">
+              <svg
+                viewBox="0 0 132 132"
+                className="w-full h-full -rotate-90"
+                role="img"
+                aria-label="Biểu đồ phân bổ trạng thái Lịch sử trò chuyện"
+              >
                 <circle
                   cx="66"
                   cy="66"
@@ -673,17 +678,19 @@ export const TongQuanCanBo: React.FC<Props> = ({
                     strokeDasharray={seg.dasharray}
                     strokeDashoffset={seg.dashoffset}
                     strokeLinecap="butt"
+                    onClick={() => onChuyenTab('tickets', seg.ma)}
+                    className="cursor-pointer hover:opacity-80 transition-opacity"
                   >
-                    <title>{`${seg.nhan}: ${seg.so}`}</title>
+                    <title>{`${seg.nhan}: ${seg.so} (Bấm để xem)`}</title>
                   </circle>
                 ))}
               </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4">
                 <span className="text-2xl font-extrabold text-[#0E3B6E] leading-none tabular-nums">
                   {thongKeTicket.chuaGiaiQuyet}
                 </span>
                 <span className="text-[10.5px] font-medium text-slate-500 mt-1 leading-tight">
-                  Ticket chưa
+                  Yêu cầu chưa
                   <br />
                   giải quyết
                 </span>
@@ -691,7 +698,7 @@ export const TongQuanCanBo: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* 4 THANH PROGRESS BAR PHÂN BỔ TRẠNG THÁI THỰC TẾ */}
+          {/* 3 THANH PROGRESS BAR PHÂN BỔ TRẠNG THÁI THỰC TẾ */}
           <div className="space-y-2.5">
             {thongKeTicket.muc.map((m) => {
               const tyLe =
@@ -702,7 +709,7 @@ export const TongQuanCanBo: React.FC<Props> = ({
                   type="button"
                   onClick={() => onChuyenTab('tickets', m.ma)}
                   className="w-full text-left group cursor-pointer"
-                  title={`Xem danh sách ticket "${m.nhan}"`}
+                  title={`Xem Lịch sử trò chuyện — tab "${m.nhan}"`}
                 >
                   <div className="flex items-center justify-between text-[11px] mb-1">
                     <span className="font-semibold text-slate-600 group-hover:text-[#0E3B6E] transition-colors">
